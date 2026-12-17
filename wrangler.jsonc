@@ -9,7 +9,7 @@
   // the feature they enable stays off while empty. Secrets (JWT_SECRET, TURNSTILE_SECRET) are set with `wrangler secret put`.
   "vars": {
     "BASE_DOMAIN": "mock4mcp.dev",
-    "TURNSTILE_SITE_KEY": "",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGzoZ4STQ4oJ74dj",
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",
     "WEB_ANALYTICS_TOKEN": ""
