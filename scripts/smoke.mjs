@@ -178,8 +178,46 @@ check(other.status === 404, "inspector: another email cannot read this event");
   const card = await (await fetch(`${origin("gmail")}/.well-known/mcp.json`)).json();
   const sitemap = await (await fetch(`${origin("www")}/sitemap.xml`)).text();
   check(robots.includes("Sitemap:") && llms.ok && llmsBody.startsWith("# mock4mcp") && sitemap.includes("<urlset")
-    && dir.serverCards?.length === all.length && card.transport?.endpoint === `${origin("gmail")}/mcp` && card.serverInfo?.name === "mock4mcp-gmail",
+    && dir.serverCards?.length === all.length + 1 && card.transport?.endpoint === `${origin("gmail")}/mcp` && card.serverInfo?.name === "mock4mcp-gmail",
     "agent discovery: robots, sitemap, llms.txt, MCP directory and server card");
+}
+
+// mock4mcp Console: full OAuth flow on www, then its tools.
+{
+  const ct = await oauthFlow("www");
+  const list = await tool("www", ct, "list_mock_servers", {});
+  check(list.data.servers?.length === all.length, `console: list_mock_servers (${list.data.servers?.length})`, list.data);
+  const mine = await tool("www", ct, "list_my_requests", { limit: 5 });
+  check(Array.isArray(mine.data.requests) && mine.data.requests.length > 0, "console: list_my_requests returns this user's requests", mine.data);
+  const tok = await tool("www", ct, "get_test_token", {});
+  check(typeof tok.data.access_token === "string" && tok.data.email === EMAIL, "console: get_test_token for the signed-in email");
+  const reset = await tool("www", ct, "reset_sandbox", { server: "gmail" });
+  check(reset.data.reset?.[0] === "gmail", "console: reset_sandbox");
+  const wrongAud = await rpc("hubspot", ct, "tools/list", {});
+  check(wrongAud.status === 401, "console token rejected by hubspot (audience check)");
+  const card = await (await fetch(`${origin("www")}/.well-known/mcp/server-card.json`)).json();
+  const prm = await (await fetch(`${origin("www")}/.well-known/oauth-protected-resource`)).json();
+  check(card.serverInfo?.name === "mock4mcp-console" && prm.authorization_servers?.[0] === origin("oauth"), "console: server card + protected resource metadata on www");
+}
+
+// Auth.md anonymous agent registration: assertion -> jwt-bearer -> MCP call.
+{
+  const asMeta = await (await fetch(`${origin("oauth")}/.well-known/oauth-authorization-server`)).json();
+  const reg = await (await fetch(asMeta.agent_auth.identity_endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "anonymous" }) })).json();
+  const tok = await (await fetch(asMeta.token_endpoint, { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: reg.identity_assertion, resource: `${origin("slack")}/mcp` }) })).json();
+  const ch = await tool("slack", tok.access_token, "slack_list_channels", {});
+  check(reg.registration_type === "anonymous" && tok.access_token && ch.data.channels?.length === 5, "auth.md: anonymous agent registration -> jwt-bearer token -> tool call", { reg, tok });
+}
+
+// A2A directory agent + ARD catalog + Poppy manifest.
+{
+  const agent = await (await fetch(`${origin("www")}/.well-known/agent-card.json`)).json();
+  const r = await (await fetch(`${origin("www")}/a2a`, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "message/send", params: { message: { role: "user", messageId: "m1", parts: [{ kind: "text", text: "Which mock servers are available?" }] } } }) })).json();
+  check(agent.skills?.length === 3 && r.result?.parts?.[0]?.text?.includes("Mock Gmail"), "a2a: agent card + message/send answers", r);
+  const cat = await (await fetch(`${origin("www")}/.well-known/ai-catalog.json`)).json();
+  const poppy = await (await fetch(`${origin("www")}/.well-known/poppy.json`)).json();
+  check(cat.entries?.length === all.length + 4 && poppy.protocol_version === "1.0", `ai-catalog (${cat.entries?.length} entries) + poppy.json`);
 }
 
 // Feedback + stats (local dev only: production keeps them off until Turnstile/Access are configured).

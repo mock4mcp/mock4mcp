@@ -52,6 +52,10 @@ ${AUDIENCE_LINE}
 ## Mock servers
 ${list.map((x) => serverLine(s, x)).join("\n")}
 
+## mock4mcp Console and directory agent
+- [mock4mcp Console](${www}/.well-known/mcp/server-card.json): an MCP server at \`${www}/mcp\` (sign in with any email) to list mock servers, search docs, get a test token, reset your sandbox and read your own request log.
+- [Directory agent (A2A)](${www}/.well-known/agent-card.json): \`${www}/a2a\` answers questions about the mock servers.
+
 ## Machine-readable
 - [MCP server cards (JSON)](${www}/.well-known/mcp/server-cards.json): every mock server with its MCP URL, auth and tools.
 - [API catalog](${www}/.well-known/api-catalog) and [OpenAPI description](${www}/openapi.json) of the helper API.

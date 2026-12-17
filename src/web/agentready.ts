@@ -9,6 +9,7 @@ import { type Site } from "../lib/http";
 import type { RegisteredService } from "../types";
 import { faqs, ISSUES_URL, llmsTxt, PRICING_LINE } from "./agents";
 import { SKILLS } from "../generated/skills";
+import { consoleServerCard } from "../console/server";
 
 const services = () => Object.values(SERVICES).sort((a, b) => a.name.localeCompare(b.name));
 const CORS = { "Access-Control-Allow-Origin": "*" };
@@ -131,9 +132,8 @@ function corpus(s: Site): Doc[] {
   return docs;
 }
 
-export function searchApi(req: Request, s: Site) {
-  const q = (new URL(req.url).searchParams.get("q") ?? "").trim();
-  if (!q) return md(`# Search results for: ""\n\nAdd a query, e.g. \`${s.origin("www")}/.well-known/search?q=gmail+search\`.\n`, { "Accept-Query": "q" });
+/** Markdown search results (shared by /.well-known/search, the console MCP server and the A2A agent). */
+export function searchMarkdown(s: Site, q: string): string {
   const terms = q.toLowerCase().split(/[^a-z0-9_-]+/).filter((t) => t.length > 1);
   const scored = corpus(s)
     .map((d) => {
@@ -148,7 +148,13 @@ export function searchApi(req: Request, s: Site) {
   const body = scored.length
     ? scored.map((r, i) => `${i + 1}. [${r.d.title}](${r.d.url})\n   ${r.d.text.slice(0, 280)}`).join("\n")
     : "No results. Try a service name (gmail, hubspot, github), a tool name, or a topic such as oauth, token or inspector.";
-  return md(`# Search results for: "${q.replace(/"/g, "'")}"\n\n${body}\n`, { "Accept-Query": "q" });
+  return `# Search results for: "${q.replace(/"/g, "'")}"\n\n${body}\n`;
+}
+
+export function searchApi(req: Request, s: Site) {
+  const q = (new URL(req.url).searchParams.get("q") ?? "").trim();
+  if (q) return md(searchMarkdown(s, q), { "Accept-Query": "q" });
+  return md(`# Search results for: ""\n\nAdd a query, e.g. \`${s.origin("www")}/.well-known/search?q=gmail+search\`.\n`, { "Accept-Query": "q" });
 }
 
 // ---------------------------------------------------------------- MCP server cards (SEP-1649)
@@ -180,12 +186,12 @@ export function sepServerCard(s: Site, x: RegisteredService) {
 
 /** /.well-known/mcp/server-cards.json: a plain array of server cards (www itself is not an MCP server). */
 export function serverCardsList(s: Site) {
-  return jsonRes(services().map((x) => sepServerCard(s, x)));
+  return jsonRes([consoleServerCard(s), ...services().map((x) => sepServerCard(s, x))]);
 }
 
 /** /.well-known/mcp.json: the same cards with a little context about the publisher. */
 export function serverCardsIndex(s: Site) {
-  return jsonRes({ version: "1.0", publisher: "mock4mcp", documentation: `${s.origin("www")}/llms.txt`, serverCards: services().map((x) => sepServerCard(s, x)) });
+  return jsonRes({ version: "1.0", publisher: "mock4mcp", documentation: `${s.origin("www")}/llms.txt`, serverCards: [consoleServerCard(s), ...services().map((x) => sepServerCard(s, x))] });
 }
 
 // ---------------------------------------------------------------- API catalog + OpenAPI
@@ -198,6 +204,15 @@ export function apiCatalog(s: Site) {
       "service-desc": [{ href: `${w}/openapi.json`, type: "application/openapi+json" }],
       "service-doc": [{ href: `${w}/llms.txt`, type: "text/markdown" }, { href: `${w}/`, type: "text/html" }],
       status: [{ href: `${w}/api/services`, type: "application/json" }],
+    },
+    {
+      anchor: `${w}/mcp`,
+      "service-doc": [{ href: `${w}/llms.txt`, type: "text/markdown" }],
+      describedby: [{ href: `${w}/.well-known/mcp/server-card.json`, type: "application/json" }],
+    },
+    {
+      anchor: `${w}/a2a`,
+      describedby: [{ href: `${w}/.well-known/agent-card.json`, type: "application/json" }],
     },
     ...services().map((x) => ({
       anchor: `${s.origin(x.id)}/mcp`,
@@ -274,6 +289,7 @@ AI agents, MCP clients and automated tests that call the mock MCP servers (${ser
 
 - \`oauth2-authorization-code\` with PKCE (S256), Client ID Metadata Documents or Dynamic Client Registration (Method 1 below).
 - \`test-token\`: a bearer token from \`POST ${w}/api/token\` (Method 2 below).
+- \`anonymous\`: Auth.md agent registration at \`POST ${o}/agent/identity\` plus the \`jwt-bearer\` grant (Method 3 below).
 
 ## Credential use
 
@@ -291,6 +307,13 @@ Send the access token as \`Authorization: Bearer <access_token>\` to \`https://<
 ## Method 2: test token (no OAuth)
 
 \`POST ${w}/api/token\` with \`{"email": "dev@example.com"}\` returns a 30-day \`access_token\` accepted by every mock server.
+
+## Method 3: anonymous agent registration (Auth.md, no browser)
+
+1. \`POST ${o}/agent/identity\` with \`{"type": "anonymous"}\` (optionally \`"email"\` to choose a sandbox). The response contains a signed \`identity_assertion\` (valid 1 hour) and \`pre_claim_scopes: ["mcp"]\`.
+2. \`POST ${o}/token\` (form-encoded) with \`grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\`, \`assertion=<identity_assertion>\` and \`resource=https://<server>.mock4mcp.dev/mcp\`. The response contains an \`access_token\` (1 hour, no refresh token).
+
+The OAuth server advertises this in the \`agent_auth\` block of \`${o}/.well-known/oauth-authorization-server\`. Claiming an anonymous registration is not needed: there is no real account behind it.
 
 ## Using the credential
 

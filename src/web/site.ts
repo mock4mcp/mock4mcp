@@ -8,6 +8,8 @@ import { brandHead, logo, page, tile, type Section } from "./layout";
 import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, sitemapXml } from "./agents";
 import { agentSkill, agentSkillsIndex, apiCatalog, authMd, homeLinkHeader, homeMarkdown, openApi, searchApi, searchMeta, serverCardsIndex, serverCardsList, serverMarkdown, wantsMarkdown, webMcpScript } from "./agentready";
 import { authServerMetadata } from "../oauth/server";
+import { consoleProtectedResource, consoleResource, consoleServerCard, handleConsole } from "../console/server";
+import { agentCard, aiCatalog, handleA2A, poppyManifest } from "./a2a";
 
 /** Embed JSON in a <script> safely. */
 const ldScript = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
@@ -24,6 +26,16 @@ export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionC
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (req.method === "OPTIONS") return preflight();
+
+  // The mock4mcp Console MCP server and the A2A directory agent.
+  if (path === "/mcp") return handleConsole(req, env, s);
+  if (path === "/a2a") return handleA2A(req, s);
+  if (path === "/.well-known/agent-card.json" || path === "/.well-known/agent.json") return json(agentCard(s), 200, { "Cache-Control": "public, max-age=300" });
+  if (path === "/.well-known/mcp/server-card.json") return json(consoleServerCard(s), 200, { "Cache-Control": "public, max-age=300" });
+  if (path === "/.well-known/oauth-protected-resource") return json(consoleProtectedResource(s, s.origin("www")), 200, { "Cache-Control": "public, max-age=300" });
+  if (path === "/.well-known/oauth-protected-resource/mcp") return json(consoleProtectedResource(s, consoleResource(s)), 200, { "Cache-Control": "public, max-age=300" });
+  if (path === "/.well-known/ai-catalog.json") return aiCatalog(s);
+  if (path === "/.well-known/poppy.json") return poppyManifest(s);
 
   // Agent-facing discovery and content negotiation.
   if (path === "/.well-known/search") return searchApi(req, s);

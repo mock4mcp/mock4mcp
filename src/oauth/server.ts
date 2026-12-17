@@ -18,7 +18,7 @@ const REQUEST_TTL = 900;
 
 export function authServerMetadata(s: Site) {
   const issuer = s.origin("oauth");
-  const scopes = new Set<string>(["openid", "email", "profile", "offline_access"]);
+  const scopes = new Set<string>(["mcp", "openid", "email", "profile", "offline_access"]);
   for (const svc of Object.values(SERVICES)) for (const sc of svc.scopes ?? []) scopes.add(sc);
   return {
     issuer,
@@ -28,27 +28,40 @@ export function authServerMetadata(s: Site) {
     revocation_endpoint: `${issuer}/revoke`,
     response_types_supported: ["code"],
     response_modes_supported: ["query"],
-    grant_types_supported: ["authorization_code", "refresh_token"],
+    grant_types_supported: ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:jwt-bearer"],
     code_challenge_methods_supported: ["S256"],
     token_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
     revocation_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
     scopes_supported: [...scopes],
     client_id_metadata_document_supported: true,
+    // Auth.md: agents can register anonymously (no browser) and exchange the assertion for tokens.
+    agent_auth: {
+      skill: `${s.origin("www")}/auth.md`,
+      identity_endpoint: `${issuer}/agent/identity`,
+      identity_types_supported: ["anonymous"],
+      pre_claim_scopes: ["mcp"],
+    },
+    protected_resources: [s.origin("www"), `${s.origin("www")}/mcp`, ...Object.keys(SERVICES).map((id) => `${s.origin(id)}/mcp`)],
     authorization_response_iss_parameter_supported: true,
     service_documentation: `${s.origin("www")}/#connect`,
   };
 }
 
 /** Map a resource indicator (https://hubspot.mock4mcp.dev/mcp) to a service id. */
+/** Map a resource indicator (https://hubspot.mock4mcp.dev/mcp) to a service id; www is the "console". */
 export function serviceForResource(resource: string, env: Env): string | null {
   try {
     const u = new URL(resource);
     const sub = site(u, env.BASE_DOMAIN).sub;
+    if (sub === "www") return "console";
     return sub && SERVICES[sub] ? sub : null;
   } catch {
     return null;
   }
 }
+
+export const CONSOLE_NAME = "mock4mcp Console";
+const resourceName = (id: string | null) => (id === "console" ? CONSOLE_NAME : id ? SERVICES[id]?.name ?? null : null);
 
 interface AuthzRequest {
   typ: "authz_req";
@@ -128,6 +141,7 @@ export async function handleOAuth(req: Request, env: Env, s: Site): Promise<Resp
       return json({ error: "invalid_client_metadata", error_description: msg }, 400);
     }
   }
+  if (path === "/agent/identity" && req.method === "POST") return agentIdentity(req, env);
   if (path === "/revoke" && req.method === "POST") return new Response(null, { status: 200, headers: { "Access-Control-Allow-Origin": "*" } });
   if (path === "/") return Response.redirect(`${s.origin("www")}/#connect`, 302);
   return json({ error: "not_found" }, 404);
@@ -192,8 +206,8 @@ async function authorizeGet(req: Request, url: URL, env: Env, s: Site): Promise<
     REQUEST_TTL,
   );
   const svcId = resource ? serviceForResource(resource, env) : null;
-  const svc = svcId ? SERVICES[svcId] : null;
-  return signInPage(s, client, svc?.name ?? null, redirectUri, q.get("scope"), reqToken);
+  const svcName = resourceName(svcId);
+  return signInPage(s, client, svcName, redirectUri, q.get("scope"), reqToken);
 }
 
 function signInPage(
@@ -267,7 +281,7 @@ async function authorizePost(req: Request, env: Env, s: Site): Promise<Response>
     const client = await resolveClient(r.client_id, env.JWT_SECRET).catch(() => null);
     if (!client) return errorPage(s, "Unrecognized client", "Client could not be resolved.");
     const svcId = r.resource ? serviceForResource(r.resource, env) : null;
-    return signInPage(s, client, svcId ? SERVICES[svcId].name : null, r.redirect_uri, r.scope ?? null, String(form.get("req")), email, "Enter a valid email address, e.g. dev@example.com");
+    return signInPage(s, client, resourceName(svcId), r.redirect_uri, r.scope ?? null, String(form.get("req")), email, "Enter a valid email address, e.g. dev@example.com");
   }
   annotate(req, { owner: email, summary: "authorize: signed in, redirecting with code" });
   const code = await signJwt(
@@ -360,5 +374,39 @@ async function token(req: Request, env: Env): Promise<Response> {
     return json(await issueTokens(env, String(rt.sub), String(rt.client_id), (p.get("scope") ?? rt.scope) as string | undefined, resource));
   }
 
-  return tokenError("unsupported_grant_type", "Supported grants: authorization_code, refresh_token");
+  if (grant === "urn:ietf:params:oauth:grant-type:jwt-bearer") {
+    // Auth.md anonymous registration: exchange the identity assertion for an access token (no refresh token).
+    const a = await verifyJwt(p.get("assertion") ?? "", env.JWT_SECRET, "agent_assertion");
+    if (!a) return tokenError("invalid_grant", "Identity assertion is invalid or expired; register again at /agent/identity");
+    const resource = p.get("resource") ?? undefined;
+    if (resource && !serviceForResource(resource, env)) return tokenError("invalid_target", `Unknown resource ${resource}`);
+    annotate(req, { owner: String(a.sub), clientId: "agent-anonymous", service: resource ? serviceForResource(resource, env) ?? undefined : undefined, summary: "token: jwt-bearer (anonymous agent)" });
+    const access = await signJwt({ typ: "access", sub: a.sub, client_id: "agent-anonymous", scope: "mcp", aud: resource }, env.JWT_SECRET, ACCESS_TTL);
+    return json({ access_token: access, token_type: "Bearer", expires_in: ACCESS_TTL, scope: "mcp" });
+  }
+
+  return tokenError("unsupported_grant_type", "Supported grants: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:jwt-bearer");
 }
+
+/** POST /agent/identity {"type":"anonymous"}: registers an agent with no identity proof (Auth.md). */
+async function agentIdentity(req: Request, env: Env): Promise<Response> {
+  const body = (await req.json().catch(() => ({}))) as { type?: string; email?: string };
+  if (body.type !== "anonymous") return json({ error: "identity_type_not_supported", error_description: 'Only {"type":"anonymous"} is supported' }, 400);
+  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  // The assertion's subject picks the sandbox: a given test email, or a fresh anonymous one.
+  const email = typeof body.email === "string" && EMAIL_RE.test(body.email.trim()) ? body.email.trim().toLowerCase() : `agent-${id}@anonymous.mock4mcp.dev`;
+  const ttl = 3600;
+  const assertion = await signJwt({ typ: "agent_assertion", sub: email, reg: `reg_${id}` }, env.JWT_SECRET, ttl);
+  annotate(req, { owner: email, clientId: "agent-anonymous", summary: "agent identity: anonymous registration" });
+  return json({
+    registration_id: `reg_${id}`,
+    registration_type: "anonymous",
+    identity_assertion: assertion,
+    assertion_expires: new Date(Date.now() + ttl * 1000).toISOString(),
+    pre_claim_scopes: ["mcp"],
+    sandbox_email: email,
+    token_request: { grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: "<identity_assertion>", resource: "https://<server>.mock4mcp.dev/mcp" },
+  });
+}
+
+

@@ -22,7 +22,7 @@ export default {
     const url = new URL(req.url);
     const s = site(url, env.BASE_DOMAIN);
     // Everything except the website itself is captured for the inspector.
-    const captured = s.sub !== null && s.sub !== "" && s.sub !== "www";
+    const captured = (s.sub !== null && s.sub !== "" && s.sub !== "www") || (s.sub === "www" && (url.pathname === "/mcp" || url.pathname === "/a2a"));
     const start = Date.now();
     const reqCopy = captured ? prepare(req) : null;
     const res = await route(req, env, ctx, s, url);
