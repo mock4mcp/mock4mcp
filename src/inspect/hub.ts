@@ -5,7 +5,7 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Env } from "../types";
 import type { LogEvent } from "./capture";
-import { castVote, likeCount, initInsightTables, pruneUsage, pseudonym, readStats, recordToolCall, type Stats, type VoteResult } from "../insights/db";
+import { castVote, likeCount, recordVisit, visitorCount, initInsightTables, pruneUsage, pseudonym, readStats, recordToolCall, type Stats, type VoteResult } from "../insights/db";
 
 const RETAIN_MS = 48 * 3_600_000;
 const UNATTRIBUTED_MS = 6 * 3_600_000;
@@ -160,6 +160,19 @@ export class LogHub extends DurableObject<Env> {
       .toArray();
     if (!rows.length) return null;
     return { ...toSummary(rows[0]), detail: JSON.parse(String(rows[0].detail)) };
+  }
+
+  async visit(v: { visitor: string; network: string }): Promise<number> {
+    const day = new Date().toISOString().slice(0, 10);
+    return recordVisit(
+      this.ctx.storage.sql,
+      await pseudonym(this.env.JWT_SECRET, `visitor:${v.visitor}`),
+      await pseudonym(this.env.JWT_SECRET, `net:${v.network}:${day}`),
+    );
+  }
+
+  visitors(): number {
+    return visitorCount(this.ctx.storage.sql);
   }
 
   likes(): number {

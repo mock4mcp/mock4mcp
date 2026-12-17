@@ -9,7 +9,14 @@ const USAGE_RETENTION_DAYS = 400;
 /** Max distinct voters from one network per day: stops cookie-clearing scripts behind one IP. */
 export const VOTES_PER_NETWORK_PER_DAY = 3;
 
+/** Max new visitor ids counted per network per day, so a script can't inflate the count. */
+export const NEW_VISITORS_PER_NETWORK_PER_DAY = 20;
+
 export function initInsightTables(sql: SqlStorage) {
+  sql.exec(`CREATE TABLE IF NOT EXISTS visitors (
+    id TEXT PRIMARY KEY, network_day TEXT NOT NULL, first_seen INTEGER NOT NULL, last_seen INTEGER NOT NULL)`);
+  sql.exec("CREATE INDEX IF NOT EXISTS visitors_network ON visitors(network_day)");
+  sql.exec("CREATE INDEX IF NOT EXISTS visitors_first ON visitors(first_seen)");
   sql.exec(`CREATE TABLE IF NOT EXISTS usage_daily (
     day TEXT NOT NULL, service TEXT NOT NULL, client TEXT NOT NULL, owner TEXT NOT NULL,
     calls INTEGER NOT NULL DEFAULT 0, errors INTEGER NOT NULL DEFAULT 0,
@@ -53,6 +60,24 @@ export function castVote(sql: SqlStorage, v: { voter: string; networkDay: string
   return { ok: true, changed: !!existing };
 }
 
+/** Record a visit from a (pseudonymous) browser id. Returns the all-time unique visitor count. */
+export function recordVisit(sql: SqlStorage, id: string, networkDay: string): number {
+  const now = Date.now();
+  const seen = sql.exec("SELECT 1 FROM visitors WHERE id = ?", id).toArray().length > 0;
+  if (seen) sql.exec("UPDATE visitors SET last_seen = ? WHERE id = ?", now, id);
+  else {
+    const n = Number(sql.exec("SELECT COUNT(*) AS n FROM visitors WHERE network_day = ?", networkDay).one().n);
+    if (n < NEW_VISITORS_PER_NETWORK_PER_DAY) {
+      sql.exec("INSERT INTO visitors (id, network_day, first_seen, last_seen) VALUES (?, ?, ?, ?)", id, networkDay, now, now);
+    }
+  }
+  return visitorCount(sql);
+}
+
+export function visitorCount(sql: SqlStorage): number {
+  return Number(sql.exec("SELECT COUNT(*) AS n FROM visitors").one().n ?? 0);
+}
+
 export function likeCount(sql: SqlStorage): number {
   return Number(sql.exec("SELECT COUNT(*) AS n FROM feedback WHERE vote = 1").one().n ?? 0);
 }
@@ -60,6 +85,7 @@ export function likeCount(sql: SqlStorage): number {
 export interface Stats {
   days: number;
   totals: { users: number; connections: number; calls: number; errors: number };
+  visitors: { allTime: number; newInPeriod: number; activeInPeriod: number };
   byClient: { client: string; users: number; connections: number; calls: number }[];
   byService: { service: string; users: number; calls: number; errors: number }[];
   daily: { day: string; users: number; calls: number }[];
@@ -95,6 +121,11 @@ export function readStats(sql: SqlStorage, days: number): Stats {
   return {
     days,
     totals: { users: num(t.users), connections: num(t.connections), calls: num(t.calls), errors: num(t.errors) },
+    visitors: {
+      allTime: visitorCount(sql),
+      newInPeriod: Number(sql.exec("SELECT COUNT(*) AS n FROM visitors WHERE first_seen >= ?", Date.parse(since)).one().n ?? 0),
+      activeInPeriod: Number(sql.exec("SELECT COUNT(*) AS n FROM visitors WHERE last_seen >= ?", Date.parse(since)).one().n ?? 0),
+    },
     byClient, byService, daily,
     feedback: { up: num(fb.up), down: num(fb.down), upConnected: num(fb.upc), downConnected: num(fb.downc), recent },
   };

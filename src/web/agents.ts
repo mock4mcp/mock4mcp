@@ -17,7 +17,7 @@ export const PRICING_LINE = "Free and open source (MIT). No plans, paid tiers or
 export const AUDIENCE_LINE = "For developers building AI agents, MCP clients and MCP-powered features, QA engineers writing integration tests, and anyone demoing or teaching MCP without connecting real accounts.";
 
 export function robotsTxt(s: Site) {
-  return text(`User-agent: *\nAllow: /\n# Per-user logs and actions; /api/services stays public.\nDisallow: /api/inspector/\nDisallow: /api/reset\nDisallow: /api/token\nDisallow: /api/feedback\nDisallow: /admin\n\nSitemap: ${s.origin("www")}/sitemap.xml\n`);
+  return text(`User-agent: *\nAllow: /\n# Per-user logs and actions; /api/services stays public.\nDisallow: /api/inspector/\nDisallow: /api/reset\nDisallow: /api/token\nDisallow: /api/feedback\nDisallow: /api/visit\nDisallow: /admin\n\nSitemap: ${s.origin("www")}/sitemap.xml\n`);
 }
 
 export function sitemapXml(s: Site) {

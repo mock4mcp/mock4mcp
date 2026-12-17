@@ -162,6 +162,13 @@ check(other.status === 404, "inspector: another email cannot read this event");
   check(c.status === 503 || typeof j.likes === "number", `like count endpoint (${c.status}, likes=${j.likes})`);
 }
 
+// Unique visitor count (read-only in production so tests never inflate it).
+{
+  const c = await (await fetch(`${origin("www")}/api/visitors/count`)).json();
+  const bot = await (await fetch(`${origin("www")}/api/visit`, { method: "POST", headers: { "content-type": "application/json", "user-agent": "smoke-test-bot" }, body: JSON.stringify({ visitor: "smoke-visitor-0001" }) })).json();
+  check(typeof c.visitors === "number" && bot.counted === false, `visitor count readable (${c.visitors}) and automated clients not counted`);
+}
+
 // Agent-facing discovery files.
 {
   const robots = await (await fetch(`${origin("www")}/robots.txt`)).text();

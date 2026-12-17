@@ -55,6 +55,51 @@ export async function feedbackApi(req: Request, env: Env, ctx: ExecutionContext)
   return json({ ok: true, liked: vote === 1, likes: result.likes });
 }
 
+const VISITORS_PATH = "/api/visitors/count";
+const BOT_UA = /bot|crawl|spider|slurp|headless|preview|fetch|curl|wget|python|axios|node|go-http|java\/|lighthouse|phantom|puppeteer|playwright|selenium/i;
+
+/** Public unique-visitor count, edge-cached for five minutes. */
+export async function visitorCountApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const cacheKey = new Request(new URL(VISITORS_PATH, req.url).toString());
+  const cache = (caches as unknown as { default: Cache }).default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  const res = json({ visitors: await hub(env).visitors() }, 200, { "Cache-Control": "public, max-age=300" });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
+/** Records one visit per browser per day (sent by the footer script). Automated clients are ignored. */
+export async function visitApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const body = (await req.json().catch(() => ({}))) as { visitor?: string; webdriver?: boolean };
+  const ua = req.headers.get("user-agent") ?? "";
+  const automated = !ua || BOT_UA.test(ua) || body.webdriver === true || req.headers.get("sec-fetch-site") === "cross-site";
+  if (automated || typeof body.visitor !== "string" || !/^[\w-]{8,64}$/.test(body.visitor)) {
+    return json({ visitors: await hub(env).visitors(), counted: false });
+  }
+  const visitors = await hub(env).visit({ visitor: body.visitor, network: networkOf(req) });
+  ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL(VISITORS_PATH, req.url).toString())));
+  return json({ visitors, counted: true });
+}
+
+/** Footer line: "👀 1,234 unique visitors". Counts each browser once, sends at most one ping a day. */
+export function visitorCounter(): string {
+  return `<span class="visitors" title="Unique browsers that have visited mock4mcp. Counted anonymously, without cookies."><span aria-hidden="true">👀</span> <b class="visitors-n">…</b> unique visitors</span>
+<script>
+(function(){
+const el=document.currentScript.previousElementSibling.querySelector('.visitors-n');
+const show=n=>{if(typeof n==='number'){el.textContent=n.toLocaleString();el.parentElement.style.visibility='visible'}};
+el.parentElement.style.visibility='hidden';
+let id,last;try{id=localStorage.getItem('m4m_voter');if(!id){id=crypto.randomUUID();localStorage.setItem('m4m_voter',id)}last=localStorage.getItem('m4m_visit_day')}catch(e){}
+const today=new Date().toISOString().slice(0,10);
+if(id&&last!==today&&!navigator.webdriver){
+  fetch('/api/visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({visitor:id,webdriver:!!navigator.webdriver})})
+    .then(r=>r.json()).then(j=>{try{localStorage.setItem('m4m_visit_day',today)}catch(e){}show(j.visitors)}).catch(()=>{});
+}else fetch('/api/visitors/count').then(r=>r.json()).then(j=>show(j.visitors)).catch(()=>{});
+})();
+</script>`;
+}
+
 /** "Like" button with a public count. Turnstile's script loads only after a click. */
 export function feedbackWidget(env: Env, variant: "compact" | "highlight" = "highlight"): string {
   if (!env.TURNSTILE_SITE_KEY) return "";
@@ -174,6 +219,7 @@ table.data td{padding:7px 8px;border-bottom:1px solid var(--line)}table.data td.
     body: `<main><section><div class="wrap">
   <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Private · ${esc(viewer)}</div><h2>Usage &amp; feedback</h2></div><nav class="ranges" aria-label="Time range">${ranges}</nav></div>
   <div class="tiles">
+    ${tile("Unique visitors", st.visitors.allTime.toLocaleString(), `${st.visitors.newInPeriod.toLocaleString()} new · ${st.visitors.activeInPeriod.toLocaleString()} active in this period`)}
     ${tile("Active test users", String(st.totals.users), "distinct emails with ≥1 tool call")}
     ${tile("Connections", String(st.totals.connections), "client × server × user")}
     ${tile("Tool calls", st.totals.calls.toLocaleString(), `${pct(st.totals.errors, st.totals.calls)} returned errors`)}

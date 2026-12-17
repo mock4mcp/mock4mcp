@@ -10,7 +10,7 @@ import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, serverDirector
 /** Embed JSON in a <script> safely. */
 const ldScript = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 import { REPO_URL } from "../config";
-import { adminStats, feedbackApi, feedbackWidget, likeCountApi } from "../insights/web";
+import { adminStats, feedbackApi, feedbackWidget, likeCountApi, visitApi, visitorCountApi, visitorCounter } from "../insights/web";
 import { ADDTO_CSS, ADDTO_SCRIPT, addToButtons, addToDialog, serviceLogo } from "./addto";
 import { inspectorApi, inspectorPage } from "./inspector";
 
@@ -27,6 +27,8 @@ export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionC
   if (path === "/inspector") return html(inspectorPage(s, env));
   if (path === "/api/feedback" && req.method === "POST") return feedbackApi(req, env, ctx);
   if (path === "/api/feedback/count" && req.method === "GET") return likeCountApi(req, env, ctx);
+  if (path === "/api/visit" && req.method === "POST") return visitApi(req, env, ctx);
+  if (path === "/api/visitors/count" && req.method === "GET") return visitorCountApi(req, env, ctx);
   if (path === "/admin/stats" || path === "/admin") return adminStats(req, env, s);
   if (path.startsWith("/api/inspector/")) return inspectorApi(req, url, env, path);
   const m = /^\/servers\/([a-z0-9-]+)$/.exec(path);
@@ -238,7 +240,7 @@ function landing(s: Site, env: Env): string {
 </div></section>
 ${addToDialog()}
 </main>
-<footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><span class="row" style="gap:18px"><a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="/llms.txt">llms.txt</a><a href="${esc(REPO_URL)}">GitHub</a></span></div></footer>
+<footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><span class="row" style="gap:18px">${visitorCounter()}<a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="/llms.txt">llms.txt</a><a href="${esc(REPO_URL)}">GitHub</a></span></div></footer>
 ${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
@@ -346,6 +348,6 @@ function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   <p class="muted" style="margin-top:0">Expand a tool to see its input schema.</p>
   ${svc.tools.map(toolBlock).join("\n")}
 </div></section></main>
-${addToDialog()}<footer><div class="wrap row" style="justify-content:space-between"><a href="/">← All servers</a><span class="row" style="gap:18px"><a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="${esc(s.origin(svc.id))}/.well-known/mcp.json">Server card (JSON)</a></span></div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
+${addToDialog()}<footer><div class="wrap row" style="justify-content:space-between"><a href="/">← All servers</a><span class="row" style="gap:18px">${visitorCounter()}<a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="${esc(s.origin(svc.id))}/.well-known/mcp.json">Server card (JSON)</a></span></div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
