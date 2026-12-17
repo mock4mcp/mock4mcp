@@ -114,6 +114,18 @@ if (errors.length) {
 mkdirSync(dirname(outFile), { recursive: true });
 // Client logos for the "Add to…" buttons (falls back to text when a brand isn't in simple-icons).
 const clientIcons = Object.fromEntries(["claude", "cursor", "github"].map((s) => [s, simpleIcon(s)]).filter(([, i]) => i).map(([s, i]) => [s, { path: i.path, hex: `#${i.hex}` }]));
+// Brand: brand/logo.svg is the single source. Copy it to public/ (logo + favicon) and expose its
+// inner markup so pages can inline it as a <symbol>.
+const logoSrc = readFileSync(join(root, "brand", "logo.svg"), "utf8");
+mkdirSync(join(root, "public"), { recursive: true });
+writeIfChanged(join(root, "public", "logo.svg"), logoSrc);
+writeIfChanged(join(root, "public", "favicon.svg"), logoSrc);
+const logoInner = logoSrc.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>[\s\S]*$/, "").replace(/\s+/g, " ").trim();
+writeIfChanged(
+  join(dirname(outFile), "logo.ts"),
+  `// GENERATED from brand/logo.svg by scripts/build-registry.mjs — do not edit.\nexport const LOGO_INNER = ${JSON.stringify(logoInner)};\n`,
+);
+
 // UI icons from lucide-static (ISC): keep only the inner shapes; the site wraps them in its own <svg>.
 const UI_ICON_NAMES = { connect: "plug-zap", inspect: "scan-search", extend: "puzzle" };
 const uiIcons = {};

@@ -4,7 +4,7 @@ import { esc, html, json, preflight, type Site } from "../lib/http";
 import { signJwt } from "../lib/jwt";
 import { userFromEmail } from "../mcp/engine";
 import type { Env, RegisteredService, ToolDef } from "../types";
-import { page, tile, type Section } from "./layout";
+import { brandHead, logo, page, tile, type Section } from "./layout";
 import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, serverDirectory, sitemapXml } from "./agents";
 
 /** Embed JSON in a <script> safely. */
@@ -116,13 +116,15 @@ function landing(s: Site, env: Env): string {
     wwwOrigin: s.origin("www"),
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
     topRight: feedbackWidget(env),
-    head: HEAD + ldScript(jsonLd(s)) + ldScript(faqJsonLd(s)) + `<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt"><style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
+    head: HEAD + brandHead(s.origin("www"), "mock4mcp: mock MCP servers for testing AI agents", "Sandboxed MCP servers for GitHub, Gmail, Slack, HubSpot and more, with real OAuth and sample data. Free and open source.") + ldScript(jsonLd(s)) + ldScript(faqJsonLd(s)) + `<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt"><style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
     body: `<main>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-grid"><div>
   <h1>Mock MCP servers for testing your AI integrations</h1>
   <p class="lede">High-fidelity mock MCP servers for ${esc(listJoin(svcs.map((x) => x.mimics ?? x.name)))}, with standards-compliant OAuth and realistic sample data. Connect them to your AI assistant, inspect every request, and extend the catalog with your own services.</p>
   <p class="small muted" style="margin:-12px 0 24px;max-width:70ch"><strong style="color:var(--ink)">Free and open source.</strong> No plans, paid tiers or discounts; self-host if you need your own instance. Built for developers testing AI agents and MCP clients.</p>
   <nav class="jump" aria-label="Sections">${jump("connect", "Connect", "#connect", "Add a server to your assistant")}${jump("inspect", "Inspect", "#inspect", "See every request")}${jump("extend", "Extend", "#extend", "Mock your own services")}</nav>
+  </div>
+  <figure class="sticker-wrap" aria-label="mock4mcp mascot: a sock puppet">${logo(220, "hero-mark")}<figcaption>Mock it till you make it.</figcaption></figure>
 </div></section>
 
 <section id="connect"><div class="wrap">
@@ -258,6 +260,11 @@ const GITHUB_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="curre
 
 const HOME_CSS = /* css */ `
 .hero{padding:64px 0 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.sticker-wrap{margin:40px 24px 0 0;display:grid;justify-items:center;gap:14px;cursor:default}
+.sticker-wrap .logo-mark{filter:drop-shadow(0 18px 28px rgba(27,31,59,.3))}
+.sticker-wrap figcaption{font:700 15px var(--sans);color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 14px;border-radius:99px}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.sticker-wrap{display:none}}
 .hero h1{max-width:22ch}
 .jump{display:flex;gap:12px;flex-wrap:wrap}
 .jump a{margin-left:0;display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
@@ -312,7 +319,7 @@ function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   return page({
     title: `${svc.name} MCP server for testing (sample ${svc.mimics ?? svc.name} data) · mock4mcp`,
     wwwOrigin: s.origin("www"),
-    head: HEAD + `<meta name="description" content="${esc(`Free mock ${svc.mimics ?? svc.name} MCP server for testing Claude, ChatGPT, Cursor and custom MCP clients with realistic sample data. ${svc.tools.length} tools, real OAuth, any-email sign-in.`)}"><link rel="alternate" type="application/json" href="${esc(s.origin(svc.id))}/.well-known/mcp.json" title="MCP server card">`,
+    head: HEAD + brandHead(s.origin("www"), `${svc.name} MCP server · mock4mcp`, `Free mock ${svc.mimics ?? svc.name} MCP server for testing AI agents and MCP clients.`) + `<meta name="description" content="${esc(`Free mock ${svc.mimics ?? svc.name} MCP server for testing Claude, ChatGPT, Cursor and custom MCP clients with realistic sample data. ${svc.tools.length} tools, real OAuth, any-email sign-in.`)}"><link rel="alternate" type="application/json" href="${esc(s.origin(svc.id))}/.well-known/mcp.json" title="MCP server card">`,
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
     topRight: feedbackWidget(env),
     body: `<main><section><div class="wrap split">

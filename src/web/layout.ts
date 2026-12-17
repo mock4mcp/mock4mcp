@@ -1,6 +1,27 @@
 import { esc } from "../lib/http";
 import { REPO_URL } from "../config";
 import { CLIENT_ICONS, UI_ICONS } from "../generated/icons";
+import { LOGO_INNER } from "../generated/logo";
+
+/** The sock-puppet logo, defined once per page and drawn with <use>. */
+export const LOGO_SYMBOL = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m4m-logo" viewBox="0 0 128 128">${LOGO_INNER}</symbol></svg>`;
+export function logo(size: number, cls = ""): string {
+  return `<svg class="logo-mark${cls ? " " + cls : ""}" width="${size}" height="${size}" viewBox="0 0 128 128" aria-hidden="true"><use href="#m4m-logo"/></svg>`;
+}
+
+/** Favicon, touch icon and link-preview tags shared by every page. */
+export function brandHead(origin: string, title?: string, description?: string): string {
+  return title ? ogTags(origin, title, description) : `<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#1b1f3b">`;
+}
+
+/** Link-preview (Open Graph / Twitter) tags. */
+function ogTags(origin: string, title: string, description?: string): string {
+  return (true
+      ? `<meta property="og:type" content="website"><meta property="og:site_name" content="mock4mcp"><meta property="og:title" content="${esc(title)}">` +
+        (description ? `<meta property="og:description" content="${esc(description)}"><meta name="twitter:description" content="${esc(description)}">` : "") +
+        `<meta property="og:image" content="${esc(origin)}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(origin)}/og-image.png">`
+      : "");
+}
 
 export type Section = "connect" | "inspect" | "extend";
 
@@ -35,8 +56,12 @@ pre code{background:none;padding:0}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header.top{border-bottom:1px solid var(--line);background:var(--panel)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.03em}
+.brand:hover{text-decoration:none}
 .brand b{color:var(--accent)}
+.logo-mark{flex:none;transform:rotate(-6deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 3px 6px rgba(27,31,59,.25))}
+.brand:hover .logo-mark,.sticker-wrap:hover .logo-mark{transform:rotate(3deg) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.logo-mark,.brand:hover .logo-mark,.sticker-wrap:hover .logo-mark{transition:none;transform:rotate(-6deg)}}
 nav a{color:var(--muted);margin-left:22px;font-size:14px}
 header.top nav{display:flex;align-items:center;gap:4px}
 header.top nav a{display:inline-flex;align-items:center;gap:8px;margin-left:0;padding:6px 10px;border-radius:10px;color:var(--ink);font-weight:550;transition:background .15s}
@@ -104,11 +129,11 @@ export function page(opts: { title: string; body: string; head?: string; bare?: 
   const header = opts.bare
     ? ""
     : `<header class="top"><div class="wrap">
-  <a class="brand" href="${esc(www)}/">mock<b>4</b>mcp</a>
+  <a class="brand" href="${esc(www)}/" aria-label="mock4mcp home">${logo(34)}<span>mock<b>4</b>mcp</span></a>
   <nav aria-label="Main"><a href="${esc(www)}/#connect">${tile("connect", 22)}<span class="lbl">Connect</span></a><a href="${esc(www)}/inspector">${tile("inspect", 22)}<span class="lbl">Inspect</span></a><a href="${esc(www)}/#extend">${tile("extend", 22)}<span class="lbl">Extend</span></a><a href="${esc(REPO_URL)}" aria-label="GitHub">${githubIcon}<span class="lbl">GitHub</span></a></nav>
 </div></header>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(opts.title)}</title>
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b3df5"/><text x="16" y="22" font-family="monospace" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">m4</text></svg>')}">
-<style>${CSS}</style>${opts.head ?? ""}</head><body>${header}${opts.topRight ? `<div class="wrap top-extra"><div>${opts.topRight}</div></div>` : ""}${opts.body}${beacon}</body></html>`;
+${brandHead(www)}
+<style>${CSS}</style>${opts.head ?? ""}</head><body>${LOGO_SYMBOL}${header}${opts.topRight ? `<div class="wrap top-extra"><div>${opts.topRight}</div></div>` : ""}${opts.body}${beacon}</body></html>`;
 }

@@ -7,7 +7,7 @@ import { SERVICES } from "../generated/registry";
 import { esc, html, json, preflight, site, type Site } from "../lib/http";
 import { sha256b64url, signJwt, verifyJwt } from "../lib/jwt";
 import type { Env } from "../types";
-import { page } from "../web/layout";
+import { logo, page } from "../web/layout";
 import { annotate } from "../inspect/capture";
 import { ClientError, redirectAllowed, registerClient, resolveClient, type Client } from "./clients";
 
@@ -216,7 +216,7 @@ function signInPage(
       title: `${title} · mock4mcp`,
       bare: true,
       body: `<main class="center-card">
-  <div style="text-align:center;margin-bottom:18px"><span class="brand">mock<b>4</b>mcp</span></div>
+  <div style="text-align:center;margin-bottom:18px"><span class="brand">${logo(36)}<span>mock<b>4</b>mcp</span></span></div>
   <div class="card">
     <div class="eyebrow">Mock sign-in</div>
     <h2 style="margin-bottom:10px">${esc(title)}</h2>

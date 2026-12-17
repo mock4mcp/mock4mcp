@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="mock4mcp">
+  <defs>
+    <clipPath id="m4m-tile"><rect x="4" y="4" width="120" height="120" rx="32"/></clipPath>
+    <clipPath id="m4m-sock"><rect x="30" y="34" width="66" height="94" rx="33"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="#1b1f3b"/>
+  <g clip-path="url(#m4m-tile)">
+    <g clip-path="url(#m4m-sock)">
+      <rect x="30" y="34" width="66" height="94" fill="#8b5cf6"/>
+      <rect x="30" y="94" width="66" height="9" fill="#22d3ee"/>
+      <rect x="30" y="103" width="66" height="9" fill="#ffffff"/>
+      <rect x="30" y="112" width="66" height="9" fill="#f59e0b"/>
+    </g>
+    <rect x="30" y="34" width="66" height="94" rx="33" fill="none" stroke="#16181d" stroke-width="4.5"/>
+    <path d="M97 64c-10-2-21 2-27 10 8 6 19 8 27 6Z" fill="#3b0a6b" stroke="#16181d" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M80 77c5 3 11 4 16 2" fill="none" stroke="#ff7aa2" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="52" cy="56" r="12" fill="#ffffff" stroke="#16181d" stroke-width="3.5"/>
+    <circle cx="56" cy="60" r="5.5" fill="#16181d"/>
+    <circle cx="76" cy="50" r="9.5" fill="#ffffff" stroke="#16181d" stroke-width="3.5"/>
+    <circle cx="73" cy="47" r="4.5" fill="#16181d"/>
+    <path d="M44 38q6-7 14-6" fill="none" stroke="#16181d" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

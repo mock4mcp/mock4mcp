@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "build": { "command": "node scripts/build-registry.mjs" },
+  // public/: logo, favicon, touch icon, link-preview image (logo.svg/favicon.svg are generated from brand/).
+  "assets": { "directory": "./public" },
   // TURNSTILE_SITE_KEY, ACCESS_TEAM_DOMAIN, ACCESS_AUD and WEB_ANALYTICS_TOKEN are public identifiers;
   // the feature they enable stays off while empty. Secrets (JWT_SECRET, TURNSTILE_SECRET) are set with `wrangler secret put`.
   "vars": {

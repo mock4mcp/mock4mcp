@@ -1,4 +1,8 @@
-# mock4mcp
+<p align="center"><img src="brand/logo.svg" width="120" alt="mock4mcp sock puppet logo"></p>
+
+<h1 align="center">mock4mcp</h1>
+
+<p align="center"><em>Mock it till you make it.</em></p>
 
 Mock MCP servers for testing MCP client integrations: realistic tools, fictional data, and a real OAuth 2.1 flow where "sign-in" just means typing any test email address.
 
@@ -116,6 +120,10 @@ npm run deploy
 ```
 
 Secrets: `JWT_SECRET`. Set it with `wrangler secret put JWT_SECRET --env=""`. For local dev it lives in `.dev.vars`.
+
+## Brand
+
+The sock-puppet logo lives in `brand/logo.svg`. The build copies it to `public/logo.svg` and `public/favicon.svg` and inlines it in every page. After changing it, run `node scripts/render-brand.mjs` (needs Chrome) to regenerate `public/apple-touch-icon.png` and `public/og-image.png`.
 
 ## Design notes
 
