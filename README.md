@@ -107,3 +107,7 @@ Secrets: `JWT_SECRET`. Set it with `wrangler secret put JWT_SECRET --env=""`. Fo
 - **CIMD.** An `https://` `client_id` is fetched and validated: `client_id` must match the URL, no redirects, `redirect_uris` required, no shared-secret auth. Loopback redirect URIs may use any port (RFC 8252).
 - **Audience binding.** Tokens carry the `resource` they were issued for, and a token for `gmail` is rejected by `hubspot`. Website test tokens use `aud: "*"`.
 - **MCP transport.** Streamable HTTP with plain JSON responses, no SSE. Supports protocol versions 2024-11-05 through 2025-11-25 and JSON-RPC batches.
+
+## License
+
+[MIT](LICENSE). Service names and logos belong to their respective owners. mock4mcp is not affiliated with any vendor it imitates.

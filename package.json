@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Mock MCP servers (HubSpot, Gmail, ...) with a no-auth OAuth server, for testing MCP client integrations.",
+  "license": "MIT",
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "dev": "npm run registry && wrangler dev --env local",
