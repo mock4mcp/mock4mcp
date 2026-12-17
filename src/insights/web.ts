@@ -100,7 +100,16 @@ function clientKind(label: string): { kind: string; cls: string } {
 export async function adminStats(req: Request, env: Env, s: Site): Promise<Response> {
   const local = env.BASE_DOMAIN === "localhost";
   const access = local ? { ok: true as const, email: "local dev" } : await verifyAccess(req, env.ACCESS_TEAM_DOMAIN, env.ACCESS_AUD);
-  if (!access.ok) return new Response(access.reason, { status: access.status, headers: { "Content-Type": "text/plain" } });
+  if (!access.ok) {
+    // No Access token on www: Access may protect the apex instead, so send the browser there to log in.
+    // (The apex never redirects /admin back, so this can't loop.)
+    const host = new URL(req.url).hostname;
+    if (access.status === 403 && !req.headers.get("cf-access-jwt-assertion") && host === `www.${env.BASE_DOMAIN}`) {
+      const u = new URL(req.url);
+      return Response.redirect(`${s.origin("")}${u.pathname}${u.search}`, 302);
+    }
+    return new Response(access.reason, { status: access.status, headers: { "Content-Type": "text/plain" } });
+  }
   const url = new URL(req.url);
   const days = [7, 30, 90, 365].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 30;
   const st = await hub(env).stats(days);
