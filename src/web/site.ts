@@ -120,7 +120,7 @@ function landing(s: Site, env: Env): string {
     body: `<main>
 <section class="hero"><div class="wrap">
   <h1>Mock MCP servers for testing your AI integrations</h1>
-  <p class="lede">Realistic fake versions of ${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}. Real OAuth, fictional data, no accounts. Connect a server, inspect every request, and extend it with your own.</p>
+  <p class="lede">High-fidelity mock MCP servers for ${esc(listJoin(svcs.map((x) => x.mimics ?? x.name)))}, with standards-compliant OAuth and realistic sample data. Connect them to your AI assistant, inspect every request, and extend the catalog with your own services.</p>
   <p class="small muted" style="margin:-12px 0 24px;max-width:70ch"><strong style="color:var(--ink)">Free and open source.</strong> No plans, paid tiers or discounts; self-host if you need your own instance. Built for developers testing AI agents and MCP clients.</p>
   <nav class="jump" aria-label="Sections">${jump("connect", "Connect", "#connect", "Add a server to your assistant")}${jump("inspect", "Inspect", "#inspect", "See every request")}${jump("extend", "Extend", "#extend", "Mock your own services")}</nav>
 </div></section>
@@ -239,6 +239,11 @@ ${addToDialog()}
 <footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><span class="row" style="gap:18px"><a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="/llms.txt">llms.txt</a><a href="${esc(REPO_URL)}">GitHub</a></span></div></footer>
 ${SCRIPT}${ADDTO_SCRIPT}`,
   });
+}
+
+/** "a, b and c" */
+function listJoin(items: string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
 function jump(sec: Section, label: string, href: string, sub: string) {
