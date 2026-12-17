@@ -5,7 +5,15 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "build": { "command": "node scripts/build-registry.mjs" },
-  "vars": { "BASE_DOMAIN": "mock4mcp.dev" },
+  // TURNSTILE_SITE_KEY, ACCESS_TEAM_DOMAIN, ACCESS_AUD and WEB_ANALYTICS_TOKEN are public identifiers;
+  // the feature they enable stays off while empty. Secrets (JWT_SECRET, TURNSTILE_SECRET) are set with `wrangler secret put`.
+  "vars": {
+    "BASE_DOMAIN": "mock4mcp.dev",
+    "TURNSTILE_SITE_KEY": "",
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "WEB_ANALYTICS_TOKEN": ""
+  },
   "durable_objects": {
     "bindings": [
       { "name": "MOCK_STORE", "class_name": "MockStore" },
@@ -34,7 +42,8 @@
     // `npm run dev` — no routes, so *.localhost:8787 hostnames reach the worker untouched.
     "local": {
       "routes": [],
-      "vars": { "BASE_DOMAIN": "localhost" },
+      // Turnstile's official always-pass test key; pair it with the test secret in .dev.vars.
+      "vars": { "BASE_DOMAIN": "localhost", "TURNSTILE_SITE_KEY": "1x00000000000000000000AA" },
       "durable_objects": {
         "bindings": [
           { "name": "MOCK_STORE", "class_name": "MockStore" },

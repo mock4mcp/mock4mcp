@@ -36,6 +36,8 @@ const KNOWN_HOSTS: [RegExp, string][] = [
   [/(^|\.)goose-docs\.ai$|(^|\.)block\.xyz$/, "Goose"],
 ];
 
+export const KNOWN_ASSISTANT_NAMES = KNOWN_HOSTS.map(([, name]) => name);
+
 export function knownAssistant(clientId: string): string | undefined {
   try {
     const host = new URL(clientId).hostname;

@@ -70,7 +70,10 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 .kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
 `;
 
-export function page(opts: { title: string; body: string; head?: string; bare?: boolean; wwwOrigin?: string }): string {
+export function page(opts: { title: string; body: string; head?: string; bare?: boolean; wwwOrigin?: string; analyticsToken?: string }): string {
+  const beacon = opts.analyticsToken
+    ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: opts.analyticsToken }))}'></script>`
+    : "";
   const www = opts.wwwOrigin ?? "";
   const header = opts.bare
     ? ""
@@ -81,5 +84,5 @@ export function page(opts: { title: string; body: string; head?: string; bare?: 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(opts.title)}</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b3df5"/><text x="16" y="22" font-family="monospace" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">m4</text></svg>')}">
-<style>${CSS}</style>${opts.head ?? ""}</head><body>${header}${opts.body}</body></html>`;
+<style>${CSS}</style>${opts.head ?? ""}</head><body>${header}${opts.body}${beacon}</body></html>`;
 }

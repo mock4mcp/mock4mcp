@@ -8,6 +8,14 @@ export interface Env {
   JWT_SECRET: string;
   MOCK_STORE: DurableObjectNamespace<MockStore>;
   LOG_HUB: DurableObjectNamespace<LogHub>;
+  /** Cloudflare Turnstile (feedback votes). The widget is hidden until both are set. */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET?: string;
+  /** Cloudflare Access protecting /admin, e.g. "myteam.cloudflareaccess.com" and the app's AUD tag. */
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
+  /** Cloudflare Web Analytics beacon token (optional). */
+  WEB_ANALYTICS_TOKEN?: string;
 }
 
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };

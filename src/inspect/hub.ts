@@ -5,6 +5,7 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Env } from "../types";
 import type { LogEvent } from "./capture";
+import { castVote, initInsightTables, pruneUsage, pseudonym, readStats, recordToolCall, type Stats, type VoteResult } from "../insights/db";
 
 const RETAIN_MS = 48 * 3_600_000;
 const UNATTRIBUTED_MS = 6 * 3_600_000;
@@ -64,9 +65,20 @@ export class LogHub extends DurableObject<Env> {
     ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS events_owner ON events(owner, id)");
     ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS events_flow ON events(flow)");
     ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS events_client ON events(client_id)");
+    initInsightTables(ctx.storage.sql);
   }
 
-  record(ev: LogEvent): void {
+  async record(ev: LogEvent): Promise<void> {
+    // Year-long usage counters: one per tool call, keyed by a pseudonym of the test email.
+    const calls = ev.summary.split(", ").filter((x) => x.startsWith("tools/call"));
+    if (ev.owner && ev.service && calls.length) {
+      const owner = await pseudonym(this.env.JWT_SECRET, ev.owner);
+      for (const c of calls) recordToolCall(this.ctx.storage.sql, ev.service, ev.clientLabel ?? "Unknown client", owner, c.endsWith("(error)"));
+    }
+    this.recordEvent(ev);
+  }
+
+  private recordEvent(ev: LogEvent): void {
     const sql = this.ctx.storage.sql;
     const conn = ev.owner ? connKey(ev.service, ev.clientId, ev.owner) : null;
     sql.exec(
@@ -94,6 +106,7 @@ export class LogHub extends DurableObject<Env> {
     sql.exec("DELETE FROM events WHERE ts < ?", now - RETAIN_MS);
     sql.exec("DELETE FROM events WHERE owner IS NULL AND ts < ?", now - UNATTRIBUTED_MS);
     sql.exec("DELETE FROM events WHERE id <= (SELECT id FROM events ORDER BY id DESC LIMIT 1 OFFSET ?)", MAX_ROWS);
+    pruneUsage(sql);
   }
 
   connections(owner: string): Connection[] {
@@ -147,6 +160,21 @@ export class LogHub extends DurableObject<Env> {
       .toArray();
     if (!rows.length) return null;
     return { ...toSummary(rows[0]), detail: JSON.parse(String(rows[0].detail)) };
+  }
+
+  async vote(v: { voter: string; network: string; vote: 1 | -1; page: string; email?: string }): Promise<VoteResult> {
+    const day = new Date().toISOString().slice(0, 10);
+    return castVote(this.ctx.storage.sql, {
+      voter: await pseudonym(this.env.JWT_SECRET, `voter:${v.voter}`),
+      networkDay: await pseudonym(this.env.JWT_SECRET, `net:${v.network}:${day}`),
+      vote: v.vote,
+      page: v.page,
+      ownerHash: v.email ? await pseudonym(this.env.JWT_SECRET, v.email) : undefined,
+    });
+  }
+
+  stats(days: number): Stats {
+    return readStats(this.ctx.storage.sql, days);
   }
 
   clear(owner: string): number {

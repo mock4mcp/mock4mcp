@@ -32,6 +32,22 @@ Everything runs in a single Cloudflare Worker. The hostname picks the handler. E
 - Capture happens in `src/index.ts` (`waitUntil`, so responses aren't slowed). Handlers label requests via `annotate()` in `src/inspect/capture.ts`. Storage is a single SQLite Durable Object (`src/inspect/hub.ts`): 48h retention, 6h for unattributed traffic, bodies capped at 64 KB.
 - Viewing works like the sandbox: anyone who types an email can see that email's logs. IP-address and cookie headers are therefore stripped before storage. Bearer tokens are kept; they only grant access to the same fictional sandbox.
 
+## Usage stats and feedback
+
+- **Feedback:** a 👍/👎 widget appears on the website and inspector. Each vote is checked by Cloudflare Turnstile on the server; the Turnstile script loads only when someone clicks. There's one vote per browser (it can be changed) and at most 3 new voters per network per day.
+- **Stats:** `/admin/stats` shows active test users, connections, tool calls and errors by client and by server, a daily chart, and votes split into all humans versus people who actually connected a server. Usage counters are kept for about a year, separately from the 48-hour request log.
+- **Privacy:** only keyed HMACs of emails and networks are stored, never the raw values.
+
+Both are **off until configured** (in `wrangler.jsonc` vars, plus secrets):
+
+| Setting | Where | Enables |
+|---|---|---|
+| `TURNSTILE_SITE_KEY` (public) + `TURNSTILE_SECRET` (`wrangler secret put`) | Cloudflare dashboard → Turnstile → Add widget | the 👍/👎 widget |
+| `ACCESS_TEAM_DOMAIN` (e.g. `myteam.cloudflareaccess.com`) + `ACCESS_AUD` (the application's AUD tag) | Zero Trust → Access → Applications → self-hosted app for `www.<domain>/admin*` | `/admin/stats`. The Worker also verifies the Access JWT, so the page can't be reached if Access is misconfigured |
+| `WEB_ANALYTICS_TOKEN` (optional) | Analytics & Logs → Web Analytics | cookie-free page-view analytics |
+
+In local dev, `/admin/stats` is open and Turnstile uses its official always-pass test keys.
+
 ## Adding a mock server (config only)
 
 ```

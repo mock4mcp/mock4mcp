@@ -2,6 +2,7 @@
 import { SERVICES } from "../generated/registry";
 import { json, type Site } from "../lib/http";
 import type { Env } from "../types";
+import { feedbackWidget } from "../insights/web";
 import { page } from "./layout";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -257,10 +258,11 @@ const initial=new URLSearchParams(location.search).get('email')||localStorage.ge
 if(initial)start(initial);else $('#gate').hidden=false;
 </script>`;
 
-export function inspectorPage(s: Site): string {
+export function inspectorPage(s: Site, env: Env): string {
   return page({
     title: "Inspector · mock4mcp",
     wwwOrigin: s.origin("www"),
+    analyticsToken: env.WEB_ANALYTICS_TOKEN,
     head: `<style>${STYLE}</style>`,
     body: `<div id="gate" class="gate" hidden><div class="card">
   <div class="eyebrow">Request inspector</div>
@@ -275,6 +277,7 @@ export function inspectorPage(s: Site): string {
     <div class="seg" role="group" aria-label="Layout"><button type="button" data-group="0" aria-pressed="true">List</button><button type="button" data-group="1" aria-pressed="false">Group by connection</button></div>
     <button type="button" id="live" class="live"><span class="live-dot"></span>Live</button>
     <span style="flex:1"></span>
+    ${feedbackWidget(env, true)}
     <button type="button" id="clear">Clear my logs</button>
   </div>
   <div id="panes" class="panes">

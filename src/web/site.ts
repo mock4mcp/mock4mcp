@@ -6,6 +6,7 @@ import { userFromEmail } from "../mcp/engine";
 import type { Env, RegisteredService, ToolDef } from "../types";
 import { page } from "./layout";
 import { REPO_URL } from "../config";
+import { adminStats, feedbackApi, feedbackWidget } from "../insights/web";
 import { ADDTO_CSS, ADDTO_SCRIPT, addToButtons, addToDialog, serviceLogo } from "./addto";
 import { inspectorApi, inspectorPage } from "./inspector";
 
@@ -18,11 +19,13 @@ export async function handleWeb(req: Request, env: Env, s: Site): Promise<Respon
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (req.method === "OPTIONS") return preflight();
 
-  if (path === "/" && req.method === "GET") return html(landing(s));
-  if (path === "/inspector") return html(inspectorPage(s));
+  if (path === "/" && req.method === "GET") return html(landing(s, env));
+  if (path === "/inspector") return html(inspectorPage(s, env));
+  if (path === "/api/feedback" && req.method === "POST") return feedbackApi(req, env);
+  if (path === "/admin/stats" || path === "/admin") return adminStats(req, env, s);
   if (path.startsWith("/api/inspector/")) return inspectorApi(req, url, env, path);
   const m = /^\/servers\/([a-z0-9-]+)$/.exec(path);
-  if (m && SERVICES[m[1]]) return html(servicePage(s, SERVICES[m[1]]));
+  if (m && SERVICES[m[1]]) return html(servicePage(s, SERVICES[m[1]], env));
   if (path === "/api/services") {
     return json(
       services().map((svc) => ({
@@ -79,7 +82,7 @@ rs&&rs.addEventListener('click',async()=>{const email=tf.email.value;if(!email){
   rs.textContent=r.ok?'Sandbox reset':'Reset failed';setTimeout(()=>rs.textContent='Reset my sandbox',1800)});
 </script>`;
 
-function landing(s: Site): string {
+function landing(s: Site, env: Env): string {
   const svcs = services();
   const totalTools = svcs.reduce((n, x) => n + x.tools.length, 0);
   const rows = svcs
@@ -101,6 +104,7 @@ function landing(s: Site): string {
   return page({
     title: "mock4mcp — mock MCP servers for testing AI integrations",
     wwwOrigin: s.origin("www"),
+    analyticsToken: env.WEB_ANALYTICS_TOKEN,
     head: HEAD + `<style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
     body: `<main>
 <section class="hero"><div class="wrap">
@@ -218,7 +222,7 @@ function landing(s: Site): string {
 </div></section>
 ${addToDialog()}
 </main>
-<footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><a href="${esc(REPO_URL)}">GitHub</a></div></footer>
+<footer><div class="wrap row" style="justify-content:space-between;margin-bottom:14px">${feedbackWidget(env)}</div><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><a href="${esc(REPO_URL)}">GitHub</a></div></footer>
 ${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
@@ -270,12 +274,13 @@ function toolBlock(t: ToolDef): string {
   <pre><code>${esc(JSON.stringify(t.inputSchema, null, 2))}</code></pre></details>`;
 }
 
-function servicePage(s: Site, svc: RegisteredService): string {
+function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   const url = `${s.origin(svc.id)}/mcp`;
   return page({
     title: `${svc.name} · mock4mcp`,
     wwwOrigin: s.origin("www"),
     head: HEAD,
+    analyticsToken: env.WEB_ANALYTICS_TOKEN,
     body: `<main><section><div class="wrap split">
   <div>
     <div class="svc-head">${serviceLogo(svc, 52)}<div><div class="eyebrow" style="margin:0">Mock server</div><h1 style="font-size:34px;margin:0">${esc(svc.name)}</h1></div></div>
@@ -300,6 +305,6 @@ function servicePage(s: Site, svc: RegisteredService): string {
   <p class="muted" style="margin-top:0">Expand a tool to see its input schema.</p>
   ${svc.tools.map(toolBlock).join("\n")}
 </div></section></main>
-${addToDialog()}<footer><div class="wrap"><a href="/">← All servers</a></div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
+${addToDialog()}<footer><div class="wrap row" style="justify-content:space-between"><a href="/">← All servers</a>${feedbackWidget(env)}</div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }

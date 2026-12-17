@@ -94,7 +94,7 @@ const tool = async (service, token, name, args) => {
 console.log(`Smoke testing ${base.origin} as ${EMAIL}\n`);
 
 const home = await fetch(`${origin("www")}/`);
-check(home.ok && (await home.text()).includes("Available mock servers"), "website renders");
+check(home.ok && (await home.text()).includes("Pick a server and add it to your assistant"), "website renders");
 
 const hs = await oauthFlow("hubspot", process.env.SMOKE_CIMD);
 const init = await rpc("hubspot", hs, "initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "smoke", version: "1" } });
@@ -154,6 +154,24 @@ check(reqH.authorization?.startsWith("Bearer ") && detail.detail.reqBody.include
   "inspector: event detail has headers + request/response bodies, IP headers stripped", detail);
 const other = await fetch(`${origin("www")}/api/inspector/events/${toolEv?.id}?email=someone-else@example.com`);
 check(other.status === 404, "inspector: another email cannot read this event");
+
+// Feedback + stats (local dev only: production keeps them off until Turnstile/Access are configured).
+if (base.hostname === "localhost") {
+  const vote = (voter) => fetch(`${origin("www")}/api/feedback`, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ vote: 1, voter, token: "XXXX.DUMMY.TOKEN.XXXX", page: "/", email: EMAIL }) });
+  const codes = [];
+  for (let i = 0; i < 5; i++) codes.push((await vote(`smoke-voter-${Date.now()}-${i}`)).status);
+  check(codes.includes(429) && codes.every((c) => c === 200 || c === 429), `feedback: votes accepted, then capped per network (${codes.join(",")})`);
+  const bad = await fetch(`${origin("www")}/api/feedback`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ vote: 7, voter: "x", token: "t" }) });
+  check(bad.status === 400, "feedback: invalid vote rejected");
+  const st = await (await fetch(`${origin("www")}/admin/stats?format=json&days=7`)).json();
+  check(st.totals?.calls > 0 && st.byService?.some((x) => x.service === "hubspot") && st.byClient?.length > 0, "stats: usage counters populated", st.totals);
+  const page = await fetch(`${origin("www")}/admin/stats`);
+  check(page.ok && (await page.text()).includes("Daily active users"), "stats: admin page renders locally");
+} else {
+  const adm = await fetch(`${origin("www")}/admin/stats`);
+  check(adm.status === 404 || adm.status === 403, `admin stats not publicly reachable (${adm.status})`);
+}
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);
