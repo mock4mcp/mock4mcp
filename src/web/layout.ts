@@ -1,5 +1,17 @@
 import { esc } from "../lib/http";
 import { REPO_URL } from "../config";
+import { CLIENT_ICONS, UI_ICONS } from "../generated/icons";
+
+export type Section = "connect" | "inspect" | "extend";
+
+/** A Lucide icon on a gradient tile, e.g. tile("connect", 28). */
+export function tile(name: Section, size = 28, cls = ""): string {
+  const icon = Math.round(size * 0.56);
+  return `<span class="tile tile-${name}${cls ? " " + cls : ""}" style="width:${size}px;height:${size}px" aria-hidden="true"><svg width="${icon}" height="${icon}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${UI_ICONS[name] ?? ""}</svg></span>`;
+}
+
+const GH = CLIENT_ICONS.github;
+const githubIcon = GH ? `<svg class="gh" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${GH.path}"/></svg>` : "";
 
 export const CSS = /* css */ `
 :root{
@@ -26,6 +38,17 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .brand{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.02em}
 .brand b{color:var(--accent)}
 nav a{color:var(--muted);margin-left:22px;font-size:14px}
+header.top nav{display:flex;align-items:center;gap:4px}
+header.top nav a{display:inline-flex;align-items:center;gap:8px;margin-left:0;padding:6px 10px;border-radius:10px;color:var(--ink);font-weight:550;transition:background .15s}
+header.top nav a:hover{background:var(--soft);text-decoration:none}
+header.top nav a:hover .tile{transform:translateY(-1px) rotate(-6deg)}
+header.top nav .gh{opacity:.8}
+.tile{display:inline-grid;place-items:center;flex:none;border-radius:8px;color:#fff;transition:transform .18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(20,20,40,.18)}
+.tile.lg{border-radius:12px}
+.tile-connect{background:linear-gradient(135deg,#8b5cf6,#3b82f6)}
+.tile-inspect{background:linear-gradient(135deg,#06b6d4,#10b981)}
+.tile-extend{background:linear-gradient(135deg,#f59e0b,#ec4899)}
+@media (max-width:640px){header.top nav a{padding:6px 6px}header.top nav .lbl{display:none}}
 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:20ch;text-wrap:balance}
 h2{font-size:24px;letter-spacing:-.015em;margin:0 0 6px}
 h3{font-size:17px;margin:0 0 4px}
@@ -82,7 +105,7 @@ export function page(opts: { title: string; body: string; head?: string; bare?: 
     ? ""
     : `<header class="top"><div class="wrap">
   <a class="brand" href="${esc(www)}/">mock<b>4</b>mcp</a>
-  <nav><a href="${esc(www)}/#connect">Connect</a><a href="${esc(www)}/inspector">Inspect</a><a href="${esc(www)}/#extend">Extend</a><a href="${esc(REPO_URL)}">GitHub</a></nav>
+  <nav aria-label="Main"><a href="${esc(www)}/#connect">${tile("connect", 22)}<span class="lbl">Connect</span></a><a href="${esc(www)}/inspector">${tile("inspect", 22)}<span class="lbl">Inspect</span></a><a href="${esc(www)}/#extend">${tile("extend", 22)}<span class="lbl">Extend</span></a><a href="${esc(REPO_URL)}" aria-label="GitHub">${githubIcon}<span class="lbl">GitHub</span></a></nav>
 </div></header>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(opts.title)}</title>

@@ -4,7 +4,7 @@ import { esc, html, json, preflight, type Site } from "../lib/http";
 import { signJwt } from "../lib/jwt";
 import { userFromEmail } from "../mcp/engine";
 import type { Env, RegisteredService, ToolDef } from "../types";
-import { page } from "./layout";
+import { page, tile, type Section } from "./layout";
 import { REPO_URL } from "../config";
 import { adminStats, feedbackApi, feedbackWidget } from "../insights/web";
 import { ADDTO_CSS, ADDTO_SCRIPT, addToButtons, addToDialog, serviceLogo } from "./addto";
@@ -111,12 +111,11 @@ function landing(s: Site, env: Env): string {
 <section class="hero"><div class="wrap">
   <h1>Mock MCP servers for testing your AI integrations</h1>
   <p class="lede">Realistic fake versions of ${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}. Real OAuth, fictional data, no accounts. Connect a server, inspect every request, and extend it with your own.</p>
-  <nav class="jump"><a href="#connect"><b>1</b> Connect</a><a href="#inspect"><b>2</b> Inspect</a><a href="#extend"><b>3</b> Extend</a></nav>
+  <nav class="jump" aria-label="Sections">${jump("connect", "Connect", "#connect", "Add a server to your assistant")}${jump("inspect", "Inspect", "#inspect", "See every request")}${jump("extend", "Extend", "#extend", "Mock your own services")}</nav>
 </div></section>
 
 <section id="connect"><div class="wrap">
-  <div class="eyebrow">1 · Connect</div>
-  <h2>Pick a server and add it to your assistant</h2>
+  ${secHead("connect", "1 · Connect", "Pick a server and add it to your assistant")}
   <p class="muted" style="margin:0 0 20px">${svcs.length} servers, ${totalTools} tools. When your assistant asks you to sign in, enter <strong>any</strong> email address. It names your private sandbox of mock data, and writes persist until it re-seeds after 72 hours idle.</p>
   <div class="servers">${rows}</div>
   <details class="more-opts">
@@ -141,8 +140,7 @@ function landing(s: Site, env: Env): string {
 
 <section id="inspect"><div class="wrap split">
   <div>
-    <div class="eyebrow">2 · Inspect</div>
-    <h2>See exactly what your client sends</h2>
+    ${secHead("inspect", "2 · Inspect", "See exactly what your client sends")}
     <p class="muted">The request inspector records every request your assistant makes to the OAuth and MCP servers, grouped by connection (client, server and test email).</p>
     <ul class="checks">
       <li>Full request and response <strong>headers</strong> and <strong>bodies</strong>, shown separately</li>
@@ -169,8 +167,7 @@ function landing(s: Site, env: Env): string {
 </div></section>
 
 <section id="extend"><div class="wrap">
-  <div class="eyebrow">3 · Extend</div>
-  <h2>Open source. Add the services you need.</h2>
+  ${secHead("extend", "3 · Extend", "Open source. Add the services you need.")}
   <p class="muted" style="max-width:70ch">mock4mcp runs as a single Cloudflare Worker, and every mock server is just configuration. Clone it to mock the third-party MCP servers your product integrates with, run it locally or on your own domain, and contribute new services back.</p>
   <div class="row" style="margin:6px 0 30px"><a class="btn btn-primary" href="${esc(REPO_URL)}">${GITHUB_ICON}View on GitHub</a><a class="btn" href="${esc(REPO_URL)}#adding-a-mock-server-config-only">Read the config guide</a></div>
 
@@ -228,15 +225,27 @@ ${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
 
+function jump(sec: Section, label: string, href: string, sub: string) {
+  return `<a class="j-${sec}" href="${href}">${tile(sec, 36, "lg")}<span class="j-t"><b>${label}</b><small>${sub}</small></span></a>`;
+}
+
+function secHead(sec: Section, eyebrow: string, title: string) {
+  return `<div class="sec-head">${tile(sec, 48, "lg")}<div><div class="eyebrow">${eyebrow}</div><h2>${title}</h2></div></div>`;
+}
+
 const GITHUB_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-right:8px;vertical-align:-3px"><path d="${esc(SERVICES.github?.logoSvg?.path ?? "")}"/></svg>`;
 
 const HOME_CSS = /* css */ `
 .hero{padding:64px 0 40px}
 .hero h1{max-width:22ch}
-.jump{display:flex;gap:10px;flex-wrap:wrap}
-.jump a{margin-left:0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font-weight:600;font-size:14px}
-.jump a:hover{border-color:var(--accent);text-decoration:none}
-.jump b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 11px var(--mono)}
+.jump{display:flex;gap:12px;flex-wrap:wrap}
+.jump a{margin-left:0;display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.jump a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,20,40,.10)}
+.jump a:hover .tile{transform:rotate(-8deg) scale(1.05)}
+.jump a.j-connect:hover{border-color:#8b5cf6}.jump a.j-inspect:hover{border-color:#06b6d4}.jump a.j-extend:hover{border-color:#f59e0b}
+.jump .j-t{display:grid;line-height:1.25}.jump .j-t b{font-size:15px}.jump .j-t small{font-size:12px;color:var(--muted)}
+.sec-head{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.sec-head .eyebrow{margin-bottom:2px}.sec-head h2{margin:0}
 details.more-opts{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel)}
 details.more-opts summary{cursor:pointer;font-weight:600;font-size:14px}
 ul.checks{padding:0;list-style:none;margin:14px 0}
