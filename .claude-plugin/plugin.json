@@ -1,0 +1,11 @@
+{
+  "name": "mock4mcp",
+  "displayName": "mock4mcp",
+  "description": "Skills for testing with mock4mcp's mock MCP servers (HubSpot, Gmail, GitHub, Slack, Linear, Notion, Google Calendar): connect, smoke-test, run known-good scenarios, check a client's OAuth, and add new mock services.",
+  "version": "1.0.0",
+  "author": { "name": "mock4mcp contributors", "url": "https://github.com/mock4mcp" },
+  "homepage": "https://www.mock4mcp.dev",
+  "repository": "https://github.com/mock4mcp/mock4mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "mock", "testing", "oauth", "sandbox"]
+}

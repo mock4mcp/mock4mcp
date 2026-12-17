@@ -8,6 +8,7 @@ import { SERVICES } from "../generated/registry";
 import { type Site } from "../lib/http";
 import type { RegisteredService } from "../types";
 import { faqs, ISSUES_URL, llmsTxt, PRICING_LINE } from "./agents";
+import { SKILLS } from "../generated/skills";
 
 const services = () => Object.values(SERVICES).sort((a, b) => a.name.localeCompare(b.name));
 const CORS = { "Access-Control-Allow-Origin": "*" };
@@ -301,29 +302,6 @@ Tokens are signed and stateless; they expire on their own. Sandbox data re-seeds
 `);
 }
 
-const SKILL_MD = (s: Site) => `---
-name: mock4mcp
-description: Test an MCP client or AI agent against realistic mock MCP servers (HubSpot, Gmail, GitHub, Slack, Linear, Notion, Google Calendar) without real accounts.
----
-
-# Testing with mock4mcp
-
-Use mock4mcp when you need to exercise an MCP integration without touching real accounts.
-
-## Steps
-
-1. Pick a server from ${s.origin("www")}/.well-known/mcp/server-cards.json (or ${s.origin("www")}/llms.txt).
-2. Get a token: \`POST ${s.origin("www")}/api/token\` with \`{"email":"<any test email>"}\`, or run the OAuth flow (any email works at sign-in).
-3. Call the server: \`POST https://<id>.mock4mcp.dev/mcp\` with \`Authorization: Bearer <token>\` and JSON-RPC \`initialize\`, \`tools/list\`, \`tools/call\`.
-4. Writes persist in the sandbox for that email, so create-then-read flows work. Reset with \`POST ${s.origin("www")}/api/reset\`.
-5. Inspect every request and response at ${s.origin("www")}/inspector?email=<the same email>.
-
-## Notes
-
-- All data is sample data; sending email or posting messages is simulated.
-- Tool names follow each product's official MCP server where documented.
-`;
-
 async function sha256hex(text: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -332,18 +310,20 @@ async function sha256hex(text: string) {
 export async function agentSkillsIndex(s: Site) {
   return jsonRes({
     $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-    skills: [{
-      name: "mock4mcp",
+    skills: await Promise.all(SKILLS.map(async (k) => ({
+      name: k.name,
       type: "skill-md",
-      description: "Test an MCP client or AI agent against realistic mock MCP servers without real accounts.",
-      url: `${s.origin("www")}/.well-known/agent-skills/mock4mcp/SKILL.md`,
-      digest: `sha256:${await sha256hex(SKILL_MD(s))}`,
-    }],
+      description: k.description,
+      url: `${s.origin("www")}/.well-known/agent-skills/${k.name}/SKILL.md`,
+      digest: `sha256:${await sha256hex(k.content)}`,
+    }))),
   });
 }
 
-export function agentSkill(s: Site) {
-  return md(SKILL_MD(s));
+/** /.well-known/agent-skills/<name>/SKILL.md */
+export function agentSkill(name: string): Response | null {
+  const k = SKILLS.find((x) => x.name === name);
+  return k ? md(k.content) : null;
 }
 
 // ---------------------------------------------------------------- WebMCP

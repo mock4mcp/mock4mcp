@@ -33,7 +33,11 @@ export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionC
   if (path === "/.well-known/mcp.json") return serverCardsIndex(s);
   if (path === "/auth.md") return authMd(s);
   if (path === "/.well-known/agent-skills/index.json") return agentSkillsIndex(s);
-  if (path === "/.well-known/agent-skills/mock4mcp/SKILL.md") return agentSkill(s);
+  const skill = /^\/\.well-known\/agent-skills\/([a-z0-9-]+)\/SKILL\.md$/.exec(path);
+  if (skill) {
+    const res = agentSkill(skill[1]);
+    if (res) return res;
+  }
   if (path.startsWith("/.well-known/oauth-authorization-server") || path.startsWith("/.well-known/openid-configuration")) {
     return json(authServerMetadata(s), 200, { "Cache-Control": "public, max-age=300" });
   }
@@ -225,8 +229,9 @@ function landing(s: Site, env: Env): string {
       <h3 style="margin-bottom:12px">Make it yours</h3>
       ${step(1, "Clone and run", `<code>git clone ${esc(REPO_URL)}.git</code>, then <code>npm install</code> and <code>npm run dev</code>. Servers run at <code>http://&lt;service&gt;.localhost:8787/mcp</code>.`)}
       ${step(2, "Add a service folder", "Create <code>services/&lt;id&gt;/</code> with <code>service.json</code>, <code>tools.json</code> and <code>data/*.json</code>. The folder name becomes the subdomain. No TypeScript needed.")}
-      ${step(3, "Test it", "<code>npm test</code> validates every config and runs each tool. <code>npm run smoke</code> runs the full OAuth and MCP flow.")}
-      ${step(4, "Deploy or contribute", "Set <code>BASE_DOMAIN</code> and the routes in <code>wrangler.jsonc</code>, then <code>npm run deploy</code> to your own domain. Or open a pull request so everyone gets the new mock.")}
+      ${step(3, "Test it with skills", "Install the Agent Skills in Claude Code with <code>/plugin install mock4mcp --marketplace mock4mcp/mock4mcp</code>, then ask it to smoke-test a server or run the test scenarios. Other agents can load them from <code>/.well-known/agent-skills/index.json</code>.")}
+      ${step(4, "Test it", "<code>npm test</code> validates every config and runs each tool. <code>npm run smoke</code> runs the full OAuth and MCP flow.")}
+      ${step(5, "Deploy or contribute", "Set <code>BASE_DOMAIN</code> and the routes in <code>wrangler.jsonc</code>, then <code>npm run deploy</code> to your own domain. Or open a pull request so everyone gets the new mock.")}
     </div>
     <div>
       <pre><code>services/linear/

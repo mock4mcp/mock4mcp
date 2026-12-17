@@ -1,0 +1,15 @@
+{
+  "name": "mock4mcp",
+  "owner": { "name": "mock4mcp contributors", "url": "https://github.com/mock4mcp" },
+  "description": "Skills for testing MCP clients and AI agents against mock4mcp's mock MCP servers.",
+  "plugins": [
+    {
+      "name": "mock4mcp",
+      "source": "./",
+      "description": "Connect to, smoke-test and write scenarios against mock MCP servers; check a client's OAuth; add new mock services.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["mcp", "testing", "mock"]
+    }
+  ]
+}

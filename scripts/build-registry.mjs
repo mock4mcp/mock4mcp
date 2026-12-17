@@ -126,6 +126,27 @@ writeIfChanged(
   `// GENERATED from brand/logo.svg by scripts/build-registry.mjs — do not edit.\nexport const LOGO_INNER = ${JSON.stringify(logoInner)};\n`,
 );
 
+// Agent Skills: skills/<name>/SKILL.md is the single source for the Claude Code plugin and the
+// website's /.well-known/agent-skills index.
+const skillsDir = join(root, "skills");
+const skills = existsSync(skillsDir)
+  ? readdirSync(skillsDir).filter((d) => existsSync(join(skillsDir, d, "SKILL.md"))).sort().map((dir) => {
+      const content = readFileSync(join(skillsDir, dir, "SKILL.md"), "utf8");
+      const fm = /^---\n([\s\S]*?)\n---/.exec(content)?.[1] ?? "";
+      const field = (k) => new RegExp(`^${k}:\\s*(.+)$`, "m").exec(fm)?.[1]?.trim();
+      const name = field("name") ?? dir;
+      const description = field("description");
+      if (name !== dir) errors.push(`skills/${dir}: frontmatter name "${name}" must match the folder name`);
+      if (!description) errors.push(`skills/${dir}: frontmatter needs a description`);
+      return { name, description, content };
+    })
+  : [];
+writeIfChanged(
+  join(dirname(outFile), "skills.ts"),
+  `// GENERATED from skills/*/SKILL.md by scripts/build-registry.mjs — do not edit.\nexport const SKILLS: { name: string; description: string; content: string }[] = ${JSON.stringify(skills, null, 1)};\n`,
+);
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+
 // UI icons from lucide-static (ISC): keep only the inner shapes; the site wraps them in its own <svg>.
 const UI_ICON_NAMES = { connect: "plug-zap", inspect: "scan-search", extend: "puzzle" };
 const uiIcons = {};

@@ -28,6 +28,26 @@ A service's `"logo": "simple-icons:<slug>"` is resolved to an inline SVG at buil
 
 Everything runs in a single Cloudflare Worker. The hostname picks the handler. Each `(service, email)` pair gets its own Durable Object sandbox. It is seeded from fixtures, keeps writes, and re-seeds after 72 hours idle, when the fixtures change, or when you click "Reset" on the website.
 
+## Agent Skills (Claude Code plugin)
+
+Five skills that teach coding agents to test against mock4mcp:
+
+| Skill | Use it to |
+|---|---|
+| `mock4mcp` | connect to and call the mock servers (URLs, test tokens, shell helpers) |
+| `mock4mcp-smoke-test` | check one or all servers end to end and report ✓/✗ |
+| `mock4mcp-test-scenarios` | run ready-made scenarios with exact expected results on fresh seed data |
+| `mock4mcp-oauth-check` | verify your MCP client's OAuth flow and diagnose failures with the inspector |
+| `mock4mcp-add-service` | add a new mock service with JSON config |
+
+Install in Claude Code:
+
+```
+/plugin install mock4mcp --marketplace mock4mcp/mock4mcp
+```
+
+On older Claude Code versions, run `/plugin marketplace add mock4mcp/mock4mcp` and then `/plugin install mock4mcp@mock4mcp`. Ask "smoke-test the Gmail mock", or run `/mock4mcp:mock4mcp-smoke-test`. The same skills are published for other agents at `https://www.mock4mcp.dev/.well-known/agent-skills/index.json`. Their source is `skills/<name>/SKILL.md`; check changes with `claude plugin validate .`.
+
 ## Request inspector
 
 `www.mock4mcp.dev/inspector` shows every request to the OAuth and MCP hosts for a test email: method, URL, status, timing, request and response **headers** and **bodies**. JSON-RPC tool results are also decoded from `result.content[].text`. Each request has a "Copy as cURL" button and a deep link (`#e<id>`).

@@ -57,6 +57,7 @@ ${list.map((x) => serverLine(s, x)).join("\n")}
 - [API catalog](${www}/.well-known/api-catalog) and [OpenAPI description](${www}/openapi.json) of the helper API.
 - [Site search for agents](${www}/.well-known/search?q=gmail): Markdown results.
 - [auth.md](${www}/auth.md): how agents get credentials.
+- [Agent Skills](${www}/.well-known/agent-skills/index.json): smoke tests, ready-made test scenarios, OAuth checks. Claude Code: \`/plugin install mock4mcp --marketplace mock4mcp/mock4mcp\`.
 - Any page can be requested as Markdown with \`Accept: text/markdown\`.
 - [Services API](${www}/api/services): a compact JSON list of servers and tool names.
 - [OAuth authorization server metadata](${s.origin("oauth")}/.well-known/oauth-authorization-server): supports PKCE (S256), Client ID Metadata Documents and Dynamic Client Registration.
