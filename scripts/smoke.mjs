@@ -169,8 +169,13 @@ if (base.hostname === "localhost") {
   const page = await fetch(`${origin("www")}/admin/stats`);
   check(page.ok && (await page.text()).includes("Daily active users"), "stats: admin page renders locally");
 } else {
+  // Unauthenticated visitors must never see stats: either the page is disabled (404/403) or they end
+  // up on the Cloudflare Access login.
   const adm = await fetch(`${origin("www")}/admin/stats`);
-  check(adm.status === 404 || adm.status === 403, `admin stats not publicly reachable (${adm.status})`);
+  const body = await adm.text();
+  const onAccessLogin = new URL(adm.url).hostname.endsWith(".cloudflareaccess.com");
+  check(!body.includes("Daily active users") && (adm.status === 404 || adm.status === 403 || onAccessLogin),
+    `admin stats not publicly reachable (${adm.status} at ${new URL(adm.url).hostname})`);
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
