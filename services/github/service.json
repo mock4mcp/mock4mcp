@@ -1,0 +1,17 @@
+{
+  "id": "github",
+  "name": "Mock GitHub",
+  "mimics": "GitHub",
+  "logo": "simple-icons:github",
+  "icon": "GH",
+  "color": "#24292f",
+  "version": "1.0.0",
+  "resetAfterHours": 72,
+  "description": "A fake GitHub account with repositories, issues, pull requests, commits and file contents. Tool names follow the official GitHub MCP server (issue_read, issue_write, pull_request_read, …).",
+  "scopes": [
+    "repo",
+    "read:org",
+    "read:user"
+  ],
+  "instructions": "This is a MOCK GitHub provided by mock4mcp.dev for testing. All repositories, issues and users are fictional. Call get_me first to learn the user's login; the user belongs to the 'lumen-labs' organization."
+}

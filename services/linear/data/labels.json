@@ -1,0 +1,27 @@
+[
+  {
+    "id": "lbl-0",
+    "name": "Bug",
+    "color": "#eb5757"
+  },
+  {
+    "id": "lbl-1",
+    "name": "Feature",
+    "color": "#5e6ad2"
+  },
+  {
+    "id": "lbl-2",
+    "name": "Improvement",
+    "color": "#4ea7fc"
+  },
+  {
+    "id": "lbl-3",
+    "name": "Tech debt",
+    "color": "#f2994a"
+  },
+  {
+    "id": "lbl-4",
+    "name": "Security",
+    "color": "#e5484d"
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "6600401",
+    "type": "NOTE",
+    "ownerId": "{{string(user.accountId)}}",
+    "createdAt": "{{daysAgo(4)}}",
+    "updatedAt": "{{daysAgo(4)}}",
+    "associations": {
+      "contactIds": [
+        "5100101"
+      ],
+      "companyIds": [
+        "18234001"
+      ],
+      "dealIds": [
+        "9300201"
+      ],
+      "ticketIds": []
+    },
+    "metadata": {
+      "body": "Priya confirmed legal has the renewal contract. Expect signature before end of month; she asked for a 12-month price lock."
+    }
+  },
+  {
+    "id": "6600402",
+    "type": "TASK",
+    "ownerId": "{{string(user.accountId)}}",
+    "createdAt": "{{daysAgo(2)}}",
+    "updatedAt": "{{daysAgo(2)}}",
+    "associations": {
+      "contactIds": [
+        "5100106"
+      ],
+      "companyIds": [
+        "18234004"
+      ],
+      "dealIds": [
+        "9300203"
+      ],
+      "ticketIds": []
+    },
+    "metadata": {
+      "subject": "Send security questionnaire to Lumen Harbor",
+      "body": "Samuel needs the completed HECVAT before the presentation.",
+      "status": "NOT_STARTED",
+      "priority": "HIGH",
+      "taskType": "EMAIL",
+      "dueDate": "{{daysFromNow(3)}}"
+    }
+  },
+  {
+    "id": "6600403",
+    "type": "NOTE",
+    "ownerId": "71230045",
+    "createdAt": "{{daysAgo(9)}}",
+    "updatedAt": "{{daysAgo(9)}}",
+    "associations": {
+      "contactIds": [
+        "5100111"
+      ],
+      "companyIds": [
+        "18234007"
+      ],
+      "dealIds": [
+        "9300205"
+      ],
+      "ticketIds": []
+    },
+    "metadata": {
+      "body": "Site visit went well. Mei wants integration timeline for both plants."
+    }
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "key": "lumen-labs/atlas-api#415",
+    "repo": "lumen-labs/atlas-api",
+    "number": 415,
+    "title": "fix(ratelimit): make bucket refill atomic",
+    "body": "Fixes #412. Moves refill into a single Lua script and returns 429 with Retry-After.",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "user": {
+      "login": "{{user.handle}}"
+    },
+    "head": {
+      "ref": "fix/ratelimit-atomic",
+      "sha": "9c1e44d"
+    },
+    "base": {
+      "ref": "main"
+    },
+    "requested_reviewers": [
+      {
+        "login": "mira-chen"
+      }
+    ],
+    "labels": [
+      "bug"
+    ],
+    "additions": 86,
+    "deletions": 31,
+    "changed_files": 3,
+    "created_at": "{{hoursAgo(26)}}",
+    "updated_at": "{{hoursAgo(4)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/pull/415",
+    "files": [
+      {
+        "filename": "src/middleware/ratelimit.ts",
+        "status": "modified",
+        "additions": 48,
+        "deletions": 27
+      },
+      {
+        "filename": "src/middleware/ratelimit.lua",
+        "status": "added",
+        "additions": 31,
+        "deletions": 0
+      },
+      {
+        "filename": "test/ratelimit.test.ts",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 4
+      }
+    ]
+  },
+  {
+    "key": "lumen-labs/atlas-api#411",
+    "repo": "lumen-labs/atlas-api",
+    "number": 411,
+    "title": "chore(deps): bump pg from 8.11 to 8.13",
+    "body": "Automated dependency update.",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "user": {
+      "login": "dependabot[bot]"
+    },
+    "head": {
+      "ref": "dependabot/npm/pg-8.13",
+      "sha": "b77a210"
+    },
+    "base": {
+      "ref": "main"
+    },
+    "requested_reviewers": [],
+    "labels": [
+      "dependencies"
+    ],
+    "additions": 12,
+    "deletions": 12,
+    "changed_files": 2,
+    "created_at": "{{daysAgo(4)}}",
+    "updated_at": "{{daysAgo(4)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/pull/411",
+    "files": [
+      {
+        "filename": "package.json",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "filename": "package-lock.json",
+        "status": "modified",
+        "additions": 11,
+        "deletions": 11
+      }
+    ]
+  },
+  {
+    "key": "lumen-labs/atlas-web#223",
+    "repo": "lumen-labs/atlas-web",
+    "number": 223,
+    "title": "Dark mode tooltip contrast",
+    "body": "Fixes #221.",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "user": {
+      "login": "lena-k"
+    },
+    "head": {
+      "ref": "lena/tooltip-contrast",
+      "sha": "41de0aa"
+    },
+    "base": {
+      "ref": "main"
+    },
+    "requested_reviewers": [
+      {
+        "login": "{{user.handle}}"
+      }
+    ],
+    "labels": [
+      "ui"
+    ],
+    "additions": 9,
+    "deletions": 3,
+    "changed_files": 1,
+    "created_at": "{{daysAgo(1)}}",
+    "updated_at": "{{hoursAgo(6)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-web/pull/223",
+    "files": [
+      {
+        "filename": "src/components/Chart/Tooltip.css",
+        "status": "modified",
+        "additions": 9,
+        "deletions": 3
+      }
+    ]
+  },
+  {
+    "key": "lumen-labs/atlas-api#399",
+    "repo": "lumen-labs/atlas-api",
+    "number": 399,
+    "title": "Idempotent webhook delivery",
+    "body": "Fixes #398.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "merged_at": "{{daysAgo(27)}}",
+    "user": {
+      "login": "{{user.handle}}"
+    },
+    "head": {
+      "ref": "fix/webhook-idempotency",
+      "sha": "e03b9f1"
+    },
+    "base": {
+      "ref": "main"
+    },
+    "requested_reviewers": [],
+    "labels": [
+      "bug"
+    ],
+    "additions": 140,
+    "deletions": 22,
+    "changed_files": 5,
+    "created_at": "{{daysAgo(29)}}",
+    "updated_at": "{{daysAgo(27)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/pull/399",
+    "files": []
+  }
+]

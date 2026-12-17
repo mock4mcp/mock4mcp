@@ -1,0 +1,13 @@
+{
+  "id": "hubspot",
+  "name": "Mock HubSpot",
+  "mimics": "HubSpot CRM",
+  "description": "A fake HubSpot CRM portal with contacts, companies, deals, tickets, notes and tasks. Tool names and payloads follow HubSpot's CRM v3 conventions.",
+  "icon": "HS",
+  "logo": "simple-icons:hubspot",
+  "color": "#ff7a59",
+  "version": "1.0.0",
+  "resetAfterHours": 72,
+  "scopes": ["crm.objects.contacts.read", "crm.objects.contacts.write", "crm.objects.companies.read", "crm.objects.deals.read", "tickets"],
+  "instructions": "This is a MOCK HubSpot CRM provided by mock4mcp.dev for testing. All data is fictional and private to the signed-in test user. Object types: contacts, companies, deals, tickets. Use hubspot-search-objects to find records, hubspot-batch-read-objects to fetch by id, and hubspot-list-associations to traverse relationships."
+}

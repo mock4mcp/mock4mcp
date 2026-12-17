@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cmt-1",
+    "issueId": "iss-ENG-318",
+    "body": "PR is up: lumen-labs/atlas-api#415.",
+    "user": {
+      "name": "Mira Chen"
+    },
+    "createdAt": "{{daysAgo(1)}}"
+  },
+  {
+    "id": "cmt-2",
+    "issueId": "iss-ENG-318",
+    "body": "Reviewing today; need a test with a 1ms TTL.",
+    "user": {
+      "name": "{{user.name}}"
+    },
+    "createdAt": "{{daysAgo(0.5)}}"
+  },
+  {
+    "id": "cmt-3",
+    "issueId": "iss-DES-88",
+    "body": "Brightpath wants this before their QBR.",
+    "user": {
+      "name": "Sam Patel"
+    },
+    "createdAt": "{{daysAgo(4)}}"
+  }
+]

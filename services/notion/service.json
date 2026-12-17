@@ -1,0 +1,13 @@
+{
+  "id": "notion",
+  "name": "Mock Notion",
+  "mimics": "Notion",
+  "logo": "simple-icons:notion",
+  "icon": "N",
+  "color": "#191919",
+  "version": "1.0.0",
+  "resetAfterHours": 72,
+  "description": "A fake Notion workspace with a wiki, meeting notes, a Tasks database and comments. Tool names follow Notion's MCP server (notion-search, notion-fetch, notion-create-pages, …).",
+  "scopes": [],
+  "instructions": "This is a MOCK Notion workspace provided by mock4mcp.dev for testing. All pages are fictional. Use notion-search to find pages, then notion-fetch with the page id or URL."
+}

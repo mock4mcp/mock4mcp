@@ -1,0 +1,421 @@
+[
+  {
+    "name": "hubspot-get-user-details",
+    "title": "Get user details",
+    "description": "Get the authenticated user's HubSpot account details: user id, hub (portal) id, owner id, time zone, currency and granted scopes. Call this first to learn which portal you're working in.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true, "openWorldHint": false },
+    "handler": {
+      "type": "static",
+      "response": {
+        "user": "{{user.email}}",
+        "userId": "{{user.accountId}}",
+        "ownerId": "{{string(user.accountId)}}",
+        "hubId": "{{user.accountId}}",
+        "hubDomain": "{{user.domain}}",
+        "accountType": "STANDARD",
+        "timeZone": "America/New_York",
+        "companyCurrency": "USD",
+        "appId": 4815162,
+        "tokenType": "ACCESS_TOKEN",
+        "scopes": ["crm.objects.contacts.read", "crm.objects.contacts.write", "crm.objects.companies.read", "crm.objects.companies.write", "crm.objects.deals.read", "crm.objects.deals.write", "tickets", "crm.objects.owners.read"]
+      }
+    }
+  },
+  {
+    "name": "hubspot-list-objects",
+    "title": "List CRM objects",
+    "description": "List CRM records of one object type (contacts, companies, deals or tickets), ordered by id, with cursor pagination. Use 'properties' to choose which properties are returned.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"], "description": "The CRM object type to list" },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10, "description": "Maximum number of results per page" },
+        "after": { "type": "string", "description": "Paging cursor token from the previous response's paging.next.after" },
+        "properties": { "type": "array", "items": { "type": "string" }, "description": "Properties to include in the response, e.g. [\"email\", \"firstname\"]" },
+        "archived": { "type": "boolean", "default": false, "description": "Whether to return only archived results" }
+      },
+      "required": ["objectType"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "{{args.objectType}}",
+      "where": [{ "field": "archived", "op": "eq", "value": "{{args.archived ?? false}}" }],
+      "sort": { "default": { "field": "id", "direction": "asc" } },
+      "pagination": { "limit": "args.limit", "cursor": "args.after", "defaultLimit": 10, "maxLimit": 100 },
+      "project": { "input": "args.properties", "under": "properties" },
+      "response": {
+        "results": "{{results}}",
+        "paging": { "$if": "nextCursor", "then": { "next": { "after": "{{nextCursor}}", "link": "?after={{nextCursor}}" } } }
+      }
+    }
+  },
+  {
+    "name": "hubspot-search-objects",
+    "title": "Search CRM objects",
+    "description": "Search CRM records using a free-text query and/or filter groups (filters within a group are ANDed, groups are ORed). Operators: EQ, NEQ, LT, LTE, GT, GTE, BETWEEN, IN, NOT_IN, HAS_PROPERTY, NOT_HAS_PROPERTY, CONTAINS_TOKEN, NOT_CONTAINS_TOKEN.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "query": { "type": "string", "description": "Text to search across the default searchable properties (name, email, domain, phone, deal name, subject…)" },
+        "filterGroups": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "propertyName": { "type": "string" },
+                    "operator": { "type": "string", "enum": ["EQ", "NEQ", "LT", "LTE", "GT", "GTE", "BETWEEN", "IN", "NOT_IN", "HAS_PROPERTY", "NOT_HAS_PROPERTY", "CONTAINS_TOKEN", "NOT_CONTAINS_TOKEN"] },
+                    "value": { "type": "string" },
+                    "highValue": { "type": "string" },
+                    "values": { "type": "array", "items": { "type": "string" } }
+                  },
+                  "required": ["propertyName", "operator"]
+                }
+              }
+            },
+            "required": ["filters"]
+          }
+        },
+        "sorts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "propertyName": { "type": "string" }, "direction": { "type": "string", "enum": ["ASCENDING", "DESCENDING"] } },
+            "required": ["propertyName"]
+          }
+        },
+        "properties": { "type": "array", "items": { "type": "string" } },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 },
+        "after": { "type": "string" }
+      },
+      "required": ["objectType"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "{{args.objectType}}",
+      "where": [{ "field": "archived", "op": "eq", "value": false }],
+      "search": {
+        "text": "{{args.query}}",
+        "fields": ["properties.firstname", "properties.lastname", "properties.email", "properties.phone", "properties.company", "properties.name", "properties.domain", "properties.website", "properties.dealname", "properties.subject", "properties.content", "id"]
+      },
+      "filterGroups": { "input": "args.filterGroups", "fieldPrefix": "properties." },
+      "sort": { "input": "args.sorts", "fieldPrefix": "properties.", "default": { "field": "id", "direction": "asc" } },
+      "pagination": { "limit": "args.limit", "cursor": "args.after", "defaultLimit": 10, "maxLimit": 100 },
+      "project": { "input": "args.properties", "under": "properties" },
+      "response": {
+        "total": "{{total}}",
+        "results": "{{results}}",
+        "paging": { "$if": "nextCursor", "then": { "next": { "after": "{{nextCursor}}" } } }
+      }
+    }
+  },
+  {
+    "name": "hubspot-batch-read-objects",
+    "title": "Batch read CRM objects",
+    "description": "Read up to 100 CRM records of one object type by id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "inputs": {
+          "type": "array", "minItems": 1, "maxItems": 100,
+          "items": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] }
+        },
+        "properties": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["objectType", "inputs"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "get",
+      "collection": "{{args.objectType}}",
+      "each": "args.inputs",
+      "id": "{{item.id}}",
+      "project": { "input": "args.properties", "under": "properties" },
+      "notFound": "Could not get some {{args.objectType}} objects, they may be deleted or not exist. Check that ids are valid. id={{id}}",
+      "response": {
+        "status": "COMPLETE",
+        "results": "{{results}}",
+        "numErrors": { "$if": "len(errors)", "then": "{{len(errors)}}" },
+        "errors": { "$if": "len(errors)", "then": "{{errors}}" },
+        "startedAt": "{{now()}}",
+        "completedAt": "{{now()}}"
+      }
+    }
+  },
+  {
+    "name": "hubspot-batch-create-objects",
+    "title": "Batch create CRM objects",
+    "description": "Create up to 100 CRM records of one object type. Each input has a 'properties' map of internal property names to values (use hubspot-list-properties to discover names).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "inputs": {
+          "type": "array", "minItems": 1, "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": { "properties": { "type": "object", "description": "e.g. {\"email\": \"ada@example.com\", \"firstname\": \"Ada\"}" } },
+            "required": ["properties"]
+          }
+        }
+      },
+      "required": ["objectType", "inputs"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false },
+    "handler": {
+      "type": "create",
+      "collection": "{{args.objectType}}",
+      "each": "args.inputs",
+      "idStrategy": { "kind": "numeric", "length": 11 },
+      "record": {
+        "id": "{{newId}}",
+        "properties": "{{merge(obj('hubspot_owner_id', string(user.accountId)), item.properties, obj('hs_object_id', newId, 'createdate', now(), 'lastmodifieddate', now()))}}",
+        "createdAt": "{{now()}}",
+        "updatedAt": "{{now()}}",
+        "archived": false
+      },
+      "response": { "status": "COMPLETE", "results": "{{results}}", "startedAt": "{{now()}}", "completedAt": "{{now()}}" }
+    }
+  },
+  {
+    "name": "hubspot-batch-update-objects",
+    "title": "Batch update CRM objects",
+    "description": "Update properties on up to 100 existing CRM records of one object type. Properties not included are left unchanged.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "inputs": {
+          "type": "array", "minItems": 1, "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": { "id": { "type": "string" }, "properties": { "type": "object" } },
+            "required": ["id", "properties"]
+          }
+        }
+      },
+      "required": ["objectType", "inputs"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true },
+    "handler": {
+      "type": "update",
+      "collection": "{{args.objectType}}",
+      "each": "args.inputs",
+      "id": "{{item.id}}",
+      "patch": { "properties": "{{merge(item.properties, obj('lastmodifieddate', now()))}}", "updatedAt": "{{now()}}" },
+      "notFound": "Object not found. objectId are usually numeric. id={{id}}",
+      "response": { "status": "COMPLETE", "results": "{{results}}", "startedAt": "{{now()}}", "completedAt": "{{now()}}" }
+    }
+  },
+  {
+    "name": "hubspot-list-associations",
+    "title": "List associations",
+    "description": "List the records of another object type associated with a CRM record, e.g. the companies a contact belongs to or the contacts on a deal.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"], "description": "Type of the source record" },
+        "objectId": { "type": "string", "description": "Id of the source record" },
+        "toObjectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"], "description": "Type of associated records to return" },
+        "after": { "type": "string" }
+      },
+      "required": ["objectType", "objectId", "toObjectType"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "associations",
+      "where": [
+        { "field": "fromObjectType", "op": "eq", "value": "{{args.objectType}}" },
+        { "field": "fromObjectId", "op": "eq", "value": "{{args.objectId}}" },
+        { "field": "toObjectType", "op": "eq", "value": "{{args.toObjectType}}" }
+      ],
+      "pagination": { "cursor": "args.after", "defaultLimit": 100, "maxLimit": 500 },
+      "response": {
+        "results": { "$map": "results", "as": "a", "to": { "toObjectId": "{{number(a.toObjectId)}}", "associationTypes": "{{a.associationTypes}}" } },
+        "paging": { "$if": "nextCursor", "then": { "next": { "after": "{{nextCursor}}" } } }
+      }
+    }
+  },
+  {
+    "name": "hubspot-batch-create-associations",
+    "title": "Batch create associations",
+    "description": "Associate records of one object type with records of another, e.g. link contacts to a company.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fromObjectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "toObjectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "inputs": {
+          "type": "array", "minItems": 1, "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] },
+              "to": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] },
+              "types": {
+                "type": "array",
+                "items": { "type": "object", "properties": { "associationCategory": { "type": "string", "enum": ["HUBSPOT_DEFINED", "USER_DEFINED", "INTEGRATOR_DEFINED"] }, "associationTypeId": { "type": "integer" } } }
+              }
+            },
+            "required": ["from", "to"]
+          }
+        }
+      },
+      "required": ["fromObjectType", "toObjectType", "inputs"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false },
+    "handler": {
+      "type": "create",
+      "collection": "associations",
+      "each": "args.inputs",
+      "idStrategy": { "kind": "sequence" },
+      "record": {
+        "fromObjectType": "{{args.fromObjectType}}",
+        "fromObjectId": "{{item.from.id}}",
+        "toObjectType": "{{args.toObjectType}}",
+        "toObjectId": "{{item.to.id}}",
+        "associationTypes": {
+          "$if": "item.types",
+          "then": { "$map": "item.types", "as": "t", "to": { "category": "{{t.associationCategory ?? 'HUBSPOT_DEFINED'}}", "typeId": "{{t.associationTypeId}}", "label": null } },
+          "else": [{ "category": "HUBSPOT_DEFINED", "typeId": 1, "label": null }]
+        }
+      },
+      "response": {
+        "status": "COMPLETE",
+        "results": { "$map": "results", "as": "r", "to": { "fromObjectTypeId": "{{r.fromObjectType}}", "fromObjectId": "{{number(r.fromObjectId)}}", "toObjectTypeId": "{{r.toObjectType}}", "toObjectId": "{{number(r.toObjectId)}}", "labels": [] } },
+        "startedAt": "{{now()}}",
+        "completedAt": "{{now()}}"
+      }
+    }
+  },
+  {
+    "name": "hubspot-list-properties",
+    "title": "List properties",
+    "description": "List the property definitions (internal name, label, type, options) for an object type. Use this before creating or filtering records.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "objectType": { "type": "string", "enum": ["contacts", "companies", "deals", "tickets"] },
+        "archived": { "type": "boolean", "default": false }
+      },
+      "required": ["objectType"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "properties",
+      "where": [{ "field": "objectType", "op": "eq", "value": "{{args.objectType}}" }],
+      "pagination": { "defaultLimit": 500, "maxLimit": 500 },
+      "response": {
+        "results": { "$map": "results", "as": "p", "to": { "name": "{{p.name}}", "label": "{{p.label}}", "type": "{{p.type}}", "fieldType": "{{p.fieldType}}", "groupName": "{{p.groupName}}", "description": "{{p.description}}", "options": "{{p.options ?? []}}", "hidden": "{{p.hidden}}", "calculated": "{{p.calculated}}", "hasUniqueValue": "{{p.hasUniqueValue}}", "formField": "{{p.formField}}" } }
+      }
+    }
+  },
+  {
+    "name": "hubspot-list-owners",
+    "title": "List owners",
+    "description": "List the users (owners) in the portal that CRM records can be assigned to via hubspot_owner_id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Filter by owner email" },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 500, "default": 100 },
+        "after": { "type": "string" }
+      }
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "owners",
+      "where": [{ "field": "email", "op": "eq", "value": "{{args.email}}" }],
+      "pagination": { "limit": "args.limit", "cursor": "args.after", "defaultLimit": 100, "maxLimit": 500 },
+      "response": { "results": "{{results}}", "paging": { "$if": "nextCursor", "then": { "next": { "after": "{{nextCursor}}" } } } }
+    }
+  },
+  {
+    "name": "hubspot-create-engagement",
+    "title": "Create engagement",
+    "description": "Log a NOTE or create a TASK and associate it with contacts, companies, deals or tickets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["NOTE", "TASK"] },
+        "ownerId": { "type": "string", "description": "Owner id (see hubspot-get-user-details / hubspot-list-owners). Defaults to the current user." },
+        "associations": {
+          "type": "object",
+          "properties": {
+            "contactIds": { "type": "array", "items": { "type": "string" } },
+            "companyIds": { "type": "array", "items": { "type": "string" } },
+            "dealIds": { "type": "array", "items": { "type": "string" } },
+            "ticketIds": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "description": "NOTE: {body}. TASK: {subject, body, status (NOT_STARTED|IN_PROGRESS|COMPLETED|WAITING|DEFERRED), priority (LOW|MEDIUM|HIGH), taskType (TODO|CALL|EMAIL), dueDate}",
+          "properties": {
+            "body": { "type": "string" },
+            "subject": { "type": "string" },
+            "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "COMPLETED", "WAITING", "DEFERRED"] },
+            "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+            "taskType": { "type": "string", "enum": ["TODO", "CALL", "EMAIL"] },
+            "dueDate": { "type": "string" }
+          }
+        }
+      },
+      "required": ["type", "metadata"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false },
+    "handler": {
+      "type": "create",
+      "collection": "engagements",
+      "position": "start",
+      "idStrategy": { "kind": "numeric", "length": 11 },
+      "record": {
+        "id": "{{newId}}",
+        "type": "{{args.type}}",
+        "ownerId": "{{args.ownerId ?? string(user.accountId)}}",
+        "createdAt": "{{now()}}",
+        "updatedAt": "{{now()}}",
+        "associations": {
+          "contactIds": "{{args.associations.contactIds ?? []}}",
+          "companyIds": "{{args.associations.companyIds ?? []}}",
+          "dealIds": "{{args.associations.dealIds ?? []}}",
+          "ticketIds": "{{args.associations.ticketIds ?? []}}"
+        },
+        "metadata": "{{args.metadata}}"
+      },
+      "response": { "engagement": "{{result}}" }
+    }
+  },
+  {
+    "name": "hubspot-get-engagement",
+    "title": "Get engagement",
+    "description": "Get a note or task by id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "engagementId": { "type": "string" } },
+      "required": ["engagementId"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "get",
+      "collection": "engagements",
+      "id": "{{args.engagementId}}",
+      "notFound": "Engagement {{id}} does not exist",
+      "response": { "engagement": "{{result}}" }
+    }
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "user-{{user.accountId}}",
+    "name": "{{user.name}}",
+    "displayName": "{{user.name}}",
+    "email": "{{user.email}}",
+    "active": true,
+    "admin": true,
+    "isMe": true
+  },
+  {
+    "id": "5d0e7a10-0001-4b2a-8c11-000000000001",
+    "name": "Mira Chen",
+    "displayName": "mira",
+    "email": "mira@{{user.domain}}",
+    "active": true,
+    "admin": false,
+    "isMe": false
+  },
+  {
+    "id": "5d0e7a10-0002-4b2a-8c11-000000000002",
+    "name": "Dev Okafor",
+    "displayName": "dev",
+    "email": "dev@{{user.domain}}",
+    "active": true,
+    "admin": false,
+    "isMe": false
+  },
+  {
+    "id": "5d0e7a10-0003-4b2a-8c11-000000000003",
+    "name": "Lena Kowalski",
+    "displayName": "lena",
+    "email": "lena@{{user.domain}}",
+    "active": true,
+    "admin": false,
+    "isMe": false
+  },
+  {
+    "id": "5d0e7a10-0004-4b2a-8c11-000000000004",
+    "name": "Sam Patel",
+    "displayName": "sam",
+    "email": "sam@{{user.domain}}",
+    "active": true,
+    "admin": false,
+    "isMe": false
+  }
+]

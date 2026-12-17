@@ -1,0 +1,113 @@
+[
+  {
+    "id": "U{{user.accountId}}",
+    "name": "{{user.handle}}",
+    "real_name": "{{user.name}}",
+    "tz": "America/New_York",
+    "is_bot": false,
+    "is_admin": true,
+    "profile": {
+      "real_name": "{{user.name}}",
+      "display_name": "{{user.firstName}}",
+      "email": "{{user.email}}",
+      "title": "Engineering Manager",
+      "status_text": "",
+      "status_emoji": ""
+    }
+  },
+  {
+    "id": "U04MIRA0001",
+    "name": "mira",
+    "real_name": "Mira Chen",
+    "tz": "America/New_York",
+    "is_bot": false,
+    "is_admin": false,
+    "profile": {
+      "real_name": "Mira Chen",
+      "display_name": "Mira",
+      "email": "mira@{{user.domain}}",
+      "title": "Staff Engineer",
+      "status_text": "In a meeting",
+      "status_emoji": ":calendar:"
+    }
+  },
+  {
+    "id": "U04DEV00002",
+    "name": "dev",
+    "real_name": "Dev Okafor",
+    "tz": "America/New_York",
+    "is_bot": false,
+    "is_admin": false,
+    "profile": {
+      "real_name": "Dev Okafor",
+      "display_name": "Dev",
+      "email": "dev@{{user.domain}}",
+      "title": "SRE",
+      "status_text": "On call",
+      "status_emoji": ":pager:"
+    }
+  },
+  {
+    "id": "U04SAM00003",
+    "name": "sam",
+    "real_name": "Sam Patel",
+    "tz": "America/New_York",
+    "is_bot": false,
+    "is_admin": false,
+    "profile": {
+      "real_name": "Sam Patel",
+      "display_name": "Sam",
+      "email": "sam@{{user.domain}}",
+      "title": "Customer Success Lead",
+      "status_text": "",
+      "status_emoji": ""
+    }
+  },
+  {
+    "id": "U04LENA0004",
+    "name": "lena",
+    "real_name": "Lena Kowalski",
+    "tz": "America/New_York",
+    "is_bot": false,
+    "is_admin": false,
+    "profile": {
+      "real_name": "Lena Kowalski",
+      "display_name": "Lena",
+      "email": "lena@{{user.domain}}",
+      "title": "Frontend Engineer",
+      "status_text": "Focusing",
+      "status_emoji": ":headphones:"
+    }
+  },
+  {
+    "id": "U04PRIYA005",
+    "name": "priya.ops",
+    "real_name": "Priya Raman",
+    "tz": "America/New_York",
+    "is_bot": false,
+    "is_admin": false,
+    "profile": {
+      "real_name": "Priya Raman",
+      "display_name": "Priya",
+      "email": "priyaops@{{user.domain}}",
+      "title": "Head of Ops",
+      "status_text": "",
+      "status_emoji": ""
+    }
+  },
+  {
+    "id": "B05DEPLOYBOT",
+    "name": "deploybot",
+    "real_name": "Deploy Bot",
+    "tz": "UTC",
+    "is_bot": true,
+    "is_admin": false,
+    "profile": {
+      "real_name": "Deploy Bot",
+      "display_name": "deploybot",
+      "title": "",
+      "status_text": "",
+      "status_emoji": ""
+    }
+  }
+]

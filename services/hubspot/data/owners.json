@@ -1,0 +1,56 @@
+[
+  {
+    "id": "{{string(user.accountId)}}",
+    "email": "{{user.email}}",
+    "firstName": "{{user.firstName}}",
+    "lastName": "{{user.lastName}}",
+    "userId": "{{user.accountId}}",
+    "type": "PERSON",
+    "teams": [
+      {
+        "id": "310001",
+        "name": "Sales",
+        "primary": true
+      }
+    ],
+    "archived": false,
+    "createdAt": "{{daysAgo(400)}}",
+    "updatedAt": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "71230045",
+    "email": "jordan.reyes@{{user.domain}}",
+    "firstName": "Jordan",
+    "lastName": "Reyes",
+    "userId": "8801231",
+    "type": "PERSON",
+    "teams": [
+      {
+        "id": "310001",
+        "name": "Sales",
+        "primary": true
+      }
+    ],
+    "archived": false,
+    "createdAt": "{{daysAgo(380)}}",
+    "updatedAt": "{{daysAgo(20)}}"
+  },
+  {
+    "id": "71230046",
+    "email": "sam.patel@{{user.domain}}",
+    "firstName": "Sam",
+    "lastName": "Patel",
+    "userId": "8801232",
+    "type": "PERSON",
+    "teams": [
+      {
+        "id": "310002",
+        "name": "Customer Success",
+        "primary": true
+      }
+    ],
+    "archived": false,
+    "createdAt": "{{daysAgo(250)}}",
+    "updatedAt": "{{daysAgo(11)}}"
+  }
+]

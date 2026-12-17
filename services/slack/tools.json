@@ -1,0 +1,439 @@
+[
+  {
+    "name": "slack_list_channels",
+    "title": "List channels",
+    "description": "List public or pre-defined channels in the workspace with pagination",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of channels to return (default 100, max 200)",
+          "maximum": 200
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "channels",
+      "where": [
+        {
+          "field": "is_archived",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 100,
+        "maxLimit": 200
+      },
+      "response": {
+        "ok": true,
+        "channels": "{{results}}",
+        "response_metadata": {
+          "next_cursor": "{{nextCursor ?? ''}}"
+        }
+      }
+    }
+  },
+  {
+    "name": "slack_post_message",
+    "title": "Post message",
+    "description": "Post a new message to a Slack channel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel to post to"
+        },
+        "text": {
+          "type": "string",
+          "description": "The message text to post"
+        }
+      },
+      "required": [
+        "channel_id",
+        "text"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "handler": {
+      "type": "create",
+      "collection": "messages",
+      "idField": "ts",
+      "record": {
+        "type": "message",
+        "channel": "{{args.channel_id}}",
+        "ts": "{{nowSec()}}.{{digits(6)}}",
+        "user": "U{{user.accountId}}",
+        "text": "{{args.text}}"
+      },
+      "response": {
+        "ok": true,
+        "channel": "{{result.channel}}",
+        "ts": "{{result.ts}}",
+        "message": "{{result}}"
+      }
+    }
+  },
+  {
+    "name": "slack_reply_to_thread",
+    "title": "Reply to thread",
+    "description": "Reply to a specific message thread in Slack",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel containing the thread"
+        },
+        "thread_ts": {
+          "type": "string",
+          "description": "The timestamp of the parent message in the format '1234567890.123456'. Timestamps in the format without the period can be converted by adding the period such that 6 numbers come after it."
+        },
+        "text": {
+          "type": "string",
+          "description": "The reply text"
+        }
+      },
+      "required": [
+        "channel_id",
+        "thread_ts",
+        "text"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "handler": {
+      "type": "create",
+      "collection": "messages",
+      "idField": "ts",
+      "record": {
+        "type": "message",
+        "channel": "{{args.channel_id}}",
+        "ts": "{{nowSec()}}.{{digits(6)}}",
+        "thread_ts": "{{args.thread_ts}}",
+        "parent_user_id": "U{{user.accountId}}",
+        "user": "U{{user.accountId}}",
+        "text": "{{args.text}}"
+      },
+      "response": {
+        "ok": true,
+        "channel": "{{result.channel}}",
+        "ts": "{{result.ts}}",
+        "message": "{{result}}"
+      }
+    }
+  },
+  {
+    "name": "slack_add_reaction",
+    "title": "Add reaction",
+    "description": "Add a reaction emoji to a message",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The timestamp of the message to react to"
+        },
+        "reaction": {
+          "type": "string",
+          "description": "The name of the emoji reaction (without ::)"
+        }
+      },
+      "required": [
+        "channel_id",
+        "timestamp",
+        "reaction"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "handler": {
+      "type": "update",
+      "collection": "messages",
+      "idField": "ts",
+      "id": "{{args.timestamp}}",
+      "notFound": "message_not_found",
+      "patch": {
+        "reactions": "{{concat(record.reactions, obj('name', args.reaction, 'users', [join(['U', user.accountId], '')], 'count', 1))}}"
+      },
+      "response": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "name": "slack_get_channel_history",
+    "title": "Get channel history",
+    "description": "Get recent messages from a channel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Number of messages to retrieve (default 10)"
+        }
+      },
+      "required": [
+        "channel_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "messages",
+      "where": [
+        {
+          "field": "channel",
+          "op": "eq",
+          "value": "{{args.channel_id}}"
+        },
+        {
+          "field": "parent_user_id",
+          "op": "missing",
+          "value": true
+        }
+      ],
+      "sort": {
+        "default": {
+          "field": "ts",
+          "direction": "desc"
+        }
+      },
+      "pagination": {
+        "limit": "args.limit",
+        "defaultLimit": 10,
+        "maxLimit": 200
+      },
+      "response": {
+        "ok": true,
+        "messages": "{{results}}",
+        "has_more": "{{hasMore}}"
+      }
+    }
+  },
+  {
+    "name": "slack_get_thread_replies",
+    "title": "Get thread replies",
+    "description": "Get all replies in a message thread",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel containing the thread"
+        },
+        "thread_ts": {
+          "type": "string",
+          "description": "The timestamp of the parent message in the format '1234567890.123456'."
+        }
+      },
+      "required": [
+        "channel_id",
+        "thread_ts"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "messages",
+      "where": [
+        {
+          "field": "channel",
+          "op": "eq",
+          "value": "{{args.channel_id}}"
+        },
+        {
+          "field": [
+            "thread_ts",
+            "ts"
+          ],
+          "op": "eq",
+          "value": "{{args.thread_ts}}"
+        }
+      ],
+      "sort": {
+        "default": {
+          "field": "ts"
+        }
+      },
+      "pagination": {
+        "defaultLimit": 200,
+        "maxLimit": 1000
+      },
+      "notFoundIfEmpty": "thread_not_found",
+      "response": {
+        "ok": true,
+        "messages": "{{results}}",
+        "has_more": false
+      }
+    }
+  },
+  {
+    "name": "slack_get_users",
+    "title": "List users",
+    "description": "Get a list of all users in the workspace with their basic profile information",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of users to return (default 100, max 200)",
+          "maximum": 200
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "users",
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 100,
+        "maxLimit": 200
+      },
+      "response": {
+        "ok": true,
+        "members": "{{results}}",
+        "response_metadata": {
+          "next_cursor": "{{nextCursor ?? ''}}"
+        }
+      }
+    }
+  },
+  {
+    "name": "slack_get_user_profile",
+    "title": "Get user profile",
+    "description": "Get detailed profile information for a specific user",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "The ID of the user"
+        }
+      },
+      "required": [
+        "user_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "get",
+      "collection": "users",
+      "id": "{{args.user_id}}",
+      "notFound": "user_not_found",
+      "response": {
+        "ok": true,
+        "profile": "{{result.profile}}"
+      }
+    }
+  },
+  {
+    "name": "slack_search_messages",
+    "title": "Search messages",
+    "description": "Search messages across channels. Supports in:#channel, from:@user and free text.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search query, e.g. 'rate limiter in:#incidents'"
+        },
+        "count": {
+          "type": "integer",
+          "description": "Number of results (default 20)"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "messages",
+      "query": {
+        "input": "args.query",
+        "operators": {
+          "in": {
+            "field": [
+              "channel",
+              "channel_name"
+            ],
+            "op": "eq"
+          },
+          "from": {
+            "field": "user",
+            "op": "eq"
+          }
+        },
+        "textFields": [
+          "text"
+        ]
+      },
+      "sort": {
+        "default": {
+          "field": "ts",
+          "direction": "desc"
+        }
+      },
+      "pagination": {
+        "limit": "args.count",
+        "defaultLimit": 20,
+        "maxLimit": 100
+      },
+      "response": {
+        "ok": true,
+        "query": "{{args.query}}",
+        "messages": {
+          "total": "{{total}}",
+          "matches": "{{results}}"
+        }
+      }
+    }
+  }
+]

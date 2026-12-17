@@ -1,0 +1,16 @@
+{
+  "id": "calendar",
+  "name": "Mock Google Calendar",
+  "mimics": "Google Calendar",
+  "logo": "simple-icons:googlecalendar",
+  "icon": "GC",
+  "color": "#4285f4",
+  "version": "1.0.0",
+  "resetAfterHours": 72,
+  "description": "A fake Google Calendar with meetings, invitations, recurring events and free/busy. Tool names follow the popular google-calendar-mcp server (list-events, create-event, get-freebusy, …).",
+  "scopes": [
+    "https://www.googleapis.com/auth/calendar.events",
+    "https://www.googleapis.com/auth/calendar.readonly"
+  ],
+  "instructions": "This is a MOCK Google Calendar provided by mock4mcp.dev for testing. All events are fictional; invitations are not sent. Call get-current-time before working with relative dates."
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "700002401",
+    "full_name": "lumen-labs/atlas-api",
+    "name": "atlas-api",
+    "owner": {
+      "login": "lumen-labs",
+      "type": "Organization"
+    },
+    "private": true,
+    "description": "Atlas core REST + GraphQL API (TypeScript, Postgres)",
+    "language": "TypeScript",
+    "stargazers_count": 184,
+    "forks_count": 26,
+    "open_issues_count": 3,
+    "default_branch": "main",
+    "topics": [
+      "api",
+      "graphql",
+      "postgres"
+    ],
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api",
+    "created_at": "{{daysAgo(620)}}",
+    "updated_at": "{{daysAgo(15)}}",
+    "pushed_at": "{{hoursAgo(64)}}"
+  },
+  {
+    "id": "700001270",
+    "full_name": "lumen-labs/atlas-web",
+    "name": "atlas-web",
+    "owner": {
+      "login": "lumen-labs",
+      "type": "Organization"
+    },
+    "private": true,
+    "description": "Customer-facing dashboard for Atlas",
+    "language": "TypeScript",
+    "stargazers_count": 97,
+    "forks_count": 13,
+    "open_issues_count": 2,
+    "default_branch": "main",
+    "topics": [
+      "react",
+      "dashboard"
+    ],
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-web",
+    "created_at": "{{daysAgo(540)}}",
+    "updated_at": "{{daysAgo(13)}}",
+    "pushed_at": "{{hoursAgo(56)}}"
+  },
+  {
+    "id": "700000538",
+    "full_name": "lumen-labs/infra",
+    "name": "infra",
+    "owner": {
+      "login": "lumen-labs",
+      "type": "Organization"
+    },
+    "private": true,
+    "description": "Terraform modules and deployment pipelines",
+    "language": "HCL",
+    "stargazers_count": 41,
+    "forks_count": 5,
+    "open_issues_count": 1,
+    "default_branch": "main",
+    "topics": [
+      "terraform",
+      "ci"
+    ],
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/infra",
+    "created_at": "{{daysAgo(800)}}",
+    "updated_at": "{{daysAgo(20)}}",
+    "pushed_at": "{{hoursAgo(82)}}"
+  },
+  {
+    "id": "700000164",
+    "full_name": "{{user.handle}}/dotfiles",
+    "name": "dotfiles",
+    "owner": {
+      "login": "{{user.handle}}",
+      "type": "User"
+    },
+    "private": false,
+    "description": "My shell, editor and git configuration",
+    "language": "Shell",
+    "stargazers_count": 12,
+    "forks_count": 1,
+    "open_issues_count": 1,
+    "default_branch": "main",
+    "topics": [
+      "dotfiles",
+      "zsh"
+    ],
+    "html_url": "https://github.mock4mcp.dev/{{user.handle}}/dotfiles",
+    "created_at": "{{daysAgo(1200)}}",
+    "updated_at": "{{daysAgo(30)}}",
+    "pushed_at": "{{hoursAgo(122)}}"
+  }
+]

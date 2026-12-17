@@ -1,0 +1,305 @@
+[
+  {
+    "name": "get_profile",
+    "title": "Get profile",
+    "description": "Get the signed-in user's Gmail profile: email address and mailbox totals.",
+    "inputSchema": { "type": "object", "properties": {} },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "static",
+      "response": { "emailAddress": "{{user.email}}", "messagesTotal": 2481, "threadsTotal": 1327, "historyId": "{{digits(7)}}" }
+    }
+  },
+  {
+    "name": "search_emails",
+    "title": "Search emails",
+    "description": "Search messages using Gmail search syntax, newest first. Supports from:, to:, cc:, subject:, label:, in:inbox|sent|trash|spam|anywhere, is:unread|read|starred|important, has:attachment, filename:, after:/before: (YYYY/MM/DD), newer_than:/older_than: (e.g. 7d, 2m), quoted phrases and -negation. Spam and Trash are excluded unless requested.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string", "description": "Gmail search query, e.g. 'from:priya is:unread newer_than:7d'" },
+        "maxResults": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 },
+        "pageToken": { "type": "string", "description": "nextPageToken from a previous call" }
+      }
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "messages",
+      "query": {
+        "input": "args.query",
+        "operators": {
+          "from": { "field": "from", "op": "contains" },
+          "to": { "field": ["to", "cc"], "op": "contains" },
+          "cc": { "field": "cc", "op": "contains" },
+          "subject": { "field": "subject", "op": "contains" },
+          "label": { "field": "labelIds", "op": "includesCI" },
+          "in": { "field": "labelIds", "op": "includesCI" },
+          "in:anywhere": { "field": "id", "op": "exists" },
+          "category": { "field": "labelIds", "op": "includesCI" },
+          "is:unread": { "field": "labelIds", "op": "includes", "value": "UNREAD" },
+          "is:read": { "field": "labelIds", "op": "ne", "value": "UNREAD" },
+          "is:starred": { "field": "labelIds", "op": "includes", "value": "STARRED" },
+          "is:important": { "field": "labelIds", "op": "includes", "value": "IMPORTANT" },
+          "has:attachment": { "field": "attachments", "op": "nonEmpty" },
+          "filename": { "field": "attachments", "op": "contains" },
+          "after": { "field": "date", "op": "after" },
+          "before": { "field": "date", "op": "before" },
+          "newer_than": { "field": "date", "op": "newerThan" },
+          "older_than": { "field": "date", "op": "olderThan" }
+        },
+        "textFields": ["subject", "body", "from", "to", "cc", "snippet"],
+        "defaultExclude": { "field": "labelIds", "values": ["SPAM", "TRASH"], "unless": ["in:spam", "in:trash", "in:anywhere", "label:spam", "label:trash"] }
+      },
+      "sort": { "default": { "field": "date", "direction": "desc" } },
+      "pagination": { "limit": "args.maxResults", "cursor": "args.pageToken", "defaultLimit": 10, "maxLimit": 100 },
+      "response": {
+        "messages": {
+          "$map": "results", "as": "m",
+          "to": { "id": "{{m.id}}", "threadId": "{{m.threadId}}", "labelIds": "{{m.labelIds}}", "from": "{{m.from}}", "to": "{{m.to}}", "subject": "{{m.subject}}", "date": "{{m.date}}", "snippet": "{{m.snippet}}", "hasAttachments": "{{gt(len(m.attachments), 0)}}" }
+        },
+        "resultSizeEstimate": "{{total}}",
+        "nextPageToken": "{{nextCursor}}"
+      }
+    }
+  },
+  {
+    "name": "read_email",
+    "title": "Read email",
+    "description": "Get the full content of a message by id: headers, plain-text body, labels and attachment metadata.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "messageId": { "type": "string", "description": "Message id from search_emails" } },
+      "required": ["messageId"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "get",
+      "collection": "messages",
+      "id": "{{args.messageId}}",
+      "notFound": "Requested entity was not found. (messageId={{id}})"
+    }
+  },
+  {
+    "name": "get_thread",
+    "title": "Get thread",
+    "description": "Get every message in a conversation thread, oldest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "threadId": { "type": "string" } },
+      "required": ["threadId"]
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "messages",
+      "where": [{ "field": "threadId", "op": "eq", "value": "{{args.threadId}}" }],
+      "sort": { "default": { "field": "date", "direction": "asc" } },
+      "pagination": { "defaultLimit": 100, "maxLimit": 100 },
+      "notFoundIfEmpty": "Requested entity was not found. (threadId={{args.threadId}})",
+      "response": { "id": "{{args.threadId}}", "historyId": "{{digits(7)}}", "messages": "{{results}}" }
+    }
+  },
+  {
+    "name": "send_email",
+    "title": "Send email",
+    "description": "Send an email from the user's account. Pass threadId to reply within an existing conversation. (Mock: the message is stored in Sent; nothing is delivered.)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "email" }, "description": "Recipient addresses" },
+        "subject": { "type": "string" },
+        "body": { "type": "string", "description": "Plain-text body" },
+        "cc": { "type": "array", "items": { "type": "string", "format": "email" } },
+        "bcc": { "type": "array", "items": { "type": "string", "format": "email" } },
+        "threadId": { "type": "string", "description": "Thread to reply in" },
+        "inReplyTo": { "type": "string", "description": "Message-ID being replied to" }
+      },
+      "required": ["to", "subject", "body"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": true },
+    "handler": {
+      "type": "create",
+      "collection": "messages",
+      "position": "start",
+      "idStrategy": { "kind": "hex", "length": 16 },
+      "record": {
+        "id": "{{newId}}",
+        "threadId": "{{args.threadId ?? newId}}",
+        "labelIds": ["SENT"],
+        "from": "{{user.name}} <{{user.email}}>",
+        "to": "{{join(args.to, ', ')}}",
+        "cc": { "$if": "args.cc", "then": "{{join(args.cc, ', ')}}" },
+        "bcc": { "$if": "args.bcc", "then": "{{join(args.bcc, ', ')}}" },
+        "subject": "{{args.subject}}",
+        "snippet": "{{truncate(args.body, 140)}}",
+        "body": "{{args.body}}",
+        "date": "{{now()}}",
+        "internalDate": "{{nowMs()}}",
+        "sizeEstimate": 2400,
+        "attachments": []
+      },
+      "response": { "id": "{{result.id}}", "threadId": "{{result.threadId}}", "labelIds": "{{result.labelIds}}" }
+    }
+  },
+  {
+    "name": "draft_email",
+    "title": "Create draft",
+    "description": "Create a draft email without sending it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": { "type": "array", "items": { "type": "string", "format": "email" } },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "cc": { "type": "array", "items": { "type": "string", "format": "email" } },
+        "threadId": { "type": "string" }
+      },
+      "required": ["subject", "body"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false },
+    "handler": {
+      "type": "create",
+      "collection": "drafts",
+      "position": "start",
+      "idStrategy": { "kind": "numeric", "length": 19, "prefix": "r" },
+      "record": {
+        "id": "{{newId}}",
+        "message": {
+          "id": "{{hex(16)}}",
+          "threadId": "{{args.threadId ?? hex(16)}}",
+          "labelIds": ["DRAFT"],
+          "from": "{{user.name}} <{{user.email}}>",
+          "to": "{{join(args.to ?? [], ', ')}}",
+          "cc": "{{join(args.cc ?? [], ', ')}}",
+          "subject": "{{args.subject}}",
+          "body": "{{args.body}}",
+          "snippet": "{{truncate(args.body, 140)}}",
+          "date": "{{now()}}"
+        }
+      },
+      "response": "{{result}}"
+    }
+  },
+  {
+    "name": "list_drafts",
+    "title": "List drafts",
+    "description": "List draft emails, newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "maxResults": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 },
+        "pageToken": { "type": "string" }
+      }
+    },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "drafts",
+      "sort": { "default": { "field": "message.date", "direction": "desc" } },
+      "pagination": { "limit": "args.maxResults", "cursor": "args.pageToken", "defaultLimit": 10, "maxLimit": 100 },
+      "response": { "drafts": "{{results}}", "resultSizeEstimate": "{{total}}", "nextPageToken": "{{nextCursor}}" }
+    }
+  },
+  {
+    "name": "delete_draft",
+    "title": "Delete draft",
+    "description": "Permanently delete a draft.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "draftId": { "type": "string" } },
+      "required": ["draftId"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true },
+    "handler": {
+      "type": "delete",
+      "collection": "drafts",
+      "id": "{{args.draftId}}",
+      "notFound": "Requested entity was not found. (draftId={{id}})",
+      "response": { "id": "{{id}}", "deleted": true }
+    }
+  },
+  {
+    "name": "modify_email",
+    "title": "Modify labels",
+    "description": "Add or remove labels on a message, e.g. remove UNREAD to mark as read, add STARRED, or archive by removing INBOX.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "addLabelIds": { "type": "array", "items": { "type": "string" } },
+        "removeLabelIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["messageId"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true },
+    "handler": {
+      "type": "update",
+      "collection": "messages",
+      "id": "{{args.messageId}}",
+      "arrayOps": [{ "field": "labelIds", "add": "{{args.addLabelIds}}", "remove": "{{args.removeLabelIds}}" }],
+      "notFound": "Requested entity was not found. (messageId={{id}})",
+      "response": { "id": "{{result.id}}", "threadId": "{{result.threadId}}", "labelIds": "{{result.labelIds}}" }
+    }
+  },
+  {
+    "name": "delete_email",
+    "title": "Move to Trash",
+    "description": "Move a message to Trash. Trashed messages are excluded from search unless 'in:trash' is used.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "messageId": { "type": "string" } },
+      "required": ["messageId"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true },
+    "handler": {
+      "type": "update",
+      "collection": "messages",
+      "id": "{{args.messageId}}",
+      "arrayOps": [{ "field": "labelIds", "add": "TRASH", "remove": ["INBOX", "UNREAD"] }],
+      "notFound": "Requested entity was not found. (messageId={{id}})",
+      "response": { "id": "{{result.id}}", "threadId": "{{result.threadId}}", "labelIds": "{{result.labelIds}}" }
+    }
+  },
+  {
+    "name": "list_email_labels",
+    "title": "List labels",
+    "description": "List all system and user labels with message counts.",
+    "inputSchema": { "type": "object", "properties": {} },
+    "annotations": { "readOnlyHint": true },
+    "handler": {
+      "type": "list",
+      "collection": "labels",
+      "pagination": { "defaultLimit": 500, "maxLimit": 500 },
+      "response": { "labels": "{{results}}" }
+    }
+  },
+  {
+    "name": "create_label",
+    "title": "Create label",
+    "description": "Create a new user label.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "messageListVisibility": { "type": "string", "enum": ["show", "hide"], "default": "show" },
+        "labelListVisibility": { "type": "string", "enum": ["labelShow", "labelShowIfUnread", "labelHide"], "default": "labelShow" }
+      },
+      "required": ["name"]
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false },
+    "handler": {
+      "type": "create",
+      "collection": "labels",
+      "idStrategy": { "kind": "numeric", "length": 19, "prefix": "Label_" },
+      "record": {
+        "name": "{{args.name}}",
+        "type": "user",
+        "messageListVisibility": "{{args.messageListVisibility ?? 'show'}}",
+        "labelListVisibility": "{{args.labelListVisibility ?? 'labelShow'}}",
+        "messagesTotal": 0, "messagesUnread": 0, "threadsTotal": 0, "threadsUnread": 0
+      },
+      "response": "{{result}}"
+    }
+  }
+]

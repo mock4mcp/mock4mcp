@@ -1,0 +1,162 @@
+[
+  {
+    "id": "9300201",
+    "properties": {
+      "dealname": "Brightpath — Fleet analytics renewal",
+      "amount": "185000",
+      "dealstage": "contractsent",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(12)}}",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "dealtype": "existingbusiness",
+      "hs_priority": "high",
+      "description": "Brightpath — Fleet analytics renewal. Next step agreed on last call.",
+      "hs_object_id": "9300201",
+      "createdate": "{{daysAgo(20)}}",
+      "lastmodifieddate": "{{daysAgo(17)}}"
+    },
+    "createdAt": "{{daysAgo(20)}}",
+    "updatedAt": "{{daysAgo(17)}}",
+    "archived": false
+  },
+  {
+    "id": "9300202",
+    "properties": {
+      "dealname": "Cobalt Peak — Platform pilot",
+      "amount": "48000",
+      "dealstage": "qualifiedtobuy",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(30)}}",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "dealtype": "newbusiness",
+      "hs_priority": "medium",
+      "description": "Cobalt Peak — Platform pilot. Next step agreed on last call.",
+      "hs_object_id": "9300202",
+      "createdate": "{{daysAgo(60)}}",
+      "lastmodifieddate": "{{daysAgo(57)}}"
+    },
+    "createdAt": "{{daysAgo(60)}}",
+    "updatedAt": "{{daysAgo(57)}}",
+    "archived": false
+  },
+  {
+    "id": "9300203",
+    "properties": {
+      "dealname": "Lumen Harbor — Patient intake rollout",
+      "amount": "320000",
+      "dealstage": "presentationscheduled",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(45)}}",
+      "hubspot_owner_id": "71230046",
+      "dealtype": "existingbusiness",
+      "hs_priority": "low",
+      "description": "Lumen Harbor — Patient intake rollout. Next step agreed on last call.",
+      "hs_object_id": "9300203",
+      "createdate": "{{daysAgo(75)}}",
+      "lastmodifieddate": "{{daysAgo(72)}}"
+    },
+    "createdAt": "{{daysAgo(75)}}",
+    "updatedAt": "{{daysAgo(72)}}",
+    "archived": false
+  },
+  {
+    "id": "9300204",
+    "properties": {
+      "dealname": "Redwood Ledger — Expansion seats",
+      "amount": "96000",
+      "dealstage": "closedwon",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(-10)}}",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "dealtype": "newbusiness",
+      "hs_priority": "high",
+      "description": "Redwood Ledger — Expansion seats. Next step agreed on last call.",
+      "hs_object_id": "9300204",
+      "createdate": "{{daysAgo(140)}}",
+      "lastmodifieddate": "{{daysAgo(137)}}"
+    },
+    "createdAt": "{{daysAgo(140)}}",
+    "updatedAt": "{{daysAgo(137)}}",
+    "archived": false
+  },
+  {
+    "id": "9300205",
+    "properties": {
+      "dealname": "Tidewater — Factory integration",
+      "amount": "142000",
+      "dealstage": "decisionmakerboughtin",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(21)}}",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "dealtype": "existingbusiness",
+      "hs_priority": "medium",
+      "description": "Tidewater — Factory integration. Next step agreed on last call.",
+      "hs_object_id": "9300205",
+      "createdate": "{{daysAgo(50)}}",
+      "lastmodifieddate": "{{daysAgo(47)}}"
+    },
+    "createdAt": "{{daysAgo(50)}}",
+    "updatedAt": "{{daysAgo(47)}}",
+    "archived": false
+  },
+  {
+    "id": "9300206",
+    "properties": {
+      "dealname": "Fernhill — Starter plan",
+      "amount": "6000",
+      "dealstage": "appointmentscheduled",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(18)}}",
+      "hubspot_owner_id": "71230046",
+      "dealtype": "newbusiness",
+      "hs_priority": "low",
+      "description": "Fernhill — Starter plan. Next step agreed on last call.",
+      "hs_object_id": "9300206",
+      "createdate": "{{daysAgo(30)}}",
+      "lastmodifieddate": "{{daysAgo(27)}}"
+    },
+    "createdAt": "{{daysAgo(30)}}",
+    "updatedAt": "{{daysAgo(27)}}",
+    "archived": false
+  },
+  {
+    "id": "9300207",
+    "properties": {
+      "dealname": "Quarry & Vine — Design suite",
+      "amount": "22000",
+      "dealstage": "closedlost",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(-4)}}",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "dealtype": "existingbusiness",
+      "hs_priority": "high",
+      "description": "Quarry & Vine — Design suite. Next step agreed on last call.",
+      "hs_object_id": "9300207",
+      "createdate": "{{daysAgo(19)}}",
+      "lastmodifieddate": "{{daysAgo(16)}}"
+    },
+    "createdAt": "{{daysAgo(19)}}",
+    "updatedAt": "{{daysAgo(16)}}",
+    "archived": false
+  },
+  {
+    "id": "9300208",
+    "properties": {
+      "dealname": "Saffron Lane — Agency bundle",
+      "amount": "38500",
+      "dealstage": "appointmentscheduled",
+      "pipeline": "default",
+      "closedate": "{{daysFromNow(40)}}",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "dealtype": "newbusiness",
+      "hs_priority": "medium",
+      "description": "Saffron Lane — Agency bundle. Next step agreed on last call.",
+      "hs_object_id": "9300208",
+      "createdate": "{{daysAgo(10)}}",
+      "lastmodifieddate": "{{daysAgo(7)}}"
+    },
+    "createdAt": "{{daysAgo(10)}}",
+    "updatedAt": "{{daysAgo(7)}}",
+    "archived": false
+  }
+]

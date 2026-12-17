@@ -1,0 +1,752 @@
+[
+  {
+    "id": "contacts.firstname",
+    "objectType": "contacts",
+    "name": "firstname",
+    "label": "First Name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "contactinformation",
+    "description": "A contact's first name",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.lastname",
+    "objectType": "contacts",
+    "name": "lastname",
+    "label": "Last Name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "contactinformation",
+    "description": "A contact's last name",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.email",
+    "objectType": "contacts",
+    "name": "email",
+    "label": "Email",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "contactinformation",
+    "description": "A contact's email address",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": true
+  },
+  {
+    "id": "contacts.phone",
+    "objectType": "contacts",
+    "name": "phone",
+    "label": "Phone Number",
+    "type": "string",
+    "fieldType": "phonenumber",
+    "groupName": "contactinformation",
+    "description": "A contact's primary phone number",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.jobtitle",
+    "objectType": "contacts",
+    "name": "jobtitle",
+    "label": "Job Title",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "contactinformation",
+    "description": "A contact's job title",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.company",
+    "objectType": "contacts",
+    "name": "company",
+    "label": "Company Name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "contactinformation",
+    "description": "Name of the contact's company",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.city",
+    "objectType": "contacts",
+    "name": "city",
+    "label": "City",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "contactinformation",
+    "description": "A contact's city of residence",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.lifecyclestage",
+    "objectType": "contacts",
+    "name": "lifecyclestage",
+    "label": "Lifecycle Stage",
+    "type": "enumeration",
+    "fieldType": "radio",
+    "groupName": "contactinformation",
+    "description": "The qualification of contacts to sales readiness",
+    "options": [
+      {
+        "value": "subscriber",
+        "label": "Subscriber",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "lead",
+        "label": "Lead",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "marketingqualifiedlead",
+        "label": "Marketing Qualified Lead",
+        "displayOrder": 2,
+        "hidden": false
+      },
+      {
+        "value": "salesqualifiedlead",
+        "label": "Sales Qualified Lead",
+        "displayOrder": 3,
+        "hidden": false
+      },
+      {
+        "value": "opportunity",
+        "label": "Opportunity",
+        "displayOrder": 4,
+        "hidden": false
+      },
+      {
+        "value": "customer",
+        "label": "Customer",
+        "displayOrder": 5,
+        "hidden": false
+      },
+      {
+        "value": "evangelist",
+        "label": "Evangelist",
+        "displayOrder": 6,
+        "hidden": false
+      },
+      {
+        "value": "other",
+        "label": "Other",
+        "displayOrder": 7,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.hs_lead_status",
+    "objectType": "contacts",
+    "name": "hs_lead_status",
+    "label": "Lead Status",
+    "type": "enumeration",
+    "fieldType": "radio",
+    "groupName": "sales_properties",
+    "description": "The contact's sales, prospecting or outreach status",
+    "options": [
+      {
+        "value": "NEW",
+        "label": "New",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "OPEN",
+        "label": "Open",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "IN_PROGRESS",
+        "label": "In Progress",
+        "displayOrder": 2,
+        "hidden": false
+      },
+      {
+        "value": "OPEN_DEAL",
+        "label": "Open Deal",
+        "displayOrder": 3,
+        "hidden": false
+      },
+      {
+        "value": "UNQUALIFIED",
+        "label": "Unqualified",
+        "displayOrder": 4,
+        "hidden": false
+      },
+      {
+        "value": "ATTEMPTED_TO_CONTACT",
+        "label": "Attempted to Contact",
+        "displayOrder": 5,
+        "hidden": false
+      },
+      {
+        "value": "CONNECTED",
+        "label": "Connected",
+        "displayOrder": 6,
+        "hidden": false
+      },
+      {
+        "value": "BAD_TIMING",
+        "label": "Bad Timing",
+        "displayOrder": 7,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.hubspot_owner_id",
+    "objectType": "contacts",
+    "name": "hubspot_owner_id",
+    "label": "Contact owner",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "sales_properties",
+    "description": "The owner of a contact",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "contacts.lastcontacted",
+    "objectType": "contacts",
+    "name": "lastcontacted",
+    "label": "Last Contacted",
+    "type": "datetime",
+    "fieldType": "date",
+    "groupName": "contact_activity",
+    "description": "The last time a call, email or meeting was logged",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.name",
+    "objectType": "companies",
+    "name": "name",
+    "label": "Company name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "companyinformation",
+    "description": "The name of the company",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.domain",
+    "objectType": "companies",
+    "name": "domain",
+    "label": "Company Domain Name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "companyinformation",
+    "description": "The domain name of the company",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": true
+  },
+  {
+    "id": "companies.industry",
+    "objectType": "companies",
+    "name": "industry",
+    "label": "Industry",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "companyinformation",
+    "description": "The type of business the company performs",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.city",
+    "objectType": "companies",
+    "name": "city",
+    "label": "City",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "companyinformation",
+    "description": "City where the company is located",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.country",
+    "objectType": "companies",
+    "name": "country",
+    "label": "Country/Region",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "companyinformation",
+    "description": "Country where the company is located",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.numberofemployees",
+    "objectType": "companies",
+    "name": "numberofemployees",
+    "label": "Number of Employees",
+    "type": "number",
+    "fieldType": "number",
+    "groupName": "companyinformation",
+    "description": "The total number of employees",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.annualrevenue",
+    "objectType": "companies",
+    "name": "annualrevenue",
+    "label": "Annual Revenue",
+    "type": "number",
+    "fieldType": "number",
+    "groupName": "companyinformation",
+    "description": "The actual or estimated annual revenue",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.lifecyclestage",
+    "objectType": "companies",
+    "name": "lifecyclestage",
+    "label": "Lifecycle Stage",
+    "type": "enumeration",
+    "fieldType": "radio",
+    "groupName": "companyinformation",
+    "description": "The qualification of companies to sales readiness",
+    "options": [
+      {
+        "value": "subscriber",
+        "label": "Subscriber",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "lead",
+        "label": "Lead",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "marketingqualifiedlead",
+        "label": "Marketing Qualified Lead",
+        "displayOrder": 2,
+        "hidden": false
+      },
+      {
+        "value": "salesqualifiedlead",
+        "label": "Sales Qualified Lead",
+        "displayOrder": 3,
+        "hidden": false
+      },
+      {
+        "value": "opportunity",
+        "label": "Opportunity",
+        "displayOrder": 4,
+        "hidden": false
+      },
+      {
+        "value": "customer",
+        "label": "Customer",
+        "displayOrder": 5,
+        "hidden": false
+      },
+      {
+        "value": "evangelist",
+        "label": "Evangelist",
+        "displayOrder": 6,
+        "hidden": false
+      },
+      {
+        "value": "other",
+        "label": "Other",
+        "displayOrder": 7,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "companies.hubspot_owner_id",
+    "objectType": "companies",
+    "name": "hubspot_owner_id",
+    "label": "Company owner",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "companyinformation",
+    "description": "The owner of the company",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.dealname",
+    "objectType": "deals",
+    "name": "dealname",
+    "label": "Deal Name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "dealinformation",
+    "description": "The name given to this deal",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.amount",
+    "objectType": "deals",
+    "name": "amount",
+    "label": "Amount",
+    "type": "number",
+    "fieldType": "number",
+    "groupName": "dealinformation",
+    "description": "The total amount of the deal",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.dealstage",
+    "objectType": "deals",
+    "name": "dealstage",
+    "label": "Deal Stage",
+    "type": "enumeration",
+    "fieldType": "radio",
+    "groupName": "dealinformation",
+    "description": "The stage of the deal",
+    "options": [
+      {
+        "value": "appointmentscheduled",
+        "label": "Appointment Scheduled",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "qualifiedtobuy",
+        "label": "Qualified To Buy",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "presentationscheduled",
+        "label": "Presentation Scheduled",
+        "displayOrder": 2,
+        "hidden": false
+      },
+      {
+        "value": "decisionmakerboughtin",
+        "label": "Decision Maker Bought-In",
+        "displayOrder": 3,
+        "hidden": false
+      },
+      {
+        "value": "contractsent",
+        "label": "Contract Sent",
+        "displayOrder": 4,
+        "hidden": false
+      },
+      {
+        "value": "closedwon",
+        "label": "Closed Won",
+        "displayOrder": 5,
+        "hidden": false
+      },
+      {
+        "value": "closedlost",
+        "label": "Closed Lost",
+        "displayOrder": 6,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.pipeline",
+    "objectType": "deals",
+    "name": "pipeline",
+    "label": "Pipeline",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "dealinformation",
+    "description": "The pipeline the deal is in",
+    "options": [
+      {
+        "value": "default",
+        "label": "Sales Pipeline",
+        "displayOrder": 0,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.closedate",
+    "objectType": "deals",
+    "name": "closedate",
+    "label": "Close Date",
+    "type": "datetime",
+    "fieldType": "date",
+    "groupName": "dealinformation",
+    "description": "Date the deal was closed or is expected to close",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.dealtype",
+    "objectType": "deals",
+    "name": "dealtype",
+    "label": "Deal Type",
+    "type": "enumeration",
+    "fieldType": "radio",
+    "groupName": "dealinformation",
+    "description": "The type of deal",
+    "options": [
+      {
+        "value": "newbusiness",
+        "label": "New Business",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "existingbusiness",
+        "label": "Existing Business",
+        "displayOrder": 1,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.hs_priority",
+    "objectType": "deals",
+    "name": "hs_priority",
+    "label": "Priority",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "dealinformation",
+    "description": "The priority of the deal",
+    "options": [
+      {
+        "value": "low",
+        "label": "Low",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "medium",
+        "label": "Medium",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "high",
+        "label": "High",
+        "displayOrder": 2,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "deals.hubspot_owner_id",
+    "objectType": "deals",
+    "name": "hubspot_owner_id",
+    "label": "Deal owner",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "dealinformation",
+    "description": "The owner of the deal",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "tickets.subject",
+    "objectType": "tickets",
+    "name": "subject",
+    "label": "Ticket name",
+    "type": "string",
+    "fieldType": "text",
+    "groupName": "ticketinformation",
+    "description": "Short summary of the ticket",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "tickets.content",
+    "objectType": "tickets",
+    "name": "content",
+    "label": "Ticket description",
+    "type": "string",
+    "fieldType": "textarea",
+    "groupName": "ticketinformation",
+    "description": "Text in the ticket",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "tickets.hs_pipeline_stage",
+    "objectType": "tickets",
+    "name": "hs_pipeline_stage",
+    "label": "Ticket status",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "ticketinformation",
+    "description": "The pipeline stage that contains this ticket",
+    "options": [
+      {
+        "value": "1",
+        "label": "New",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "2",
+        "label": "Waiting on contact",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "3",
+        "label": "Waiting on us",
+        "displayOrder": 2,
+        "hidden": false
+      },
+      {
+        "value": "4",
+        "label": "Closed",
+        "displayOrder": 3,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "tickets.hs_ticket_priority",
+    "objectType": "tickets",
+    "name": "hs_ticket_priority",
+    "label": "Priority",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "ticketinformation",
+    "description": "The level of attention needed on the ticket",
+    "options": [
+      {
+        "value": "LOW",
+        "label": "Low",
+        "displayOrder": 0,
+        "hidden": false
+      },
+      {
+        "value": "MEDIUM",
+        "label": "Medium",
+        "displayOrder": 1,
+        "hidden": false
+      },
+      {
+        "value": "HIGH",
+        "label": "High",
+        "displayOrder": 2,
+        "hidden": false
+      },
+      {
+        "value": "URGENT",
+        "label": "Urgent",
+        "displayOrder": 3,
+        "hidden": false
+      }
+    ],
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  },
+  {
+    "id": "tickets.hubspot_owner_id",
+    "objectType": "tickets",
+    "name": "hubspot_owner_id",
+    "label": "Ticket owner",
+    "type": "enumeration",
+    "fieldType": "select",
+    "groupName": "ticketinformation",
+    "description": "User the ticket is assigned to",
+    "hidden": false,
+    "formField": true,
+    "calculated": false,
+    "hasUniqueValue": false
+  }
+]

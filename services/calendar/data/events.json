@@ -1,0 +1,388 @@
+[
+  {
+    "id": "ev83aom4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Weekly eng sync",
+    "description": "",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(0, 14, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(0, 14, 30)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "{{user.email}}",
+      "self": true
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "mira@{{user.domain}}",
+        "displayName": "Mira Chen",
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "dev@{{user.domain}}",
+        "displayName": "Dev Okafor",
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "lena@{{user.domain}}",
+        "displayName": "Lena Kowalski",
+        "responseStatus": "tentative"
+      }
+    ],
+    "hangoutLink": "https://meet.mock4mcp.dev/83aom4m",
+    "recurrence": [
+      "RRULE:FREQ=WEEKLY;BYDAY=MO"
+    ],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev83aom4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev89enm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "1:1 Mira / {{user.firstName}}",
+    "description": "",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(0, 17, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(0, 17, 30)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "{{user.email}}",
+      "self": true
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "mira@{{user.domain}}",
+        "displayName": "Mira Chen",
+        "responseStatus": "accepted"
+      }
+    ],
+    "hangoutLink": "https://meet.mock4mcp.dev/89enm4m",
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev89enm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev8fimm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Brightpath renewal call",
+    "description": "Renewal terms: 12-month price lock, SLA credit.",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(1, 19, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(1, 19, 45)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "priya.raman@brightpathlogistics.example"
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "priya.raman@brightpathlogistics.example",
+        "displayName": "Priya Raman",
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "marcus@brightpathlogistics.example",
+        "displayName": "Marcus Okafor",
+        "responseStatus": "needsAction"
+      }
+    ],
+    "hangoutLink": "https://meet.mock4mcp.dev/8fimm4m",
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev8fimm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev8lmlm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Focus time",
+    "description": "Review PR 415",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(1, 13, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(1, 15, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "{{user.email}}",
+      "self": true
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      }
+    ],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev8lmlm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev8rqkm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "PDF export design review",
+    "description": "",
+    "location": "Room Atlas / Meet",
+    "start": {
+      "dateTime": "{{dayAt(2, 18, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(2, 19, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "lena@{{user.domain}}"
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "needsAction"
+      },
+      {
+        "email": "lena@{{user.domain}}",
+        "displayName": "Lena Kowalski",
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "sam@{{user.domain}}",
+        "displayName": "Sam Patel",
+        "responseStatus": "accepted"
+      }
+    ],
+    "hangoutLink": "https://meet.mock4mcp.dev/8rqkm4m",
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev8rqkm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev8xujm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Lunch with Sam",
+    "description": "",
+    "location": "Fernhill Bakery",
+    "start": {
+      "dateTime": "{{dayAt(3, 16, 30)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(3, 17, 30)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "{{user.email}}",
+      "self": true
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      }
+    ],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev8xujm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev93yim4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Lumen Harbor security review",
+    "description": "",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(4, 15, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(4, 16, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "s.achebe@lumenharbor.example"
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "tentative"
+      },
+      {
+        "email": "s.achebe@lumenharbor.example",
+        "displayName": "Samuel Achebe",
+        "responseStatus": "accepted"
+      }
+    ],
+    "hangoutLink": "https://meet.mock4mcp.dev/93yim4m",
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev93yim4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev9a2hm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Dentist",
+    "description": "",
+    "location": "Downtown Dental",
+    "start": {
+      "dateTime": "{{dayAt(6, 13, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(6, 14, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "{{user.email}}",
+      "self": true
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      }
+    ],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev9a2hm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev9g6gm4m",
+    "calendarId": "primary",
+    "status": "confirmed",
+    "summary": "Q4 planning offsite",
+    "description": "",
+    "location": "HQ, 4th floor",
+    "start": {
+      "dateTime": "{{dayAt(-3, 13, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(-3, 17, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "{{user.email}}",
+      "self": true
+    },
+    "attendees": [
+      {
+        "email": "{{user.email}}",
+        "displayName": "{{user.name}}",
+        "self": true,
+        "responseStatus": "accepted"
+      }
+    ],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev9g6gm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev9mafm4m",
+    "calendarId": "team-eng@group.calendar.mock4mcp.dev",
+    "status": "confirmed",
+    "summary": "Release train: atlas-api 3.15",
+    "description": "",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(2, 20, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(2, 20, 30)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "team-eng@group.calendar.mock4mcp.dev"
+    },
+    "attendees": [],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev9mafm4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "ev9seem4m",
+    "calendarId": "team-eng@group.calendar.mock4mcp.dev",
+    "status": "confirmed",
+    "summary": "On-call handoff",
+    "description": "",
+    "location": "",
+    "start": {
+      "dateTime": "{{dayAt(4, 21, 0)}}",
+      "timeZone": "America/New_York"
+    },
+    "end": {
+      "dateTime": "{{dayAt(4, 21, 15)}}",
+      "timeZone": "America/New_York"
+    },
+    "organizer": {
+      "email": "team-eng@group.calendar.mock4mcp.dev"
+    },
+    "attendees": [],
+    "transparency": "opaque",
+    "htmlLink": "https://calendar.mock4mcp.dev/event?eid=ev9seem4m",
+    "created": "{{daysAgo(20)}}",
+    "updated": "{{daysAgo(2)}}"
+  }
+]

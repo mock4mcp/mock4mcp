@@ -1,0 +1,38 @@
+[
+  {
+    "id": "st-0",
+    "name": "Backlog",
+    "type": "backlog",
+    "position": 0
+  },
+  {
+    "id": "st-1",
+    "name": "Todo",
+    "type": "unstarted",
+    "position": 1
+  },
+  {
+    "id": "st-2",
+    "name": "In Progress",
+    "type": "started",
+    "position": 2
+  },
+  {
+    "id": "st-3",
+    "name": "In Review",
+    "type": "started",
+    "position": 3
+  },
+  {
+    "id": "st-4",
+    "name": "Done",
+    "type": "completed",
+    "position": 4
+  },
+  {
+    "id": "st-5",
+    "name": "Canceled",
+    "type": "canceled",
+    "position": 5
+  }
+]

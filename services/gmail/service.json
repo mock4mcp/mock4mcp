@@ -1,0 +1,13 @@
+{
+  "id": "gmail",
+  "name": "Mock Gmail",
+  "mimics": "Gmail",
+  "description": "A fake Gmail mailbox with threads, labels and drafts. Supports Gmail search syntax (from:, is:unread, label:, has:attachment, newer_than:, …). Sending is simulated — nothing leaves the sandbox.",
+  "icon": "GM",
+  "logo": "simple-icons:gmail",
+  "color": "#d93025",
+  "version": "1.0.0",
+  "resetAfterHours": 72,
+  "scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.compose", "https://www.googleapis.com/auth/gmail.modify"],
+  "instructions": "This is a MOCK Gmail mailbox provided by mock4mcp.dev for testing. All messages are fictional; send_email only records the message in the sandbox's Sent folder. Use search_emails with Gmail query syntax, then read_email or get_thread for full content."
+}

@@ -1,0 +1,641 @@
+[
+  {
+    "name": "list-calendars",
+    "title": "List calendars",
+    "description": "List all available calendars.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "calendars",
+      "response": {
+        "calendars": "{{results}}"
+      }
+    }
+  },
+  {
+    "name": "list-events",
+    "title": "List events",
+    "description": "List events from one calendar within an optional time range, ordered by start time.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "timeMin": {
+          "type": "string",
+          "description": "Start of time range (ISO 8601, e.g. 2025-01-01T00:00:00Z)"
+        },
+        "timeMax": {
+          "type": "string",
+          "description": "End of time range (ISO 8601)"
+        },
+        "maxResults": {
+          "type": "integer",
+          "description": "Maximum number of events (default 50)"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "events",
+      "where": [
+        {
+          "field": "calendarId",
+          "op": "eq",
+          "value": {
+            "$if": "eq(args.calendarId, user.email)",
+            "then": "primary",
+            "else": "{{args.calendarId ?? 'primary'}}"
+          }
+        },
+        {
+          "field": "status",
+          "op": "ne",
+          "value": "cancelled"
+        },
+        {
+          "field": "end.dateTime",
+          "op": "gt",
+          "value": "{{args.timeMin}}"
+        },
+        {
+          "field": "start.dateTime",
+          "op": "lt",
+          "value": "{{args.timeMax}}"
+        }
+      ],
+      "sort": {
+        "default": {
+          "field": "start.dateTime"
+        }
+      },
+      "pagination": {
+        "limit": "args.maxResults",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "events": "{{results}}",
+        "totalCount": "{{total}}"
+      }
+    }
+  },
+  {
+    "name": "search-events",
+    "title": "Search events",
+    "description": "Search events by text in summary, description, location or attendees.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "query": {
+          "type": "string",
+          "description": "Free text search query"
+        },
+        "timeMin": {
+          "type": "string",
+          "description": "Start of time range (ISO 8601, e.g. 2025-01-01T00:00:00Z)"
+        },
+        "timeMax": {
+          "type": "string",
+          "description": "End of time range (ISO 8601)"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "events",
+      "where": [
+        {
+          "field": "calendarId",
+          "op": "eq",
+          "value": {
+            "$if": "eq(args.calendarId, user.email)",
+            "then": "primary",
+            "else": "{{args.calendarId ?? 'primary'}}"
+          }
+        },
+        {
+          "field": "status",
+          "op": "ne",
+          "value": "cancelled"
+        },
+        {
+          "field": "end.dateTime",
+          "op": "gt",
+          "value": "{{args.timeMin}}"
+        },
+        {
+          "field": "start.dateTime",
+          "op": "lt",
+          "value": "{{args.timeMax}}"
+        }
+      ],
+      "search": {
+        "text": "{{args.query}}",
+        "fields": [
+          "summary",
+          "description",
+          "location",
+          "attendees"
+        ]
+      },
+      "sort": {
+        "default": {
+          "field": "start.dateTime"
+        }
+      },
+      "pagination": {
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "events": "{{results}}",
+        "totalCount": "{{total}}"
+      }
+    }
+  },
+  {
+    "name": "get-event",
+    "title": "Get event",
+    "description": "Get details of a specific event by ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "ID of the event"
+        }
+      },
+      "required": [
+        "eventId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "get",
+      "collection": "events",
+      "id": "{{args.eventId}}",
+      "notFound": "Not Found: event {{id}}"
+    }
+  },
+  {
+    "name": "create-event",
+    "title": "Create event",
+    "description": "Create a new calendar event. Attendees receive (simulated) invitations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Event title"
+        },
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "start": {
+          "type": "object",
+          "properties": {
+            "dateTime": {
+              "type": "string",
+              "description": "Start time (ISO 8601)"
+            },
+            "timeZone": {
+              "type": "string",
+              "description": "IANA time zone, e.g. America/New_York"
+            }
+          },
+          "required": [
+            "dateTime"
+          ]
+        },
+        "end": {
+          "type": "object",
+          "properties": {
+            "dateTime": {
+              "type": "string",
+              "description": "End time (ISO 8601)"
+            },
+            "timeZone": {
+              "type": "string",
+              "description": "IANA time zone, e.g. America/New_York"
+            }
+          },
+          "required": [
+            "dateTime"
+          ]
+        },
+        "attendees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Attendee email",
+                "format": "email"
+              },
+              "displayName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "email"
+            ]
+          },
+          "description": "Attendees"
+        },
+        "addMeet": {
+          "type": "boolean",
+          "description": "Attach a video meeting link"
+        }
+      },
+      "required": [
+        "summary",
+        "start",
+        "end"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "handler": {
+      "type": "create",
+      "collection": "events",
+      "idStrategy": {
+        "kind": "hex",
+        "length": 26
+      },
+      "record": {
+        "calendarId": {
+          "$if": "eq(args.calendarId, user.email)",
+          "then": "primary",
+          "else": "{{args.calendarId ?? 'primary'}}"
+        },
+        "status": "confirmed",
+        "summary": "{{args.summary}}",
+        "description": "{{args.description ?? ''}}",
+        "location": "{{args.location ?? ''}}",
+        "start": "{{merge(obj('timeZone', 'America/New_York'), args.start)}}",
+        "end": "{{merge(obj('timeZone', 'America/New_York'), args.end)}}",
+        "organizer": {
+          "email": "{{user.email}}",
+          "self": true
+        },
+        "attendees": "{{concat(obj('email', user.email, 'displayName', user.name, 'self', true, 'responseStatus', 'accepted'), args.attendees ?? [])}}",
+        "hangoutLink": {
+          "$if": "args.addMeet",
+          "then": "https://meet.mock4mcp.dev/{{hex(10)}}"
+        },
+        "transparency": "opaque",
+        "htmlLink": "https://calendar.mock4mcp.dev/event?eid={{newId}}",
+        "created": "{{now()}}",
+        "updated": "{{now()}}"
+      },
+      "response": "{{result}}"
+    }
+  },
+  {
+    "name": "update-event",
+    "title": "Update event",
+    "description": "Update fields of an existing event.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "ID of the event"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "start": {
+          "type": "object",
+          "properties": {
+            "dateTime": {
+              "type": "string",
+              "description": "New start time (ISO 8601)"
+            },
+            "timeZone": {
+              "type": "string",
+              "description": "IANA time zone, e.g. America/New_York"
+            }
+          },
+          "required": [
+            "dateTime"
+          ]
+        },
+        "end": {
+          "type": "object",
+          "properties": {
+            "dateTime": {
+              "type": "string",
+              "description": "New end time (ISO 8601)"
+            },
+            "timeZone": {
+              "type": "string",
+              "description": "IANA time zone, e.g. America/New_York"
+            }
+          },
+          "required": [
+            "dateTime"
+          ]
+        }
+      },
+      "required": [
+        "eventId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    },
+    "handler": {
+      "type": "update",
+      "collection": "events",
+      "id": "{{args.eventId}}",
+      "notFound": "Not Found: event {{id}}",
+      "patch": {
+        "summary": "{{args.summary}}",
+        "description": "{{args.description}}",
+        "location": "{{args.location}}",
+        "start": "{{args.start}}",
+        "end": "{{args.end}}",
+        "updated": "{{now()}}"
+      },
+      "response": "{{result}}"
+    }
+  },
+  {
+    "name": "delete-event",
+    "title": "Delete event",
+    "description": "Delete (cancel) an event.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "ID of the event"
+        },
+        "sendUpdates": {
+          "type": "string",
+          "description": "Whether to notify attendees",
+          "enum": [
+            "all",
+            "externalOnly",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "eventId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true
+    },
+    "handler": {
+      "type": "update",
+      "collection": "events",
+      "id": "{{args.eventId}}",
+      "notFound": "Not Found: event {{id}}",
+      "patch": {
+        "status": "cancelled",
+        "updated": "{{now()}}"
+      },
+      "response": {
+        "success": true,
+        "eventId": "{{result.id}}",
+        "status": "cancelled"
+      }
+    }
+  },
+  {
+    "name": "respond-to-event",
+    "title": "Respond to invitation",
+    "description": "Respond to a calendar invitation: accepted, declined or tentative.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "ID of the calendar (use 'primary' for the main calendar)"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "ID of the event"
+        },
+        "response": {
+          "type": "string",
+          "description": "Your response",
+          "enum": [
+            "accepted",
+            "declined",
+            "tentative"
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional note to the organizer"
+        }
+      },
+      "required": [
+        "eventId",
+        "response"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    },
+    "handler": {
+      "type": "update",
+      "collection": "events",
+      "id": "{{args.eventId}}",
+      "notFound": "Not Found: event {{id}}",
+      "patch": {
+        "attendees": "{{mapSet(record.attendees, 'self', true, 'responseStatus', args.response)}}",
+        "updated": "{{now()}}"
+      },
+      "response": {
+        "eventId": "{{result.id}}",
+        "summary": "{{result.summary}}",
+        "responseStatus": "{{args.response}}"
+      }
+    }
+  },
+  {
+    "name": "get-freebusy",
+    "title": "Get free/busy",
+    "description": "Query busy time slots on the user's calendar within a time range.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "timeMin": {
+          "type": "string",
+          "description": "Start of time range (ISO 8601, e.g. 2025-01-01T00:00:00Z)"
+        },
+        "timeMax": {
+          "type": "string",
+          "description": "End of time range (ISO 8601)"
+        },
+        "calendars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "description": "Calendars to check (default: primary)"
+        }
+      },
+      "required": [
+        "timeMin",
+        "timeMax"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "events",
+      "where": [
+        {
+          "field": "calendarId",
+          "op": "eq",
+          "value": "primary"
+        },
+        {
+          "field": "status",
+          "op": "ne",
+          "value": "cancelled"
+        },
+        {
+          "field": "transparency",
+          "op": "eq",
+          "value": "opaque"
+        },
+        {
+          "field": "end.dateTime",
+          "op": "gt",
+          "value": "{{args.timeMin}}"
+        },
+        {
+          "field": "start.dateTime",
+          "op": "lt",
+          "value": "{{args.timeMax}}"
+        }
+      ],
+      "sort": {
+        "default": {
+          "field": "start.dateTime"
+        }
+      },
+      "pagination": {
+        "defaultLimit": 250,
+        "maxLimit": 250
+      },
+      "response": {
+        "kind": "calendar#freeBusy",
+        "timeMin": "{{args.timeMin}}",
+        "timeMax": "{{args.timeMax}}",
+        "calendars": {
+          "primary": {
+            "busy": {
+              "$map": "results",
+              "as": "e",
+              "to": {
+                "start": "{{e.start.dateTime}}",
+                "end": "{{e.end.dateTime}}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "get-current-time",
+    "title": "Get current time",
+    "description": "Get the current date and time. Call this before resolving relative dates like 'tomorrow'.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "description": "IANA time zone (default America/New_York)"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "static",
+      "response": {
+        "currentTime": "{{now()}}",
+        "timeZone": "{{args.timeZone ?? 'America/New_York'}}"
+      }
+    }
+  }
+]

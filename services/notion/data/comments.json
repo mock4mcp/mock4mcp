@@ -1,0 +1,34 @@
+[
+  {
+    "id": "c0mm3nt-0000",
+    "page_id": "1f3c8e2a-7b4d-8004-a1c9-001a2b3c5c44",
+    "discussion_id": "d15c-0001",
+    "created_by": {
+      "name": "Lena Kowalski"
+    },
+    "rich_text": [
+      {
+        "type": "text",
+        "plain_text": "I lean towards server-side rendering so exports match the dashboard exactly."
+      }
+    ],
+    "text": "I lean towards server-side rendering so exports match the dashboard exactly.",
+    "created_time": "{{daysAgo(3)}}"
+  },
+  {
+    "id": "c0mm3nt-0001",
+    "page_id": "1f3c8e2a-7b4d-8004-a1c9-001a2b3c5c44",
+    "discussion_id": "d15c-0001",
+    "created_by": {
+      "name": "{{user.name}}"
+    },
+    "rich_text": [
+      {
+        "type": "text",
+        "plain_text": "Agree. Let's spike it this cycle."
+      }
+    ],
+    "text": "Agree. Let's spike it this cycle.",
+    "created_time": "{{daysAgo(2)}}"
+  }
+]

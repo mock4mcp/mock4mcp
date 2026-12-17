@@ -1,0 +1,42 @@
+[
+  {
+    "object": "user",
+    "id": "user-{{user.accountId}}",
+    "type": "person",
+    "name": "{{user.name}}",
+    "person": {
+      "email": "{{user.email}}"
+    },
+    "avatar_url": null
+  },
+  {
+    "object": "user",
+    "id": "user-mira",
+    "type": "person",
+    "name": "Mira Chen",
+    "person": {
+      "email": "mira@{{user.domain}}"
+    },
+    "avatar_url": null
+  },
+  {
+    "object": "user",
+    "id": "user-dev",
+    "type": "person",
+    "name": "Dev Okafor",
+    "person": {
+      "email": "dev@{{user.domain}}"
+    },
+    "avatar_url": null
+  },
+  {
+    "object": "user",
+    "id": "user-lena",
+    "type": "person",
+    "name": "Lena Kowalski",
+    "person": {
+      "email": "lena@{{user.domain}}"
+    },
+    "avatar_url": null
+  }
+]

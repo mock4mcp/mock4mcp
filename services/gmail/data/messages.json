@@ -1,0 +1,315 @@
+[
+  {
+    "id": "18f3a2c4d5e601d3",
+    "threadId": "18f3a2c4d5e601d3",
+    "labelIds": [
+      "INBOX",
+      "IMPORTANT",
+      "CATEGORY_PERSONAL",
+      "Label_clients"
+    ],
+    "from": "Priya Raman <priya.raman@brightpathlogistics.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Renewal contract — redlines attached",
+    "snippet": "Hi {{user.firstName}}, Legal finished their review of the renewal. Redlines are attached; the main ask is a 12-month price lock and moving t",
+    "body": "Hi {{user.firstName}},\n\nLegal finished their review of the renewal. Redlines are attached; the main ask is a 12-month price lock and moving the SLA credit to 10%.\n\nCan we get on a call Thursday to close this out?\n\nThanks,\nPriya",
+    "date": "{{hoursAgo(30)}}",
+    "internalDate": "{{ms(hoursAgo(30))}}",
+    "sizeEstimate": 51292,
+    "attachments": [
+      {
+        "attachmentId": "ANGjdJ18f3a2c4d5e601d30",
+        "filename": "Brightpath_Renewal_v3_redlines.docx",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 48211
+      }
+    ]
+  },
+  {
+    "id": "18f3a2c4d5e603a6",
+    "threadId": "18f3a2c4d5e601d3",
+    "labelIds": [
+      "SENT"
+    ],
+    "from": "{{user.name}} <{{user.email}}>",
+    "to": "Priya Raman <priya.raman@brightpathlogistics.example>",
+    "subject": "Re: Renewal contract — redlines attached",
+    "snippet": "Thanks Priya — the price lock works for us. I'll check on the SLA credit with our finance team. Thursday 2pm CT works. {{user.firstName}}",
+    "body": "Thanks Priya — the price lock works for us. I'll check on the SLA credit with our finance team. Thursday 2pm CT works.\n\n{{user.firstName}}",
+    "date": "{{hoursAgo(26)}}",
+    "internalDate": "{{ms(hoursAgo(26))}}",
+    "sizeEstimate": 2814,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e60579",
+    "threadId": "18f3a2c4d5e601d3",
+    "labelIds": [
+      "INBOX",
+      "UNREAD",
+      "IMPORTANT",
+      "CATEGORY_PERSONAL",
+      "Label_clients"
+    ],
+    "from": "Priya Raman <priya.raman@brightpathlogistics.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "cc": "Marcus Okafor <marcus@brightpathlogistics.example>",
+    "subject": "Re: Renewal contract — redlines attached",
+    "snippet": "Perfect, Thursday 2pm CT it is. I've invited Marcus from procurement too. Priya",
+    "body": "Perfect, Thursday 2pm CT it is. I've invited Marcus from procurement too.\n\nPriya",
+    "date": "{{hoursAgo(3)}}",
+    "internalDate": "{{ms(hoursAgo(3))}}",
+    "sizeEstimate": 2640,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e6074c",
+    "threadId": "18f3a2c4d5e6074c",
+    "labelIds": [
+      "INBOX",
+      "UNREAD",
+      "CATEGORY_PERSONAL",
+      "Label_clients"
+    ],
+    "from": "Elena Sorensen <elena.sorensen@cobaltpeak.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Pilot kickoff agenda",
+    "snippet": "Hey {{user.firstName}}, sharing a draft agenda for next week's pilot kickoff: 1. Success criteria 2. Data access & SSO 3. Weekly check-in ca",
+    "body": "Hey {{user.firstName}}, sharing a draft agenda for next week's pilot kickoff:\n\n1. Success criteria\n2. Data access & SSO\n3. Weekly check-in cadence\n\nAnything you'd add?\n\nElena",
+    "date": "{{hoursAgo(5)}}",
+    "internalDate": "{{ms(hoursAgo(5))}}",
+    "sizeEstimate": 2922,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e6091f",
+    "threadId": "18f3a2c4d5e6091f",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_UPDATES",
+      "Label_receipts"
+    ],
+    "from": "Billing <billing@cloudhost.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Your invoice for November is available",
+    "snippet": "Your invoice INV-2025-1187 for $1,284.50 is now available. Payment will be charged to the card ending 4242 on the 1st.",
+    "body": "Your invoice INV-2025-1187 for $1,284.50 is now available. Payment will be charged to the card ending 4242 on the 1st.",
+    "date": "{{hoursAgo(8)}}",
+    "internalDate": "{{ms(hoursAgo(8))}}",
+    "sizeEstimate": 94631,
+    "attachments": [
+      {
+        "attachmentId": "ANGjdJ18f3a2c4d5e6091f0",
+        "filename": "INV-2025-1187.pdf",
+        "mimeType": "application/pdf",
+        "size": 91877
+      }
+    ]
+  },
+  {
+    "id": "18f3a2c4d5e60af2",
+    "threadId": "18f3a2c4d5e60af2",
+    "labelIds": [
+      "INBOX",
+      "UNREAD",
+      "IMPORTANT",
+      "STARRED",
+      "CATEGORY_PERSONAL",
+      "Label_clients"
+    ],
+    "from": "Samuel Achebe <s.achebe@lumenharbor.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Security questionnaire",
+    "snippet": "Hi {{user.firstName}}, our compliance team needs the completed security questionnaire before we can schedule the presentation. Could you sen",
+    "body": "Hi {{user.firstName}}, our compliance team needs the completed security questionnaire before we can schedule the presentation. Could you send it by Friday?\n\nBest,\nSamuel",
+    "date": "{{hoursAgo(11)}}",
+    "internalDate": "{{ms(hoursAgo(11))}}",
+    "sizeEstimate": 2907,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e60cc5",
+    "threadId": "18f3a2c4d5e60cc5",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_PROMOTIONS",
+      "Label_newsletters"
+    ],
+    "from": "The Weekly Byte <newsletter@weeklybyte.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "This week: edge runtimes, MCP servers, and more",
+    "snippet": "Top stories: Why every API is getting an MCP server · Benchmarks: cold starts on edge runtimes · Tutorial: OAuth for agents in 15 minutes.",
+    "body": "Top stories: Why every API is getting an MCP server · Benchmarks: cold starts on edge runtimes · Tutorial: OAuth for agents in 15 minutes.",
+    "date": "{{hoursAgo(20)}}",
+    "internalDate": "{{ms(hoursAgo(20))}}",
+    "sizeEstimate": 2814,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e60e98",
+    "threadId": "18f3a2c4d5e60e98",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_PERSONAL"
+    ],
+    "from": "Jordan Reyes <jordan.reyes@{{user.domain}}>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Q4 pipeline review deck",
+    "snippet": "Here's the draft deck for Monday's pipeline review. Slide 6 still needs Tidewater numbers — can you fill those in? J",
+    "body": "Here's the draft deck for Monday's pipeline review. Slide 6 still needs Tidewater numbers — can you fill those in?\n\nJ",
+    "date": "{{hoursAgo(50)}}",
+    "internalDate": "{{ms(hoursAgo(50))}}",
+    "sizeEstimate": 2213085,
+    "attachments": [
+      {
+        "attachmentId": "ANGjdJ18f3a2c4d5e60e980",
+        "filename": "Q4_Pipeline_Review.pdf",
+        "mimeType": "application/pdf",
+        "size": 2210334
+      }
+    ]
+  },
+  {
+    "id": "18f3a2c4d5e6106b",
+    "threadId": "18f3a2c4d5e60e98",
+    "labelIds": [
+      "SENT"
+    ],
+    "from": "{{user.name}} <{{user.email}}>",
+    "to": "Jordan Reyes <jordan.reyes@{{user.domain}}>",
+    "subject": "Re: Q4 pipeline review deck",
+    "snippet": "Done — updated slide 6 with the factory integration deal ($142k, decision maker bought in).",
+    "body": "Done — updated slide 6 with the factory integration deal ($142k, decision maker bought in).",
+    "date": "{{hoursAgo(47)}}",
+    "internalDate": "{{ms(hoursAgo(47))}}",
+    "sizeEstimate": 2673,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e6123e",
+    "threadId": "18f3a2c4d5e6123e",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_PERSONAL",
+      "Label_clients"
+    ],
+    "from": "Mei Tanaka <mei@tidewaterrobotics.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Integration timeline for both plants",
+    "snippet": "Following up on the site visit: can you share a rough integration timeline for the Tacoma and Everett plants? Our board meets on the 15th. R",
+    "body": "Following up on the site visit: can you share a rough integration timeline for the Tacoma and Everett plants? Our board meets on the 15th.\n\nRegards,\nMei",
+    "date": "{{hoursAgo(72)}}",
+    "internalDate": "{{ms(hoursAgo(72))}}",
+    "sizeEstimate": 2856,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e61411",
+    "threadId": "18f3a2c4d5e61411",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_UPDATES"
+    ],
+    "from": "Calendar <calendar-noreply@calendar.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Invitation: Brightpath renewal call @ Thu 2pm – 2:45pm (CT)",
+    "snippet": "Priya Raman has invited you to Brightpath renewal call. Join with video link: https://meet.example/abc-defg-hij",
+    "body": "Priya Raman has invited you to Brightpath renewal call. Join with video link: https://meet.example/abc-defg-hij",
+    "date": "{{hoursAgo(96)}}",
+    "internalDate": "{{ms(hoursAgo(96))}}",
+    "sizeEstimate": 4837,
+    "attachments": [
+      {
+        "attachmentId": "ANGjdJ18f3a2c4d5e614110",
+        "filename": "invite.ics",
+        "mimeType": "text/calendar",
+        "size": 2104
+      }
+    ]
+  },
+  {
+    "id": "18f3a2c4d5e615e4",
+    "threadId": "18f3a2c4d5e615e4",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_PERSONAL",
+      "Label_clients"
+    ],
+    "from": "Aisha Bello <aisha.bello@redwoodledger.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "Question about invoice INV-2291",
+    "snippet": "Hi {{user.firstName}}, could you send a breakdown of the usage charges on INV-2291? Our auditors are asking. Aisha",
+    "body": "Hi {{user.firstName}}, could you send a breakdown of the usage charges on INV-2291? Our auditors are asking.\n\nAisha",
+    "date": "{{hoursAgo(120)}}",
+    "internalDate": "{{ms(hoursAgo(120))}}",
+    "sizeEstimate": 2745,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e617b7",
+    "threadId": "18f3a2c4d5e617b7",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_UPDATES"
+    ],
+    "from": "Security alerts <no-reply@accounts.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "New sign-in from Chrome on Mac",
+    "snippet": "We noticed a new sign-in to your account from Chrome on macOS. If this was you, you can ignore this message.",
+    "body": "We noticed a new sign-in to your account from Chrome on macOS. If this was you, you can ignore this message.",
+    "date": "{{hoursAgo(140)}}",
+    "internalDate": "{{ms(hoursAgo(140))}}",
+    "sizeEstimate": 2724,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e6198a",
+    "threadId": "18f3a2c4d5e6198a",
+    "labelIds": [
+      "CATEGORY_PROMOTIONS",
+      "SPAM"
+    ],
+    "from": "Deals Daily <offers@dealsdaily.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "48 hours only: 40% off annual plans",
+    "snippet": "Upgrade today and save 40%. Offer ends Sunday at midnight.",
+    "body": "Upgrade today and save 40%. Offer ends Sunday at midnight.",
+    "date": "{{hoursAgo(200)}}",
+    "internalDate": "{{ms(hoursAgo(200))}}",
+    "sizeEstimate": 2574,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e61b5d",
+    "threadId": "18f3a2c4d5e61b5d",
+    "labelIds": [
+      "SENT"
+    ],
+    "from": "{{user.name}} <{{user.email}}>",
+    "to": "Hannah Whitfield <hannah@fernhillbakery.example>",
+    "subject": "Starter plan pricing",
+    "snippet": "Hi Hannah, great to meet you at the expo! As promised, the starter plan is $500/month and includes up to 5 seats. Happy to set up a trial. {",
+    "body": "Hi Hannah, great to meet you at the expo! As promised, the starter plan is $500/month and includes up to 5 seats. Happy to set up a trial.\n\n{{user.firstName}}",
+    "date": "{{hoursAgo(260)}}",
+    "internalDate": "{{ms(hoursAgo(260))}}",
+    "sizeEstimate": 2874,
+    "attachments": []
+  },
+  {
+    "id": "18f3a2c4d5e61d30",
+    "threadId": "18f3a2c4d5e61d30",
+    "labelIds": [
+      "TRASH",
+      "CATEGORY_UPDATES"
+    ],
+    "from": "Old Vendor <hello@oldvendor.example>",
+    "to": "{{user.name}} <{{user.email}}>",
+    "subject": "We're sad to see you go",
+    "snippet": "Your subscription has been cancelled. You can reactivate anytime from your dashboard.",
+    "body": "Your subscription has been cancelled. You can reactivate anytime from your dashboard.",
+    "date": "{{hoursAgo(300)}}",
+    "internalDate": "{{ms(hoursAgo(300))}}",
+    "sizeEstimate": 2655,
+    "attachments": []
+  }
+]

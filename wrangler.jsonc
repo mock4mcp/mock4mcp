@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mock4mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "build": { "command": "node scripts/build-registry.mjs" },
+  "vars": { "BASE_DOMAIN": "mock4mcp.dev" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "MOCK_STORE", "class_name": "MockStore" },
+      { "name": "LOG_HUB", "class_name": "LogHub" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["MockStore"] },
+    { "tag": "v2", "new_sqlite_classes": ["LogHub"] }
+  ],
+  // One custom domain per host. Adding a service = add its folder under services/ and a line here.
+  "routes": [
+    { "pattern": "mock4mcp.dev", "custom_domain": true },
+    { "pattern": "www.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "oauth.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "hubspot.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "gmail.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "github.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "slack.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "linear.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "notion.mock4mcp.dev", "custom_domain": true },
+    { "pattern": "calendar.mock4mcp.dev", "custom_domain": true }
+  ],
+  "observability": { "enabled": true },
+  "env": {
+    // `npm run dev` — no routes, so *.localhost:8787 hostnames reach the worker untouched.
+    "local": {
+      "routes": [],
+      "vars": { "BASE_DOMAIN": "localhost" },
+      "durable_objects": {
+        "bindings": [
+          { "name": "MOCK_STORE", "class_name": "MockStore" },
+          { "name": "LOG_HUB", "class_name": "LogHub" }
+        ]
+      }
+    }
+  }
+}

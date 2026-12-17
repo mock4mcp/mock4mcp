@@ -1,0 +1,528 @@
+[
+  {
+    "name": "notion-search",
+    "title": "Search Notion",
+    "description": "Perform a search over the Notion workspace: pages, databases and their content. Returns titles, URLs and highlights.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Semantic search query"
+        },
+        "query_type": {
+          "type": "string",
+          "description": "Type of search",
+          "enum": [
+            "internal",
+            "user"
+          ]
+        },
+        "page_url": {
+          "type": "string",
+          "description": "Optionally restrict to children of this page"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 10)"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "pages",
+      "search": {
+        "text": "{{args.query}}",
+        "fields": [
+          "title",
+          "content",
+          "properties"
+        ]
+      },
+      "sort": {
+        "default": {
+          "field": "last_edited_time",
+          "direction": "desc"
+        }
+      },
+      "pagination": {
+        "limit": "args.limit",
+        "defaultLimit": 10,
+        "maxLimit": 50
+      },
+      "response": {
+        "type": "workspace_search",
+        "results": {
+          "$map": "results",
+          "as": "p",
+          "to": {
+            "id": "{{p.id}}",
+            "title": "{{p.title}}",
+            "url": "{{p.url}}",
+            "type": "{{p.type}}",
+            "highlight": "{{truncate(p.content, 160)}}",
+            "timestamp": "{{p.last_edited_time}}"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "notion-fetch",
+    "title": "Fetch Notion page",
+    "description": "Retrieve a Notion page or database by its URL or ID. Returns the content as Notion-flavored Markdown plus properties.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The ID or URL of the Notion page or database to fetch"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "pages",
+      "where": [
+        {
+          "field": [
+            "id",
+            "url"
+          ],
+          "op": "eq",
+          "value": "{{args.id}}"
+        }
+      ],
+      "notFoundIfEmpty": "Could not find page or database with id {{args.id}}. Make sure it is shared with the integration.",
+      "response": "{{first(results)}}"
+    }
+  },
+  {
+    "name": "notion-create-pages",
+    "title": "Create Notion pages",
+    "description": "Create one or more Notion pages with properties and Markdown content, under a parent page or in a database.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "object",
+          "properties": {
+            "page_id": {
+              "type": "string",
+              "description": "Parent page ID"
+            },
+            "database_id": {
+              "type": "string",
+              "description": "Parent database ID"
+            }
+          }
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "properties": {
+                "type": "object",
+                "description": "Page properties. For pages under a page, only 'title' is allowed."
+              },
+              "content": {
+                "type": "string",
+                "description": "Page content in Notion-flavored Markdown"
+              }
+            },
+            "required": [
+              "properties"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pages"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "handler": {
+      "type": "create",
+      "collection": "pages",
+      "each": "args.pages",
+      "idStrategy": {
+        "kind": "uuid"
+      },
+      "position": "start",
+      "record": {
+        "object": "page",
+        "type": "page",
+        "title": "{{item.properties.title ?? item.properties.Name ?? 'Untitled'}}",
+        "icon": null,
+        "url": "https://notion.mock4mcp.dev/{{replace(newId, '-', '')}}",
+        "parent": {
+          "$if": "args.parent.database_id",
+          "then": {
+            "type": "database_id",
+            "database_id": "{{args.parent.database_id}}"
+          },
+          "else": {
+            "$if": "args.parent.page_id",
+            "then": {
+              "type": "page_id",
+              "page_id": "{{args.parent.page_id}}"
+            },
+            "else": {
+              "type": "workspace",
+              "workspace": true
+            }
+          }
+        },
+        "content": "{{item.content ?? ''}}",
+        "properties": "{{item.properties}}",
+        "created_time": "{{now()}}",
+        "last_edited_time": "{{now()}}",
+        "created_by": {
+          "id": "user-{{user.accountId}}",
+          "name": "{{user.name}}"
+        },
+        "archived": false
+      },
+      "response": {
+        "pages": {
+          "$map": "results",
+          "as": "p",
+          "to": {
+            "id": "{{p.id}}",
+            "url": "{{p.url}}",
+            "properties": "{{p.properties}}"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "notion-update-page",
+    "title": "Update Notion page",
+    "description": "Update a Notion page's properties or content. command: 'update_properties', 'replace_content', or 'append_content'.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID or URL of the page"
+        },
+        "command": {
+          "type": "string",
+          "description": "The update to perform",
+          "enum": [
+            "update_properties",
+            "replace_content",
+            "append_content"
+          ]
+        },
+        "properties": {
+          "type": "object",
+          "description": "Properties to update (update_properties)"
+        },
+        "content": {
+          "type": "string",
+          "description": "Markdown content (replace_content / append_content)"
+        }
+      },
+      "required": [
+        "page_id",
+        "command"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false
+    },
+    "handler": {
+      "type": "switch",
+      "on": "args.command",
+      "cases": {
+        "update_properties": {
+          "type": "update",
+          "collection": "pages",
+          "id": "{{args.page_id}}",
+          "notFound": "Could not find page with id {{id}}",
+          "patch": {
+            "properties": "{{args.properties}}",
+            "title": "{{args.properties.title ?? args.properties.Name}}",
+            "last_edited_time": "{{now()}}"
+          },
+          "response": {
+            "id": "{{result.id}}",
+            "url": "{{result.url}}",
+            "properties": "{{result.properties}}"
+          }
+        },
+        "replace_content": {
+          "type": "update",
+          "collection": "pages",
+          "id": "{{args.page_id}}",
+          "notFound": "Could not find page with id {{id}}",
+          "patch": {
+            "content": "{{args.content ?? ''}}",
+            "last_edited_time": "{{now()}}"
+          },
+          "response": {
+            "id": "{{result.id}}",
+            "url": "{{result.url}}"
+          }
+        },
+        "append_content": {
+          "type": "update",
+          "collection": "pages",
+          "id": "{{args.page_id}}",
+          "notFound": "Could not find page with id {{id}}",
+          "patch": {
+            "content": "{{record.content}}\n\n{{args.content ?? ''}}",
+            "last_edited_time": "{{now()}}"
+          },
+          "response": {
+            "id": "{{result.id}}",
+            "url": "{{result.url}}"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "notion-query-data-sources",
+    "title": "Query database",
+    "description": "Query the rows of a Notion database (data source). Optionally filter by a text search over row properties.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data_source_id": {
+          "type": "string",
+          "description": "Database / data source ID"
+        },
+        "query": {
+          "type": "string",
+          "description": "Text to match in row properties"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max rows (default 50)"
+        }
+      },
+      "required": [
+        "data_source_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "pages",
+      "where": [
+        {
+          "field": "parent.database_id",
+          "op": "eq",
+          "value": "{{args.data_source_id}}"
+        }
+      ],
+      "search": {
+        "text": "{{args.query}}",
+        "fields": [
+          "properties"
+        ]
+      },
+      "pagination": {
+        "limit": "args.limit",
+        "defaultLimit": 50,
+        "maxLimit": 100
+      },
+      "response": {
+        "results": {
+          "$map": "results",
+          "as": "r",
+          "to": {
+            "id": "{{r.id}}",
+            "url": "{{r.url}}",
+            "properties": "{{r.properties}}"
+          }
+        },
+        "has_more": "{{hasMore}}"
+      }
+    }
+  },
+  {
+    "name": "notion-get-comments",
+    "title": "Get comments",
+    "description": "Get all comments of a page.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID or URL of the page"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "comments",
+      "where": [
+        {
+          "field": "page_id",
+          "op": "eq",
+          "value": "{{args.page_id}}"
+        }
+      ],
+      "sort": {
+        "default": {
+          "field": "created_time"
+        }
+      },
+      "pagination": {
+        "defaultLimit": 100
+      },
+      "response": {
+        "comments": "{{results}}"
+      }
+    }
+  },
+  {
+    "name": "notion-create-comment",
+    "title": "Add comment",
+    "description": "Add a comment to a page.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID or URL of the page"
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment text"
+        }
+      },
+      "required": [
+        "page_id",
+        "text"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "handler": {
+      "type": "create",
+      "collection": "comments",
+      "idStrategy": {
+        "kind": "uuid"
+      },
+      "record": {
+        "page_id": "{{args.page_id}}",
+        "discussion_id": "{{uuid()}}",
+        "created_by": {
+          "name": "{{user.name}}"
+        },
+        "rich_text": [
+          {
+            "type": "text",
+            "plain_text": "{{args.text}}"
+          }
+        ],
+        "text": "{{args.text}}",
+        "created_time": "{{now()}}"
+      },
+      "response": "{{result}}"
+    }
+  },
+  {
+    "name": "notion-get-users",
+    "title": "List users",
+    "description": "List all users in the workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Filter by name or email"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "users",
+      "search": {
+        "text": "{{args.query}}",
+        "fields": [
+          "name",
+          "person.email"
+        ]
+      },
+      "pagination": {
+        "defaultLimit": 100
+      },
+      "response": {
+        "results": "{{results}}"
+      }
+    }
+  },
+  {
+    "name": "notion-get-self",
+    "title": "Get bot user",
+    "description": "Retrieve information about the integration's bot user and workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "static",
+      "response": {
+        "object": "user",
+        "id": "bot-{{user.accountId}}",
+        "type": "bot",
+        "name": "Mock Notion MCP",
+        "bot": {
+          "owner": {
+            "type": "user",
+            "user": {
+              "id": "user-{{user.accountId}}",
+              "name": "{{user.name}}",
+              "person": {
+                "email": "{{user.email}}"
+              }
+            }
+          },
+          "workspace_name": "Lumen Labs"
+        }
+      }
+    }
+  }
+]

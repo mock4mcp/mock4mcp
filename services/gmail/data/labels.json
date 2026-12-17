@@ -1,0 +1,175 @@
+[
+  {
+    "id": "INBOX",
+    "name": "INBOX",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 1204,
+    "messagesUnread": 3,
+    "threadsTotal": 1204,
+    "threadsUnread": 3
+  },
+  {
+    "id": "SENT",
+    "name": "SENT",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 812,
+    "messagesUnread": 0,
+    "threadsTotal": 812,
+    "threadsUnread": 0
+  },
+  {
+    "id": "DRAFT",
+    "name": "DRAFT",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 1,
+    "messagesUnread": 0,
+    "threadsTotal": 1,
+    "threadsUnread": 0
+  },
+  {
+    "id": "SPAM",
+    "name": "SPAM",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 14,
+    "messagesUnread": 14,
+    "threadsTotal": 14,
+    "threadsUnread": 14
+  },
+  {
+    "id": "TRASH",
+    "name": "TRASH",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 37,
+    "messagesUnread": 0,
+    "threadsTotal": 37,
+    "threadsUnread": 0
+  },
+  {
+    "id": "UNREAD",
+    "name": "UNREAD",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 3,
+    "messagesUnread": 3,
+    "threadsTotal": 3,
+    "threadsUnread": 3
+  },
+  {
+    "id": "STARRED",
+    "name": "STARRED",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 22,
+    "messagesUnread": 1,
+    "threadsTotal": 22,
+    "threadsUnread": 1
+  },
+  {
+    "id": "IMPORTANT",
+    "name": "IMPORTANT",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 310,
+    "messagesUnread": 2,
+    "threadsTotal": 310,
+    "threadsUnread": 2
+  },
+  {
+    "id": "CATEGORY_PERSONAL",
+    "name": "CATEGORY_PERSONAL",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 640,
+    "messagesUnread": 3,
+    "threadsTotal": 640,
+    "threadsUnread": 3
+  },
+  {
+    "id": "CATEGORY_UPDATES",
+    "name": "CATEGORY_UPDATES",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 402,
+    "messagesUnread": 0,
+    "threadsTotal": 402,
+    "threadsUnread": 0
+  },
+  {
+    "id": "CATEGORY_PROMOTIONS",
+    "name": "CATEGORY_PROMOTIONS",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 155,
+    "messagesUnread": 0,
+    "threadsTotal": 155,
+    "threadsUnread": 0
+  },
+  {
+    "id": "CATEGORY_SOCIAL",
+    "name": "CATEGORY_SOCIAL",
+    "type": "system",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 41,
+    "messagesUnread": 0,
+    "threadsTotal": 41,
+    "threadsUnread": 0
+  },
+  {
+    "id": "Label_clients",
+    "name": "Clients",
+    "type": "user",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 96,
+    "messagesUnread": 3,
+    "threadsTotal": 96,
+    "threadsUnread": 3,
+    "color": {
+      "textColor": "#ffffff",
+      "backgroundColor": "#16a766"
+    }
+  },
+  {
+    "id": "Label_receipts",
+    "name": "Receipts",
+    "type": "user",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 58,
+    "messagesUnread": 0,
+    "threadsTotal": 58,
+    "threadsUnread": 0,
+    "color": {
+      "textColor": "#ffffff",
+      "backgroundColor": "#4a86e8"
+    }
+  },
+  {
+    "id": "Label_newsletters",
+    "name": "Newsletters",
+    "type": "user",
+    "messageListVisibility": "show",
+    "labelListVisibility": "labelShow",
+    "messagesTotal": 210,
+    "messagesUnread": 0,
+    "threadsTotal": 210,
+    "threadsUnread": 0
+  }
+]

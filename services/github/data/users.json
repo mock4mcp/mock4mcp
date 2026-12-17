@@ -1,0 +1,37 @@
+[
+  {
+    "login": "{{user.handle}}",
+    "id": "9100000",
+    "type": "User",
+    "name": "{{user.name}}",
+    "html_url": "https://github.mock4mcp.dev/{{user.handle}}"
+  },
+  {
+    "login": "mira-chen",
+    "id": "9100001",
+    "type": "User",
+    "name": "Mira Chen",
+    "html_url": "https://github.mock4mcp.dev/mira-chen"
+  },
+  {
+    "login": "dev-okafor",
+    "id": "9100002",
+    "type": "User",
+    "name": "Dev Okafor",
+    "html_url": "https://github.mock4mcp.dev/dev-okafor"
+  },
+  {
+    "login": "sam-patel",
+    "id": "9100003",
+    "type": "User",
+    "name": "Sam Patel",
+    "html_url": "https://github.mock4mcp.dev/sam-patel"
+  },
+  {
+    "login": "lena-k",
+    "id": "9100004",
+    "type": "User",
+    "name": "Lena Kowalski",
+    "html_url": "https://github.mock4mcp.dev/lena-k"
+  }
+]

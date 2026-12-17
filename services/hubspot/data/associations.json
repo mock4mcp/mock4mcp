@@ -1,0 +1,1150 @@
+[
+  {
+    "id": "1",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100101",
+    "toObjectType": "companies",
+    "toObjectId": "customer",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "fromObjectType": "companies",
+    "fromObjectId": "customer",
+    "toObjectType": "contacts",
+    "toObjectId": "5100101",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100102",
+    "toObjectType": "companies",
+    "toObjectId": "customer",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "fromObjectType": "companies",
+    "fromObjectId": "customer",
+    "toObjectType": "contacts",
+    "toObjectId": "5100102",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100103",
+    "toObjectType": "companies",
+    "toObjectId": "opportunity",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "fromObjectType": "companies",
+    "fromObjectId": "opportunity",
+    "toObjectType": "contacts",
+    "toObjectId": "5100103",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100104",
+    "toObjectType": "companies",
+    "toObjectId": "opportunity",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "fromObjectType": "companies",
+    "fromObjectId": "opportunity",
+    "toObjectType": "contacts",
+    "toObjectId": "5100104",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100105",
+    "toObjectType": "companies",
+    "toObjectId": "lead",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "fromObjectType": "companies",
+    "fromObjectId": "lead",
+    "toObjectType": "contacts",
+    "toObjectId": "5100105",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100106",
+    "toObjectType": "companies",
+    "toObjectId": "salesqualifiedlead",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "fromObjectType": "companies",
+    "fromObjectId": "salesqualifiedlead",
+    "toObjectType": "contacts",
+    "toObjectId": "5100106",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100107",
+    "toObjectType": "companies",
+    "toObjectId": "salesqualifiedlead",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "fromObjectType": "companies",
+    "fromObjectId": "salesqualifiedlead",
+    "toObjectType": "contacts",
+    "toObjectId": "5100107",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100108",
+    "toObjectType": "companies",
+    "toObjectId": "lead",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "fromObjectType": "companies",
+    "fromObjectId": "lead",
+    "toObjectType": "contacts",
+    "toObjectId": "5100108",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100109",
+    "toObjectType": "companies",
+    "toObjectId": "customer",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "fromObjectType": "companies",
+    "fromObjectId": "customer",
+    "toObjectType": "contacts",
+    "toObjectId": "5100109",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100110",
+    "toObjectType": "companies",
+    "toObjectId": "customer",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "fromObjectType": "companies",
+    "fromObjectId": "customer",
+    "toObjectType": "contacts",
+    "toObjectId": "5100110",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100111",
+    "toObjectType": "companies",
+    "toObjectId": "opportunity",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "fromObjectType": "companies",
+    "fromObjectId": "opportunity",
+    "toObjectType": "contacts",
+    "toObjectId": "5100111",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100112",
+    "toObjectType": "companies",
+    "toObjectId": "opportunity",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "fromObjectType": "companies",
+    "fromObjectId": "opportunity",
+    "toObjectType": "contacts",
+    "toObjectId": "5100112",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100113",
+    "toObjectType": "companies",
+    "toObjectId": "marketingqualifiedlead",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "fromObjectType": "companies",
+    "fromObjectId": "marketingqualifiedlead",
+    "toObjectType": "contacts",
+    "toObjectId": "5100113",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100114",
+    "toObjectType": "companies",
+    "toObjectId": "subscriber",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "fromObjectType": "companies",
+    "fromObjectId": "subscriber",
+    "toObjectType": "contacts",
+    "toObjectId": "5100114",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100115",
+    "toObjectType": "companies",
+    "toObjectId": "lead",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 279,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "fromObjectType": "companies",
+    "fromObjectId": "lead",
+    "toObjectType": "contacts",
+    "toObjectId": "5100115",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 280,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300201",
+    "toObjectType": "companies",
+    "toObjectId": "18234001",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "32",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234001",
+    "toObjectType": "deals",
+    "toObjectId": "9300201",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300201",
+    "toObjectType": "contacts",
+    "toObjectId": "5100101",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "34",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100101",
+    "toObjectType": "deals",
+    "toObjectId": "9300201",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "35",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300202",
+    "toObjectType": "companies",
+    "toObjectId": "18234002",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "36",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234002",
+    "toObjectType": "deals",
+    "toObjectId": "9300202",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "37",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300202",
+    "toObjectType": "contacts",
+    "toObjectId": "5100103",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100103",
+    "toObjectType": "deals",
+    "toObjectId": "9300202",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "39",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300203",
+    "toObjectType": "companies",
+    "toObjectId": "18234004",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "40",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234004",
+    "toObjectType": "deals",
+    "toObjectId": "9300203",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "41",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300203",
+    "toObjectType": "contacts",
+    "toObjectId": "5100106",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "42",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100106",
+    "toObjectType": "deals",
+    "toObjectId": "9300203",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "43",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300204",
+    "toObjectType": "companies",
+    "toObjectId": "18234006",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "44",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234006",
+    "toObjectType": "deals",
+    "toObjectId": "9300204",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "45",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300204",
+    "toObjectType": "contacts",
+    "toObjectId": "5100109",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "46",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100109",
+    "toObjectType": "deals",
+    "toObjectId": "9300204",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "47",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300205",
+    "toObjectType": "companies",
+    "toObjectId": "18234007",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "48",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234007",
+    "toObjectType": "deals",
+    "toObjectId": "9300205",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "49",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300205",
+    "toObjectType": "contacts",
+    "toObjectId": "5100111",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "50",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100111",
+    "toObjectType": "deals",
+    "toObjectId": "9300205",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "51",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300206",
+    "toObjectType": "companies",
+    "toObjectId": "18234003",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "52",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234003",
+    "toObjectType": "deals",
+    "toObjectId": "9300206",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "53",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300206",
+    "toObjectType": "contacts",
+    "toObjectId": "5100105",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "54",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100105",
+    "toObjectType": "deals",
+    "toObjectId": "9300206",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "55",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300207",
+    "toObjectType": "companies",
+    "toObjectId": "18234005",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "56",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234005",
+    "toObjectType": "deals",
+    "toObjectId": "9300207",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "57",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300207",
+    "toObjectType": "contacts",
+    "toObjectId": "5100108",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "58",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100108",
+    "toObjectType": "deals",
+    "toObjectId": "9300207",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "59",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300208",
+    "toObjectType": "companies",
+    "toObjectId": "18234008",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 341,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "60",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234008",
+    "toObjectType": "deals",
+    "toObjectId": "9300208",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 342,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "61",
+    "fromObjectType": "deals",
+    "fromObjectId": "9300208",
+    "toObjectType": "contacts",
+    "toObjectId": "5100113",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 3,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "62",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100113",
+    "toObjectType": "deals",
+    "toObjectId": "9300208",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 4,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "63",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400301",
+    "toObjectType": "contacts",
+    "toObjectId": "5100102",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 16,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "64",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100102",
+    "toObjectType": "tickets",
+    "toObjectId": "4400301",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "65",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400301",
+    "toObjectType": "companies",
+    "toObjectId": "18234001",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 339,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "66",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234001",
+    "toObjectType": "tickets",
+    "toObjectId": "4400301",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 340,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "67",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400302",
+    "toObjectType": "contacts",
+    "toObjectId": "5100110",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 16,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "68",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100110",
+    "toObjectType": "tickets",
+    "toObjectId": "4400302",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "69",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400302",
+    "toObjectType": "companies",
+    "toObjectId": "18234006",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 339,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "70",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234006",
+    "toObjectType": "tickets",
+    "toObjectId": "4400302",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 340,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "71",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400303",
+    "toObjectType": "contacts",
+    "toObjectId": "5100109",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 16,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "72",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100109",
+    "toObjectType": "tickets",
+    "toObjectId": "4400303",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "73",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400303",
+    "toObjectType": "companies",
+    "toObjectId": "18234006",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 339,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "74",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234006",
+    "toObjectType": "tickets",
+    "toObjectId": "4400303",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 340,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "75",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400304",
+    "toObjectType": "contacts",
+    "toObjectId": "5100104",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 16,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "76",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100104",
+    "toObjectType": "tickets",
+    "toObjectId": "4400304",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "77",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400304",
+    "toObjectType": "companies",
+    "toObjectId": "18234002",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 339,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "78",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234002",
+    "toObjectType": "tickets",
+    "toObjectId": "4400304",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 340,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "79",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400305",
+    "toObjectType": "contacts",
+    "toObjectId": "5100112",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 16,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "80",
+    "fromObjectType": "contacts",
+    "fromObjectId": "5100112",
+    "toObjectType": "tickets",
+    "toObjectId": "4400305",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "81",
+    "fromObjectType": "tickets",
+    "fromObjectId": "4400305",
+    "toObjectType": "companies",
+    "toObjectId": "18234007",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 339,
+        "label": null
+      }
+    ]
+  },
+  {
+    "id": "82",
+    "fromObjectType": "companies",
+    "fromObjectId": "18234007",
+    "toObjectType": "tickets",
+    "toObjectId": "4400305",
+    "associationTypes": [
+      {
+        "category": "HUBSPOT_DEFINED",
+        "typeId": 340,
+        "label": null
+      }
+    ]
+  }
+]

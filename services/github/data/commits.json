@@ -1,0 +1,138 @@
+[
+  {
+    "repo": "lumen-labs/atlas-api",
+    "sha": "9c1e44df3b2a9c0d1e5",
+    "short_sha": "9c1e44d",
+    "commit": {
+      "message": "fix(ratelimit): make bucket refill atomic",
+      "author": {
+        "name": "{{user.name}}",
+        "email": "{{user.email}}",
+        "date": "{{hoursAgo(4)}}"
+      }
+    },
+    "author": {
+      "login": "{{user.handle}}"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/commit/9c1e44d"
+  },
+  {
+    "repo": "lumen-labs/atlas-api",
+    "sha": "3fa0c12f3b2a9c0d1e5",
+    "short_sha": "3fa0c12",
+    "commit": {
+      "message": "feat(orders): add cursor helper",
+      "author": {
+        "name": "{{user.name}}",
+        "email": "{{user.email}}",
+        "date": "{{hoursAgo(30)}}"
+      }
+    },
+    "author": {
+      "login": "{{user.handle}}"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/commit/3fa0c12"
+  },
+  {
+    "repo": "lumen-labs/atlas-api",
+    "sha": "e03b9f1f3b2a9c0d1e5",
+    "short_sha": "e03b9f1",
+    "commit": {
+      "message": "Idempotent webhook delivery (#399)",
+      "author": {
+        "name": "{{user.name}}",
+        "email": "{{user.email}}",
+        "date": "{{hoursAgo(650)}}"
+      }
+    },
+    "author": {
+      "login": "{{user.handle}}"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/commit/e03b9f1"
+  },
+  {
+    "repo": "lumen-labs/atlas-api",
+    "sha": "c88d301f3b2a9c0d1e5",
+    "short_sha": "c88d301",
+    "commit": {
+      "message": "test: cover refund edge cases",
+      "author": {
+        "name": "dev-okafor",
+        "email": "dev-okafor@users.noreply.github.mock4mcp.dev",
+        "date": "{{hoursAgo(50)}}"
+      }
+    },
+    "author": {
+      "login": "dev-okafor"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/commit/c88d301"
+  },
+  {
+    "repo": "lumen-labs/atlas-api",
+    "sha": "71aa9e0f3b2a9c0d1e5",
+    "short_sha": "71aa9e0",
+    "commit": {
+      "message": "docs: document API versioning policy",
+      "author": {
+        "name": "mira-chen",
+        "email": "mira-chen@users.noreply.github.mock4mcp.dev",
+        "date": "{{hoursAgo(75)}}"
+      }
+    },
+    "author": {
+      "login": "mira-chen"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/commit/71aa9e0"
+  },
+  {
+    "repo": "lumen-labs/atlas-web",
+    "sha": "41de0aaf3b2a9c0d1e5",
+    "short_sha": "41de0aa",
+    "commit": {
+      "message": "Increase tooltip contrast in dark mode",
+      "author": {
+        "name": "lena-k",
+        "email": "lena-k@users.noreply.github.mock4mcp.dev",
+        "date": "{{hoursAgo(6)}}"
+      }
+    },
+    "author": {
+      "login": "lena-k"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-web/commit/41de0aa"
+  },
+  {
+    "repo": "lumen-labs/atlas-web",
+    "sha": "0be7f55f3b2a9c0d1e5",
+    "short_sha": "0be7f55",
+    "commit": {
+      "message": "feat: overview KPIs",
+      "author": {
+        "name": "lena-k",
+        "email": "lena-k@users.noreply.github.mock4mcp.dev",
+        "date": "{{hoursAgo(90)}}"
+      }
+    },
+    "author": {
+      "login": "lena-k"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-web/commit/0be7f55"
+  },
+  {
+    "repo": "lumen-labs/infra",
+    "sha": "aa1209cf3b2a9c0d1e5",
+    "short_sha": "aa1209c",
+    "commit": {
+      "message": "staging: bump node pool to 3",
+      "author": {
+        "name": "dev-okafor",
+        "email": "dev-okafor@users.noreply.github.mock4mcp.dev",
+        "date": "{{hoursAgo(120)}}"
+      }
+    },
+    "author": {
+      "login": "dev-okafor"
+    },
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/infra/commit/aa1209c"
+  }
+]

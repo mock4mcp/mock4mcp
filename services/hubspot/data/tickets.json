@@ -1,0 +1,92 @@
+[
+  {
+    "id": "4400301",
+    "properties": {
+      "subject": "SSO login loop for some users",
+      "content": "Users on Safari get redirected back to the login page after SAML auth.",
+      "hs_pipeline": "0",
+      "hs_pipeline_stage": "1",
+      "hs_ticket_priority": "HIGH",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "source_type": "EMAIL",
+      "hs_object_id": "4400301",
+      "createdate": "{{daysAgo(6)}}",
+      "lastmodifieddate": "{{daysAgo(3)}}"
+    },
+    "createdAt": "{{daysAgo(6)}}",
+    "updatedAt": "{{daysAgo(3)}}",
+    "archived": false
+  },
+  {
+    "id": "4400302",
+    "properties": {
+      "subject": "CSV export missing custom fields",
+      "content": "Exports from the Reports page omit two custom properties.",
+      "hs_pipeline": "0",
+      "hs_pipeline_stage": "2",
+      "hs_ticket_priority": "MEDIUM",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "source_type": "EMAIL",
+      "hs_object_id": "4400302",
+      "createdate": "{{daysAgo(11)}}",
+      "lastmodifieddate": "{{daysAgo(8)}}"
+    },
+    "createdAt": "{{daysAgo(11)}}",
+    "updatedAt": "{{daysAgo(8)}}",
+    "archived": false
+  },
+  {
+    "id": "4400303",
+    "properties": {
+      "subject": "Question about invoice #INV-2291",
+      "content": "Finance team asking for a breakdown of usage charges.",
+      "hs_pipeline": "0",
+      "hs_pipeline_stage": "3",
+      "hs_ticket_priority": "LOW",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "source_type": "EMAIL",
+      "hs_object_id": "4400303",
+      "createdate": "{{daysAgo(2)}}",
+      "lastmodifieddate": "{{daysAgo(0)}}"
+    },
+    "createdAt": "{{daysAgo(2)}}",
+    "updatedAt": "{{daysAgo(0)}}",
+    "archived": false
+  },
+  {
+    "id": "4400304",
+    "properties": {
+      "subject": "API rate limit errors during sync",
+      "content": "Nightly sync hits 429s since the last release.",
+      "hs_pipeline": "0",
+      "hs_pipeline_stage": "1",
+      "hs_ticket_priority": "HIGH",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "source_type": "EMAIL",
+      "hs_object_id": "4400304",
+      "createdate": "{{daysAgo(1)}}",
+      "lastmodifieddate": "{{daysAgo(0)}}"
+    },
+    "createdAt": "{{daysAgo(1)}}",
+    "updatedAt": "{{daysAgo(0)}}",
+    "archived": false
+  },
+  {
+    "id": "4400305",
+    "properties": {
+      "subject": "Request: add Spanish locale",
+      "content": "Field staff would like the mobile app in Spanish.",
+      "hs_pipeline": "0",
+      "hs_pipeline_stage": "4",
+      "hs_ticket_priority": "LOW",
+      "hubspot_owner_id": "{{string(user.accountId)}}",
+      "source_type": "EMAIL",
+      "hs_object_id": "4400305",
+      "createdate": "{{daysAgo(25)}}",
+      "lastmodifieddate": "{{daysAgo(22)}}"
+    },
+    "createdAt": "{{daysAgo(25)}}",
+    "updatedAt": "{{daysAgo(22)}}",
+    "archived": false
+  }
+]

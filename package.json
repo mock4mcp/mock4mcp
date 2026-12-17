@@ -1,0 +1,22 @@
+{
+  "name": "mock4mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mock MCP servers (HubSpot, Gmail, ...) with a no-auth OAuth server, for testing MCP client integrations.",
+  "scripts": {
+    "registry": "node scripts/build-registry.mjs",
+    "dev": "npm run registry && wrangler dev --env local",
+    "deploy": "npm run registry && wrangler deploy --env=\"\"",
+    "typecheck": "npm run registry && tsc --noEmit",
+    "test": "npm run registry && vitest run",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "simple-icons": "^16.41.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

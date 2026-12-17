@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2301001",
+    "repo": "lumen-labs/atlas-api",
+    "issue_number": 412,
+    "user": {
+      "login": "mira-chen"
+    },
+    "body": "Seeing this in prod too, ~0.3% of requests during the 9am spike.",
+    "created_at": "{{daysAgo(3)}}"
+  },
+  {
+    "id": "2301002",
+    "repo": "lumen-labs/atlas-api",
+    "issue_number": 412,
+    "user": {
+      "login": "{{user.handle}}"
+    },
+    "body": "Looks like `bucket.reset` is undefined when the Redis key expires between GET and EVAL. I'll make the script atomic.",
+    "created_at": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "2301003",
+    "repo": "lumen-labs/atlas-api",
+    "issue_number": 412,
+    "user": {
+      "login": "dev-okafor"
+    },
+    "body": "+1, also add a test with a 1ms TTL to reproduce.",
+    "created_at": "{{daysAgo(2)}}"
+  },
+  {
+    "id": "2301004",
+    "repo": "lumen-labs/atlas-api",
+    "issue_number": 412,
+    "user": {
+      "login": "mira-chen"
+    },
+    "body": "Thanks! Can we get this into Thursday's release?",
+    "created_at": "{{hoursAgo(20)}}"
+  },
+  {
+    "id": "2301005",
+    "repo": "lumen-labs/atlas-api",
+    "issue_number": 409,
+    "user": {
+      "login": "sam-patel"
+    },
+    "body": "Please keep `offset` working for one release for the mobile app.",
+    "created_at": "{{daysAgo(8)}}"
+  },
+  {
+    "id": "2301006",
+    "repo": "lumen-labs/atlas-web",
+    "issue_number": 219,
+    "user": {
+      "login": "lena-k"
+    },
+    "body": "Prototype using print CSS works; charts need to render as SVG first.",
+    "created_at": "{{daysAgo(6)}}"
+  }
+]

@@ -1,0 +1,710 @@
+[
+  {
+    "name": "list_issues",
+    "title": "List issues",
+    "description": "List issues in the user's Linear workspace. Use assignee 'me' for the current user's issues.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search issue title or description"
+        },
+        "team": {
+          "type": "string",
+          "description": "Team name, key or ID"
+        },
+        "assignee": {
+          "type": "string",
+          "description": "User name, email, ID, or 'me'"
+        },
+        "state": {
+          "type": "string",
+          "description": "State name, e.g. 'In Progress'"
+        },
+        "label": {
+          "type": "string",
+          "description": "Label name"
+        },
+        "project": {
+          "type": "string",
+          "description": "Project name"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "0 = none, 1 = urgent, 2 = high, 3 = medium, 4 = low",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "includeArchived": {
+          "type": "boolean",
+          "description": "Include archived issues"
+        },
+        "orderBy": {
+          "type": "string",
+          "description": "Sort order",
+          "enum": [
+            "createdAt",
+            "updatedAt"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 50, max 250)",
+          "maximum": 250
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Next page cursor"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "issues",
+      "where": [
+        {
+          "field": [
+            "team",
+            "teamKey"
+          ],
+          "op": "eq",
+          "value": "{{args.team}}"
+        },
+        {
+          "field": [
+            "assignee",
+            "assigneeId"
+          ],
+          "op": "eq",
+          "value": {
+            "$if": "eq(args.assignee, 'me')",
+            "then": "{{user.name}}",
+            "else": "{{args.assignee}}"
+          }
+        },
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "{{args.state}}"
+        },
+        {
+          "field": "labels",
+          "op": "includesCI",
+          "value": "{{args.label}}"
+        },
+        {
+          "field": "project",
+          "op": "eq",
+          "value": "{{args.project}}"
+        },
+        {
+          "field": "priority",
+          "op": "eq",
+          "value": "{{args.priority}}"
+        }
+      ],
+      "search": {
+        "text": "{{args.query}}",
+        "fields": [
+          "identifier",
+          "title",
+          "description"
+        ]
+      },
+      "sort": {
+        "input": "args.orderBy ?? '-updatedAt'",
+        "default": {
+          "field": "updatedAt",
+          "direction": "desc"
+        }
+      },
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "issues": "{{results}}",
+        "hasNextPage": "{{hasMore}}",
+        "cursor": "{{nextCursor}}"
+      }
+    }
+  },
+  {
+    "name": "get_issue",
+    "title": "Get issue",
+    "description": "Retrieve detailed information about an issue by ID or identifier, including comments.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Issue ID or identifier (e.g. ENG-123)"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "issues",
+      "where": [
+        {
+          "field": [
+            "id",
+            "identifier"
+          ],
+          "op": "eq",
+          "value": "{{args.id}}"
+        }
+      ],
+      "notFoundIfEmpty": "Entity not found: Issue {{args.id}}",
+      "response": "{{first(results)}}"
+    }
+  },
+  {
+    "name": "create_issue",
+    "title": "Create issue",
+    "description": "Create a new Linear issue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Issue title"
+        },
+        "team": {
+          "type": "string",
+          "description": "Team key, e.g. ENG"
+        },
+        "description": {
+          "type": "string",
+          "description": "Markdown description"
+        },
+        "assignee": {
+          "type": "string",
+          "description": "User name, email, ID, or 'me'"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "0 = none, 1 = urgent, 2 = high, 3 = medium, 4 = low",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "state": {
+          "type": "string",
+          "description": "State name"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label names"
+        },
+        "project": {
+          "type": "string",
+          "description": "Project name"
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Due date (YYYY-MM-DD)"
+        }
+      },
+      "required": [
+        "title",
+        "team"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "handler": {
+      "type": "create",
+      "collection": "issues",
+      "idField": "number",
+      "idStrategy": {
+        "kind": "sequence"
+      },
+      "position": "start",
+      "record": {
+        "id": "{{uuid()}}",
+        "identifier": "{{upper(args.team)}}-{{newId}}",
+        "number": "{{number(newId)}}",
+        "title": "{{args.title}}",
+        "description": "{{args.description ?? ''}}",
+        "priority": "{{args.priority ?? 0}}",
+        "priorityLabel": "{{get(['No priority','Urgent','High','Medium','Low'], string(args.priority ?? 0))}}",
+        "status": "{{args.state ?? 'Todo'}}",
+        "team": "{{args.team}}",
+        "teamKey": "{{upper(args.team)}}",
+        "assignee": {
+          "$if": "eq(args.assignee, 'me')",
+          "then": "{{user.name}}",
+          "else": "{{args.assignee}}"
+        },
+        "labels": "{{args.labels ?? []}}",
+        "project": "{{args.project}}",
+        "dueDate": "{{args.dueDate}}",
+        "createdAt": "{{now()}}",
+        "updatedAt": "{{now()}}",
+        "url": "https://linear.mock4mcp.dev/lumen/issue/{{upper(args.team)}}-{{newId}}",
+        "cycle": "Cycle 42"
+      },
+      "response": {
+        "id": "{{result.id}}",
+        "identifier": "{{result.identifier}}",
+        "title": "{{result.title}}",
+        "url": "{{result.url}}",
+        "status": "{{result.status}}"
+      }
+    }
+  },
+  {
+    "name": "update_issue",
+    "title": "Update issue",
+    "description": "Update an existing Linear issue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Issue ID or identifier (e.g. ENG-123)"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "assignee": {
+          "type": "string",
+          "description": "User name, email, ID, or 'me'"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "0-4",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "state": {
+          "type": "string",
+          "description": "State name, e.g. 'Done'"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label names (replaces existing)"
+        },
+        "project": {
+          "type": "string"
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    },
+    "handler": {
+      "type": "update",
+      "collection": "issues",
+      "idField": "identifier",
+      "id": "{{replace(args.id, 'iss-', '')}}",
+      "notFound": "Entity not found: Issue {{args.id}}",
+      "patch": {
+        "title": "{{args.title}}",
+        "description": "{{args.description}}",
+        "assignee": {
+          "$if": "args.assignee",
+          "then": {
+            "$if": "eq(args.assignee, 'me')",
+            "then": "{{user.name}}",
+            "else": "{{args.assignee}}"
+          }
+        },
+        "priority": "{{args.priority}}",
+        "status": "{{args.state}}",
+        "labels": "{{args.labels}}",
+        "project": "{{args.project}}",
+        "dueDate": "{{args.dueDate}}",
+        "completedAt": {
+          "$if": "eq(args.state, 'Done')",
+          "then": "{{now()}}"
+        },
+        "updatedAt": "{{now()}}"
+      },
+      "response": {
+        "id": "{{result.id}}",
+        "identifier": "{{result.identifier}}",
+        "title": "{{result.title}}",
+        "url": "{{result.url}}",
+        "status": "{{result.status}}"
+      }
+    }
+  },
+  {
+    "name": "list_comments",
+    "title": "List comments",
+    "description": "List comments for a specific Linear issue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "issueId": {
+          "type": "string",
+          "description": "Issue ID or identifier (e.g. ENG-123)"
+        }
+      },
+      "required": [
+        "issueId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "comments",
+      "where": [
+        {
+          "field": "issueId",
+          "op": "eq",
+          "value": "{{join(['iss-', replace(args.issueId, 'iss-', '')], '')}}"
+        }
+      ],
+      "sort": {
+        "default": {
+          "field": "createdAt"
+        }
+      },
+      "pagination": {
+        "defaultLimit": 100
+      },
+      "response": {
+        "comments": "{{results}}"
+      }
+    }
+  },
+  {
+    "name": "create_comment",
+    "title": "Create comment",
+    "description": "Create a comment on a Linear issue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "issueId": {
+          "type": "string",
+          "description": "Issue ID or identifier (e.g. ENG-123)"
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown comment body"
+        }
+      },
+      "required": [
+        "issueId",
+        "body"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "handler": {
+      "type": "create",
+      "collection": "comments",
+      "idStrategy": {
+        "kind": "uuid"
+      },
+      "record": {
+        "issueId": "{{join(['iss-', replace(args.issueId, 'iss-', '')], '')}}",
+        "body": "{{args.body}}",
+        "user": {
+          "name": "{{user.name}}"
+        },
+        "createdAt": "{{now()}}"
+      },
+      "response": "{{result}}"
+    }
+  },
+  {
+    "name": "list_teams",
+    "title": "List teams",
+    "description": "List teams in the user's Linear workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 50, max 250)",
+          "maximum": 250
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Next page cursor"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "teams",
+      "where": [],
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "teams": "{{results}}"
+      }
+    }
+  },
+  {
+    "name": "get_team",
+    "title": "Get team",
+    "description": "Retrieve details of a Linear team by name, key or ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Team name, key or ID"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "teams",
+      "where": [
+        {
+          "field": [
+            "id",
+            "key",
+            "name"
+          ],
+          "op": "eq",
+          "value": "{{args.query}}"
+        }
+      ],
+      "notFoundIfEmpty": "Entity not found: Team {{args.query}}",
+      "response": "{{first(results)}}"
+    }
+  },
+  {
+    "name": "list_users",
+    "title": "List users",
+    "description": "Retrieve users in the Linear workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 50, max 250)",
+          "maximum": 250
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Next page cursor"
+        },
+        "team": {
+          "type": "string",
+          "description": "Team name, key or ID"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "users",
+      "where": [],
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "users": "{{results}}"
+      }
+    }
+  },
+  {
+    "name": "list_projects",
+    "title": "List projects",
+    "description": "List projects in the user's Linear workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 50, max 250)",
+          "maximum": 250
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Next page cursor"
+        },
+        "query": {
+          "type": "string",
+          "description": "Search project names"
+        },
+        "state": {
+          "type": "string",
+          "description": "Filter by state",
+          "enum": [
+            "planned",
+            "started",
+            "paused",
+            "completed",
+            "canceled"
+          ]
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "projects",
+      "where": [
+        {
+          "field": "state",
+          "op": "eq",
+          "value": "{{args.state}}"
+        }
+      ],
+      "search": {
+        "text": "{{args.query}}",
+        "fields": [
+          "name",
+          "description"
+        ]
+      },
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "projects": "{{results}}",
+        "hasNextPage": "{{hasMore}}",
+        "cursor": "{{nextCursor}}"
+      }
+    }
+  },
+  {
+    "name": "list_issue_statuses",
+    "title": "List issue statuses",
+    "description": "List available issue statuses in a Linear team.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 50, max 250)",
+          "maximum": 250
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Next page cursor"
+        },
+        "team": {
+          "type": "string",
+          "description": "Team name, key or ID"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "statuses",
+      "where": [],
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "statuses": "{{results}}",
+        "hasNextPage": "{{hasMore}}",
+        "cursor": "{{nextCursor}}"
+      }
+    }
+  },
+  {
+    "name": "list_issue_labels",
+    "title": "List issue labels",
+    "description": "List available issue labels in a Linear workspace or team.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Max results (default 50, max 250)",
+          "maximum": 250
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Next page cursor"
+        },
+        "team": {
+          "type": "string",
+          "description": "Team name, key or ID"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "handler": {
+      "type": "list",
+      "collection": "labels",
+      "where": [],
+      "pagination": {
+        "limit": "args.limit",
+        "cursor": "args.cursor",
+        "defaultLimit": 50,
+        "maxLimit": 250
+      },
+      "response": {
+        "labels": "{{results}}"
+      }
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "8b1f0c2e-0001-4c1a-9f00-0000000000e1",
+    "key": "ENG",
+    "name": "Engineering",
+    "description": "Engineering team",
+    "private": false,
+    "visibility": "public",
+    "retiredAt": null,
+    "createdAt": "{{daysAgo(700)}}"
+  },
+  {
+    "id": "8b1f0c2e-0002-4c1a-9f00-0000000000d2",
+    "key": "DES",
+    "name": "Design",
+    "description": "Design team",
+    "private": false,
+    "visibility": "public",
+    "retiredAt": null,
+    "createdAt": "{{daysAgo(700)}}"
+  },
+  {
+    "id": "8b1f0c2e-0003-4c1a-9f00-0000000000a3",
+    "key": "OPS",
+    "name": "Operations",
+    "description": "Operations team",
+    "private": false,
+    "visibility": "public",
+    "retiredAt": null,
+    "createdAt": "{{daysAgo(700)}}"
+  }
+]

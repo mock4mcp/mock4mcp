@@ -1,0 +1,134 @@
+[
+  {
+    "type": "message",
+    "channel": "C03INCIDENT",
+    "ts": "{{secAgo(5)}}.100000",
+    "user": "U04DEV00002",
+    "text": ":rotating_light: SEV2 declared: 5xx rate on /v2/search at 2.1%. I'm IC. Thread for updates :thread:",
+    "thread_ts": "{{secAgo(5)}}.100000",
+    "reply_count": 3,
+    "reactions": [
+      {
+        "name": "eyes",
+        "users": [
+          "U{{user.accountId}}",
+          "U04MIRA0001"
+        ],
+        "count": 2
+      }
+    ],
+    "channel_name": "#incidents"
+  },
+  {
+    "type": "message",
+    "channel": "C03INCIDENT",
+    "ts": "{{secAgo(4.8)}}.107919",
+    "user": "U04MIRA0001",
+    "text": "Rate limiter is throwing on expired buckets, same as atlas-api#412.",
+    "thread_ts": "{{secAgo(5)}}.100000",
+    "parent_user_id": "U04DEV00002",
+    "channel_name": "#incidents"
+  },
+  {
+    "type": "message",
+    "channel": "C03INCIDENT",
+    "ts": "{{secAgo(4.5)}}.115838",
+    "user": "U{{user.accountId}}",
+    "text": "Fix is in PR 415, reviewing now. Can we scale the redis replica in the meantime?",
+    "thread_ts": "{{secAgo(5)}}.100000",
+    "parent_user_id": "U04DEV00002",
+    "channel_name": "#incidents"
+  },
+  {
+    "type": "message",
+    "channel": "C03INCIDENT",
+    "ts": "{{secAgo(4.2)}}.123757",
+    "user": "U04DEV00002",
+    "text": "Scaled. Error rate down to 0.4%. Keeping SEV2 open until the fix deploys.",
+    "thread_ts": "{{secAgo(5)}}.100000",
+    "parent_user_id": "U04DEV00002",
+    "channel_name": "#incidents"
+  },
+  {
+    "type": "message",
+    "channel": "C02ENGINEER",
+    "ts": "{{secAgo(26)}}.131676",
+    "user": "U04LENA0004",
+    "text": "Design review for the PDF export is Thursday 2pm. Doc: https://notion.mock4mcp.dev/pdf-export-design",
+    "reactions": [
+      {
+        "name": "+1",
+        "users": [
+          "U04MIRA0001",
+          "U{{user.accountId}}"
+        ],
+        "count": 2
+      }
+    ],
+    "channel_name": "#engineering"
+  },
+  {
+    "type": "message",
+    "channel": "C02ENGINEER",
+    "ts": "{{secAgo(20)}}.139595",
+    "user": "B05DEPLOYBOT",
+    "text": ":white_check_mark: atlas-web v2.31.0 deployed to production by lena",
+    "bot_id": "B05DEPLOYBOT",
+    "channel_name": "#engineering"
+  },
+  {
+    "type": "message",
+    "channel": "C02ENGINEER",
+    "ts": "{{secAgo(3)}}.147514",
+    "user": "U04MIRA0001",
+    "text": "<@U{{user.accountId}}> could you review PR 415 before standup?",
+    "channel_name": "#engineering"
+  },
+  {
+    "type": "message",
+    "channel": "C05CUSTSUCC",
+    "ts": "{{secAgo(30)}}.155433",
+    "user": "U04SAM00003",
+    "text": "Brightpath is asking for a 12-month price lock on renewal. Who approves that?",
+    "thread_ts": "{{secAgo(30)}}.155433",
+    "reply_count": 1,
+    "channel_name": "#customer-success"
+  },
+  {
+    "type": "message",
+    "channel": "C05CUSTSUCC",
+    "ts": "{{secAgo(29)}}.163352",
+    "user": "U{{user.accountId}}",
+    "text": "I can approve up to 12 months. Go ahead.",
+    "thread_ts": "{{secAgo(30)}}.155433",
+    "parent_user_id": "U04SAM00003",
+    "channel_name": "#customer-success"
+  },
+  {
+    "type": "message",
+    "channel": "C01GENERAL0",
+    "ts": "{{secAgo(50)}}.171271",
+    "user": "U04PRIYA005",
+    "text": "Reminder: office closed Friday for the offsite :palm_tree:",
+    "reactions": [
+      {
+        "name": "tada",
+        "users": [
+          "U04SAM00003",
+          "U04LENA0004",
+          "U{{user.accountId}}"
+        ],
+        "count": 3
+      }
+    ],
+    "channel_name": "#general"
+  },
+  {
+    "type": "message",
+    "channel": "C04RANDOM00",
+    "ts": "{{secAgo(8)}}.179190",
+    "user": "U04LENA0004",
+    "text": "Who left the sourdough starter in the fridge? It's alive :bread:",
+    "channel_name": "#random"
+  }
+]

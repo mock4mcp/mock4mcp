@@ -1,0 +1,16 @@
+{
+  "id": "linear",
+  "name": "Mock Linear",
+  "mimics": "Linear",
+  "logo": "simple-icons:linear",
+  "icon": "LN",
+  "color": "#5e6ad2",
+  "version": "1.0.0",
+  "resetAfterHours": 72,
+  "description": "A fake Linear workspace with teams, issues, projects, statuses, labels and comments. Tool names follow Linear's MCP server (list_issues, get_issue, create_issue, …).",
+  "scopes": [
+    "read",
+    "write"
+  ],
+  "instructions": "This is a MOCK Linear workspace provided by mock4mcp.dev for testing. All issues and people are fictional. Teams: ENG (Engineering), DES (Design), OPS (Operations). Use assignee 'me' to find the user's own issues."
+}

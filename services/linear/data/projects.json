@@ -1,0 +1,41 @@
+[
+  {
+    "id": "prj-1",
+    "name": "Rate limiter v2",
+    "description": "Atomic, Redis-backed rate limiting with per-tenant quotas",
+    "state": "started",
+    "progress": 0.62,
+    "targetDate": "{{dateOnly(daysFromNow(14))}}",
+    "lead": {
+      "name": "{{user.name}}"
+    },
+    "url": "https://linear.mock4mcp.dev/lumen/project/prj-1",
+    "startedAt": "{{daysAgo(30)}}"
+  },
+  {
+    "id": "prj-2",
+    "name": "PDF export",
+    "description": "Export dashboards as PDF for customer reporting",
+    "state": "planned",
+    "progress": 0.15,
+    "targetDate": "{{dateOnly(daysFromNow(40))}}",
+    "lead": {
+      "name": "{{user.name}}"
+    },
+    "url": "https://linear.mock4mcp.dev/lumen/project/prj-2",
+    "startedAt": "{{daysAgo(30)}}"
+  },
+  {
+    "id": "prj-3",
+    "name": "Postgres 17 upgrade",
+    "description": "Upgrade all environments to Postgres 17",
+    "state": "started",
+    "progress": 0.4,
+    "targetDate": "{{dateOnly(daysFromNow(21))}}",
+    "lead": {
+      "name": "{{user.name}}"
+    },
+    "url": "https://linear.mock4mcp.dev/lumen/project/prj-3",
+    "startedAt": "{{daysAgo(30)}}"
+  }
+]

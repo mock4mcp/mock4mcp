@@ -1,0 +1,85 @@
+import { esc } from "../lib/http";
+import { REPO_URL } from "../config";
+
+export const CSS = /* css */ `
+:root{
+  --bg:#f7f6f2;--panel:#ffffff;--ink:#16181d;--muted:#5d6370;--line:#e3e1da;--soft:#efede6;
+  --accent:#5b3df5;--accent-ink:#ffffff;--ok:#1c7c54;--warn:#a15c00;--code:#f1efe8;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1014;--panel:#16181e;--ink:#ecebe6;--muted:#9a9ea8;--line:#272a33;--soft:#1c1f26;
+  --accent:#8f7bff;--accent-ink:#0f1014;--ok:#4cc38a;--warn:#f0a447;--code:#1b1e25;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code,pre,kbd{font-family:var(--mono);font-size:.875em}
+code{background:var(--code);padding:.1em .35em;border-radius:5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:0}
+pre code{background:none;padding:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.brand b{color:var(--accent)}
+nav a{color:var(--muted);margin-left:22px;font-size:14px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:20ch;text-wrap:balance}
+h2{font-size:24px;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+.lede{color:var(--muted);font-size:18px;max-width:62ch;margin:0 0 28px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.eyebrow{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+.grid{display:grid;gap:16px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.svc-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.svc-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;font-family:var(--mono);flex:none}
+.url{display:flex;gap:8px;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 12px;margin:12px 0}
+.url code{background:none;padding:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button,.btn{font:600 14px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--muted);text-decoration:none}
+.btn-primary,button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover,button.primary:hover{filter:brightness(1.08);border-color:var(--accent)}
+.pill{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:99px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabpanel[hidden]{display:none}
+ol.steps{padding-left:20px;margin:0 0 14px}ol.steps li{margin:4px 0}
+details.tool{border-top:1px solid var(--line);padding:10px 0}
+details.tool summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:none}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary code{font-weight:600}
+details.tool[open] summary{margin-bottom:8px}
+input[type=email],input[type=text]{font:16px var(--sans);width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);font-size:14px;color:var(--muted)}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.center-card{max-width:440px;margin:8vh auto;padding:0 20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+`;
+
+export function page(opts: { title: string; body: string; head?: string; bare?: boolean; wwwOrigin?: string }): string {
+  const www = opts.wwwOrigin ?? "";
+  const header = opts.bare
+    ? ""
+    : `<header class="top"><div class="wrap">
+  <a class="brand" href="${esc(www)}/">mock<b>4</b>mcp</a>
+  <nav><a href="${esc(www)}/#connect">Connect</a><a href="${esc(www)}/inspector">Inspect</a><a href="${esc(www)}/#extend">Extend</a><a href="${esc(REPO_URL)}">GitHub</a></nav>
+</div></header>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(opts.title)}</title>
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b3df5"/><text x="16" y="22" font-family="monospace" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">m4</text></svg>')}">
+<style>${CSS}</style>${opts.head ?? ""}</head><body>${header}${opts.body}</body></html>`;
+}

@@ -1,0 +1,190 @@
+[
+  {
+    "key": "lumen-labs/atlas-api#412",
+    "repo": "lumen-labs/atlas-api",
+    "number": 412,
+    "title": "Rate limiter returns 500 instead of 429 under burst load",
+    "body": "When more than ~200 req/s hit /v2/search the limiter throws `TypeError: cannot read properties of undefined (reading 'reset')` and we return 500.\n\nRepro: `k6 run scripts/burst.js`",
+    "state": "open",
+    "labels": [
+      "bug",
+      "priority:high"
+    ],
+    "user": {
+      "login": "mira-chen"
+    },
+    "assignees": [
+      {
+        "login": "{{user.handle}}"
+      }
+    ],
+    "comments": 4,
+    "created_at": "{{daysAgo(3)}}",
+    "updated_at": "{{daysAgo(1)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/issues/412"
+  },
+  {
+    "key": "lumen-labs/atlas-api#409",
+    "repo": "lumen-labs/atlas-api",
+    "number": 409,
+    "title": "Add cursor pagination to /v2/orders",
+    "body": "Offset pagination is slow past page 500. Switch to opaque cursors like /v2/customers.",
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "api"
+    ],
+    "user": {
+      "login": "{{user.handle}}"
+    },
+    "assignees": [
+      {
+        "login": "{{user.handle}}"
+      }
+    ],
+    "comments": 2,
+    "created_at": "{{daysAgo(9)}}",
+    "updated_at": "{{daysAgo(7)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/issues/409"
+  },
+  {
+    "key": "lumen-labs/atlas-api#405",
+    "repo": "lumen-labs/atlas-api",
+    "number": 405,
+    "title": "Upgrade to Postgres 17 in CI",
+    "body": "CI still runs 15. Bump the service container and fix the two failing migration tests.",
+    "state": "open",
+    "labels": [
+      "chore",
+      "ci"
+    ],
+    "user": {
+      "login": "dev-okafor"
+    },
+    "assignees": [
+      {
+        "login": "dev-okafor"
+      }
+    ],
+    "comments": 1,
+    "created_at": "{{daysAgo(14)}}",
+    "updated_at": "{{daysAgo(12)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/issues/405"
+  },
+  {
+    "key": "lumen-labs/atlas-api#398",
+    "repo": "lumen-labs/atlas-api",
+    "number": 398,
+    "title": "Webhook retries are not idempotent",
+    "body": "Retried deliveries create duplicate ledger entries. Use the delivery id as an idempotency key.",
+    "state": "closed",
+    "labels": [
+      "bug"
+    ],
+    "user": {
+      "login": "sam-patel"
+    },
+    "assignees": [
+      {
+        "login": "{{user.handle}}"
+      }
+    ],
+    "comments": 6,
+    "created_at": "{{daysAgo(30)}}",
+    "updated_at": "{{daysAgo(28)}}",
+    "closed_at": "{{daysAgo(27)}}",
+    "state_reason": "completed",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-api/issues/398"
+  },
+  {
+    "key": "lumen-labs/atlas-web#221",
+    "repo": "lumen-labs/atlas-web",
+    "number": 221,
+    "title": "Dark mode: chart tooltips unreadable",
+    "body": "Tooltip text is #222 on #1b1e25 in dark mode.",
+    "state": "open",
+    "labels": [
+      "bug",
+      "ui",
+      "good first issue"
+    ],
+    "user": {
+      "login": "lena-k"
+    },
+    "assignees": [],
+    "comments": 1,
+    "created_at": "{{daysAgo(5)}}",
+    "updated_at": "{{daysAgo(3)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-web/issues/221"
+  },
+  {
+    "key": "lumen-labs/atlas-web#219",
+    "repo": "lumen-labs/atlas-web",
+    "number": 219,
+    "title": "Export dashboard as PDF",
+    "body": "Several customers asked for a PDF export of the overview page.",
+    "state": "open",
+    "labels": [
+      "enhancement"
+    ],
+    "user": {
+      "login": "mira-chen"
+    },
+    "assignees": [
+      {
+        "login": "lena-k"
+      }
+    ],
+    "comments": 3,
+    "created_at": "{{daysAgo(12)}}",
+    "updated_at": "{{daysAgo(10)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/atlas-web/issues/219"
+  },
+  {
+    "key": "lumen-labs/infra#77",
+    "repo": "lumen-labs/infra",
+    "number": 77,
+    "title": "Rotate staging database credentials",
+    "body": "Credentials are 400 days old. Rotate and move to the secrets manager.",
+    "state": "open",
+    "labels": [
+      "security",
+      "priority:high"
+    ],
+    "user": {
+      "login": "dev-okafor"
+    },
+    "assignees": [
+      {
+        "login": "{{user.handle}}"
+      }
+    ],
+    "comments": 0,
+    "created_at": "{{daysAgo(2)}}",
+    "updated_at": "{{daysAgo(0)}}",
+    "html_url": "https://github.mock4mcp.dev/lumen-labs/infra/issues/77"
+  },
+  {
+    "key": "{{user.handle}}/dotfiles#8",
+    "repo": "{{user.handle}}/dotfiles",
+    "number": 8,
+    "title": "Starship prompt slow in large repos",
+    "body": "Disable git_status module for repos > 50k files.",
+    "state": "open",
+    "labels": [
+      "enhancement"
+    ],
+    "user": {
+      "login": "{{user.handle}}"
+    },
+    "assignees": [
+      {
+        "login": "{{user.handle}}"
+      }
+    ],
+    "comments": 0,
+    "created_at": "{{daysAgo(40)}}",
+    "updated_at": "{{daysAgo(38)}}",
+    "html_url": "https://github.mock4mcp.dev/{{user.handle}}/dotfiles/issues/8"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "C01GENERAL0",
+    "name": "general",
+    "is_channel": true,
+    "is_private": false,
+    "is_archived": false,
+    "is_member": true,
+    "created": "{{secAgo(9000)}}",
+    "topic": {
+      "value": ""
+    },
+    "purpose": {
+      "value": "Company-wide announcements and work-based matters"
+    },
+    "num_members": 48
+  },
+  {
+    "id": "C02ENGINEER",
+    "name": "engineering",
+    "is_channel": true,
+    "is_private": false,
+    "is_archived": false,
+    "is_member": true,
+    "created": "{{secAgo(8500)}}",
+    "topic": {
+      "value": ""
+    },
+    "purpose": {
+      "value": "Engineering discussion. Incidents go to #incidents."
+    },
+    "num_members": 23
+  },
+  {
+    "id": "C03INCIDENT",
+    "name": "incidents",
+    "is_channel": true,
+    "is_private": false,
+    "is_archived": false,
+    "is_member": true,
+    "created": "{{secAgo(8000)}}",
+    "topic": {
+      "value": "SEV2: elevated 5xx on /v2/search"
+    },
+    "purpose": {
+      "value": "Active incident coordination"
+    },
+    "num_members": 19
+  },
+  {
+    "id": "C04RANDOM00",
+    "name": "random",
+    "is_channel": true,
+    "is_private": false,
+    "is_archived": false,
+    "is_member": true,
+    "created": "{{secAgo(7500)}}",
+    "topic": {
+      "value": ""
+    },
+    "purpose": {
+      "value": "Non-work banter and water cooler conversation"
+    },
+    "num_members": 47
+  },
+  {
+    "id": "C05CUSTSUCC",
+    "name": "customer-success",
+    "is_channel": true,
+    "is_private": false,
+    "is_archived": false,
+    "is_member": true,
+    "created": "{{secAgo(7000)}}",
+    "topic": {
+      "value": ""
+    },
+    "purpose": {
+      "value": "Escalations from CS"
+    },
+    "num_members": 12
+  }
+]
