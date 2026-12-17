@@ -310,9 +310,9 @@ function toolBlock(t: ToolDef): string {
 function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   const url = `${s.origin(svc.id)}/mcp`;
   return page({
-    title: `${svc.name} MCP server for testing (fake ${svc.mimics ?? svc.name} data) · mock4mcp`,
+    title: `${svc.name} MCP server for testing (sample ${svc.mimics ?? svc.name} data) · mock4mcp`,
     wwwOrigin: s.origin("www"),
-    head: HEAD + `<meta name="description" content="${esc(`Free mock ${svc.mimics ?? svc.name} MCP server for testing Claude, ChatGPT, Cursor and custom MCP clients with fake data. ${svc.tools.length} tools, real OAuth, any-email sign-in.`)}"><link rel="alternate" type="application/json" href="${esc(s.origin(svc.id))}/.well-known/mcp.json" title="MCP server card">`,
+    head: HEAD + `<meta name="description" content="${esc(`Free mock ${svc.mimics ?? svc.name} MCP server for testing Claude, ChatGPT, Cursor and custom MCP clients with realistic sample data. ${svc.tools.length} tools, real OAuth, any-email sign-in.`)}"><link rel="alternate" type="application/json" href="${esc(s.origin(svc.id))}/.well-known/mcp.json" title="MCP server card">`,
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
     topRight: feedbackWidget(env),
     body: `<main><section><div class="wrap split">

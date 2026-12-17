@@ -2,7 +2,7 @@
   "id": "hubspot",
   "name": "Mock HubSpot",
   "mimics": "HubSpot CRM",
-  "description": "A fake HubSpot CRM portal with contacts, companies, deals, tickets, notes and tasks. Tool names and payloads follow HubSpot's CRM v3 conventions.",
+  "description": "A sandboxed HubSpot CRM portal with sample contacts, companies, deals, tickets, notes and tasks. Tool names and payloads follow HubSpot's CRM v3 conventions.",
   "icon": "HS",
   "logo": "simple-icons:hubspot",
   "color": "#ff7a59",

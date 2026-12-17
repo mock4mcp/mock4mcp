@@ -7,7 +7,7 @@
   "color": "#24292f",
   "version": "1.0.0",
   "resetAfterHours": 72,
-  "description": "A fake GitHub account with repositories, issues, pull requests, commits and file contents. Tool names follow the official GitHub MCP server (issue_read, issue_write, pull_request_read, …).",
+  "description": "A sandboxed GitHub account with sample repositories, issues, pull requests, commits and file contents. Tool names follow the official GitHub MCP server (issue_read, issue_write, pull_request_read, …).",
   "scopes": [
     "repo",
     "read:org",

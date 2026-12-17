@@ -2,7 +2,7 @@
   "id": "gmail",
   "name": "Mock Gmail",
   "mimics": "Gmail",
-  "description": "A fake Gmail mailbox with threads, labels and drafts. Supports Gmail search syntax (from:, is:unread, label:, has:attachment, newer_than:, …). Sending is simulated — nothing leaves the sandbox.",
+  "description": "A sandboxed Gmail mailbox with sample threads, labels and drafts. Supports Gmail search syntax (from:, is:unread, label:, has:attachment, newer_than:, …). Sending is simulated — nothing leaves the sandbox.",
   "icon": "GM",
   "logo": "simple-icons:gmail",
   "color": "#d93025",

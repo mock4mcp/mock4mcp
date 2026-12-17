@@ -7,7 +7,7 @@
   "color": "#4285f4",
   "version": "1.0.0",
   "resetAfterHours": 72,
-  "description": "A fake Google Calendar with meetings, invitations, recurring events and free/busy. Tool names follow the popular google-calendar-mcp server (list-events, create-event, get-freebusy, …).",
+  "description": "A sandboxed Google Calendar with sample meetings, invitations, recurring events and free/busy. Tool names follow the popular google-calendar-mcp server (list-events, create-event, get-freebusy, …).",
   "scopes": [
     "https://www.googleapis.com/auth/calendar.events",
     "https://www.googleapis.com/auth/calendar.readonly"

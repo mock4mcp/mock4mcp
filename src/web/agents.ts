@@ -38,7 +38,7 @@ export function llmsTxt(s: Site, full = false) {
   const list = services();
   let out = `# mock4mcp
 
-> Mock MCP servers for testing AI integrations. Realistic fake versions of ${list.map((x) => x.mimics ?? x.name).join(", ")}, each a Streamable HTTP MCP endpoint with real OAuth 2.1 (sign in with any email, no password) and fictional per-user data. ${PRICING_LINE}
+> Mock MCP servers for testing AI integrations. High-fidelity mock servers for ${list.map((x) => x.mimics ?? x.name).join(", ")}, each a Streamable HTTP MCP endpoint with standards-compliant OAuth 2.1 (sign in with any email, no password) and realistic sample data in a private per-user sandbox. ${PRICING_LINE}
 
 ${AUDIENCE_LINE}
 
@@ -149,9 +149,9 @@ export function jsonLd(s: Site) {
 export function faqs(s: Site): { q: string; a: string }[] {
   const names = services().map((x) => x.mimics ?? x.name).join(", ");
   return [
-    { q: "Is there a mock MCP server for testing?", a: `Yes. mock4mcp hosts mock MCP servers for ${names}. Each one returns realistic fake data, so you can test an AI agent or MCP client without real accounts.` },
-    { q: "How do I test a Claude or Cursor MCP integration without real accounts?", a: "Add a mock server URL (for example the Mock Gmail or Mock GitHub URL above) to Claude, Cursor, ChatGPT or VS Code, and sign in with any email. Tools behave like the real service but only touch your private sandbox of fake data." },
-    { q: "Is there a fake Gmail, Slack or GitHub MCP server?", a: `Yes: ${services().map((x) => `${x.name} at ${s.origin(x.id)}/mcp`).join("; ")}.` },
+    { q: "Is there a mock MCP server for testing?", a: `Yes. mock4mcp hosts mock MCP servers for ${names}. Each one returns realistic sample data, so you can test an AI agent or MCP client without connecting real accounts.` },
+    { q: "How do I test a Claude or Cursor MCP integration without real accounts?", a: "Add a mock server URL (for example the Mock Gmail or Mock GitHub URL above) to Claude, Cursor, ChatGPT or VS Code, and sign in with any email. Tools behave like the real service but only read and write your private sandbox of sample data." },
+    { q: "Is there a fake Gmail, Slack or GitHub MCP server?", a: `Yes. mock4mcp provides mock servers that stand in for the real ones during testing: ${services().map((x) => `${x.name} at ${s.origin(x.id)}/mcp`).join("; ")}.` },
     { q: "Does it support OAuth like real MCP servers?", a: "Yes. Each server is protected by a real OAuth 2.1 flow with discovery, PKCE, Client ID Metadata Documents and Dynamic Client Registration. The only difference is that sign-in accepts any email without a password." },
     { q: "How much does mock4mcp cost?", a: PRICING_LINE },
     { q: "Who is mock4mcp for?", a: AUDIENCE_LINE },

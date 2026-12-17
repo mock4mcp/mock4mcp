@@ -6,7 +6,7 @@
   "color": "#4a154b",
   "version": "1.0.0",
   "resetAfterHours": 72,
-  "description": "A fake Slack workspace with channels, threads, reactions and users. Tools follow the reference Slack MCP server (slack_post_message, slack_get_channel_history, …). Messages stay in the sandbox.",
+  "description": "A sandboxed Slack workspace with sample channels, threads, reactions and users. Tools follow the reference Slack MCP server (slack_post_message, slack_get_channel_history, …). Messages stay in the sandbox.",
   "scopes": [
     "channels:history",
     "channels:read",

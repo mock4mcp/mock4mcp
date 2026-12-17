@@ -7,7 +7,7 @@
   "color": "#5e6ad2",
   "version": "1.0.0",
   "resetAfterHours": 72,
-  "description": "A fake Linear workspace with teams, issues, projects, statuses, labels and comments. Tool names follow Linear's MCP server (list_issues, get_issue, create_issue, …).",
+  "description": "A sandboxed Linear workspace with sample teams, issues, projects, statuses, labels and comments. Tool names follow Linear's MCP server (list_issues, get_issue, create_issue, …).",
   "scopes": [
     "read",
     "write"
