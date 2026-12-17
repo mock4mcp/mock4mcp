@@ -7,6 +7,7 @@ import { json, preflight, CORS_HEADERS, type Site } from "../lib/http";
 import { verifyJwt } from "../lib/jwt";
 import { annotate } from "../inspect/capture";
 import { authServerMetadata } from "../oauth/server";
+import { serverCard } from "../web/agents";
 import type { Env, RegisteredService } from "../types";
 import { executeTool, userFromEmail, type ToolOutcome } from "./engine";
 
@@ -72,6 +73,10 @@ export async function handleService(req: Request, env: Env, s: Site, svc: Regist
   annotate(req, { service: svc.id });
   if (req.method === "OPTIONS") return preflight();
 
+  // Machine-readable description of this server (name, MCP URL, auth, tools).
+  if (path === "/.well-known/mcp.json" || path === "/.well-known/mcp/server-card.json") {
+    return json(serverCard(s, svc), 200, { "Cache-Control": "public, max-age=3600" });
+  }
   if (path.startsWith("/.well-known/oauth-protected-resource")) {
     return json(protectedResourceMetadata(s, svc), 200, { "Cache-Control": "public, max-age=300" });
   }

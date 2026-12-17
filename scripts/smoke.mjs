@@ -155,6 +155,19 @@ check(reqH.authorization?.startsWith("Bearer ") && detail.detail.reqBody.include
 const other = await fetch(`${origin("www")}/api/inspector/events/${toolEv?.id}?email=someone-else@example.com`);
 check(other.status === 404, "inspector: another email cannot read this event");
 
+// Agent-facing discovery files.
+{
+  const robots = await (await fetch(`${origin("www")}/robots.txt`)).text();
+  const llms = await fetch(`${origin("www")}/llms.txt`);
+  const llmsBody = await llms.text();
+  const dir = await (await fetch(`${origin("www")}/.well-known/mcp.json`)).json();
+  const card = await (await fetch(`${origin("gmail")}/.well-known/mcp.json`)).json();
+  const sitemap = await (await fetch(`${origin("www")}/sitemap.xml`)).text();
+  check(robots.includes("Sitemap:") && llms.ok && llmsBody.startsWith("# mock4mcp") && sitemap.includes("<urlset")
+    && dir.servers?.length === all.length && card.remotes?.[0]?.url === `${origin("gmail")}/mcp`,
+    "agent discovery: robots, sitemap, llms.txt, MCP directory and server card");
+}
+
 // Feedback + stats (local dev only: production keeps them off until Turnstile/Access are configured).
 if (base.hostname === "localhost") {
   const vote = (voter) => fetch(`${origin("www")}/api/feedback`, { method: "POST", headers: { "content-type": "application/json" },

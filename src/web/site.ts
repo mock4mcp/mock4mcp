@@ -5,6 +5,10 @@ import { signJwt } from "../lib/jwt";
 import { userFromEmail } from "../mcp/engine";
 import type { Env, RegisteredService, ToolDef } from "../types";
 import { page, tile, type Section } from "./layout";
+import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, serverDirectory, sitemapXml } from "./agents";
+
+/** Embed JSON in a <script> safely. */
+const ldScript = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 import { REPO_URL } from "../config";
 import { adminStats, feedbackApi, feedbackWidget } from "../insights/web";
 import { ADDTO_CSS, ADDTO_SCRIPT, addToButtons, addToDialog, serviceLogo } from "./addto";
@@ -50,7 +54,11 @@ export async function handleWeb(req: Request, env: Env, s: Site): Promise<Respon
     await Promise.all(ids.map((id) => env.MOCK_STORE.get(env.MOCK_STORE.idFromName(`${id}:${user.email}`)).reset(id, user)));
     return json({ ok: true, reset: ids, email });
   }
-  if (path === "/robots.txt") return new Response("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain" } });
+  if (path === "/robots.txt") return robotsTxt(s);
+  if (path === "/sitemap.xml") return sitemapXml(s);
+  if (path === "/llms.txt") return llmsTxt(s);
+  if (path === "/llms-full.txt") return llmsTxt(s, true);
+  if (path === "/.well-known/mcp.json") return json(serverDirectory(s), 200, { "Cache-Control": "public, max-age=3600" });
   return html(page({ title: "Not found · mock4mcp", wwwOrigin: s.origin("www"), body: `<main class="center-card"><div class="card"><h2>Not found</h2><p class="muted">Try the <a href="/">home page</a>.</p></div></main>` }), 404);
 }
 
@@ -69,6 +77,7 @@ function applySvc(){if(!pick)return;const o=pick.selectedOptions[0];
   document.querySelectorAll('[data-tpl]').forEach(el=>{el.textContent=el.dataset.tpl.replaceAll('%URL%',o.value).replaceAll('%ID%',o.dataset.id).replaceAll('%NAME%',o.dataset.name)});
   document.querySelectorAll('[data-copy-tpl]').forEach(el=>{el.dataset.copy=el.dataset.copyTpl.replaceAll('%URL%',o.value).replaceAll('%ID%',o.dataset.id).replaceAll('%NAME%',o.dataset.name)})}
 pick&&pick.addEventListener('change',applySvc);applySvc();
+if(location.hash==='#token'){const d=document.getElementById('token');if(d)d.open=true}
 const tf=document.getElementById('token-form');
 tf&&tf.addEventListener('submit',async e=>{e.preventDefault();const email=tf.email.value;const out=document.getElementById('token-out');
   const r=await fetch('/api/token',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email})});const j=await r.json();
@@ -106,11 +115,12 @@ function landing(s: Site, env: Env): string {
     wwwOrigin: s.origin("www"),
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
     topRight: feedbackWidget(env),
-    head: HEAD + `<style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
+    head: HEAD + ldScript(jsonLd(s)) + ldScript(faqJsonLd(s)) + `<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt"><style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
     body: `<main>
 <section class="hero"><div class="wrap">
   <h1>Mock MCP servers for testing your AI integrations</h1>
   <p class="lede">Realistic fake versions of ${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}. Real OAuth, fictional data, no accounts. Connect a server, inspect every request, and extend it with your own.</p>
+  <p class="small muted" style="margin:-12px 0 24px;max-width:70ch"><strong style="color:var(--ink)">Free and open source.</strong> No plans, paid tiers or discounts; self-host if you need your own instance. Built for developers testing AI agents and MCP clients.</p>
   <nav class="jump" aria-label="Sections">${jump("connect", "Connect", "#connect", "Add a server to your assistant")}${jump("inspect", "Inspect", "#inspect", "See every request")}${jump("extend", "Extend", "#extend", "Mock your own services")}</nav>
 </div></section>
 
@@ -118,7 +128,7 @@ function landing(s: Site, env: Env): string {
   ${secHead("connect", "1 · Connect", "Pick a server and add it to your assistant")}
   <p class="muted" style="margin:0 0 20px">${svcs.length} servers, ${totalTools} tools. When your assistant asks you to sign in, enter <strong>any</strong> email address. It names your private sandbox of mock data, and writes persist until it re-seeds after 72 hours idle.</p>
   <div class="servers">${rows}</div>
-  <details class="more-opts">
+  <details class="more-opts" id="token">
     <summary>Building your own MCP client or writing tests? Get a bearer token</summary>
     <div class="split" style="margin-top:16px">
       <div>
@@ -218,9 +228,14 @@ function landing(s: Site, env: Env): string {
     </div>
   </div>
 </div></section>
+<section id="faq"><div class="wrap">
+  <div class="eyebrow">FAQ</div>
+  <h2 style="margin-bottom:16px">Questions</h2>
+  <div class="faq">${faqs(s).map((f) => `<details><summary>${esc(f.q)}</summary><p class="muted">${esc(f.a)}</p></details>`).join("")}</div>
+</div></section>
 ${addToDialog()}
 </main>
-<footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><a href="${esc(REPO_URL)}">GitHub</a></div></footer>
+<footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><span class="row" style="gap:18px"><a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="/llms.txt">llms.txt</a><a href="${esc(REPO_URL)}">GitHub</a></span></div></footer>
 ${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
@@ -267,6 +282,8 @@ ul.checks li::before{content:"✓";position:absolute;left:0;color:var(--ok);font
 .arch-box span{font-size:13px;color:var(--muted)}
 .arch-arrow{font-size:22px;color:var(--muted)}
 @media (max-width:860px){.arch{grid-template-columns:1fr}.arch-arrow{transform:rotate(90deg);justify-self:center}}
+.faq details{border-top:1px solid var(--line);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;max-width:75ch}
 .step{display:grid;grid-template-columns:30px 1fr;gap:12px;margin-bottom:14px}
 .step h3{font-size:15px;margin:3px 0 2px}.step p{margin:0}
 .step-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font:700 12px var(--mono);background:var(--panel)}
@@ -287,9 +304,9 @@ function toolBlock(t: ToolDef): string {
 function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   const url = `${s.origin(svc.id)}/mcp`;
   return page({
-    title: `${svc.name} · mock4mcp`,
+    title: `${svc.name} MCP server for testing (fake ${svc.mimics ?? svc.name} data) · mock4mcp`,
     wwwOrigin: s.origin("www"),
-    head: HEAD,
+    head: HEAD + `<meta name="description" content="${esc(`Free mock ${svc.mimics ?? svc.name} MCP server for testing Claude, ChatGPT, Cursor and custom MCP clients with fake data. ${svc.tools.length} tools, real OAuth, any-email sign-in.`)}"><link rel="alternate" type="application/json" href="${esc(s.origin(svc.id))}/.well-known/mcp.json" title="MCP server card">`,
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
     topRight: feedbackWidget(env),
     body: `<main><section><div class="wrap split">
@@ -316,6 +333,6 @@ function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   <p class="muted" style="margin-top:0">Expand a tool to see its input schema.</p>
   ${svc.tools.map(toolBlock).join("\n")}
 </div></section></main>
-${addToDialog()}<footer><div class="wrap"><a href="/">← All servers</a></div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
+${addToDialog()}<footer><div class="wrap row" style="justify-content:space-between"><a href="/">← All servers</a><span class="row" style="gap:18px"><a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="${esc(s.origin(svc.id))}/.well-known/mcp.json">Server card (JSON)</a></span></div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
