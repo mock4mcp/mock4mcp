@@ -85,7 +85,7 @@ Engine: `src/mcp/engine.ts`. Template language: `src/mcp/template.ts`.
 ## Run your own copy
 
 ```sh
-git clone https://github.com/nag4devgmail/mock4mcp.git
+git clone https://github.com/mock4mcp/mock4mcp.git
 cd mock4mcp
 npm install
 npm run dev        # http://www.localhost:8787 and http://<service>.localhost:8787/mcp
