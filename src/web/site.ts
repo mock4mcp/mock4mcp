@@ -5,7 +5,9 @@ import { signJwt } from "../lib/jwt";
 import { userFromEmail } from "../mcp/engine";
 import type { Env, RegisteredService, ToolDef } from "../types";
 import { brandHead, logo, page, tile, type Section } from "./layout";
-import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, serverDirectory, sitemapXml } from "./agents";
+import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, sitemapXml } from "./agents";
+import { agentSkill, agentSkillsIndex, apiCatalog, authMd, homeLinkHeader, homeMarkdown, openApi, searchApi, searchMeta, serverCardsIndex, serverCardsList, serverMarkdown, wantsMarkdown, webMcpScript } from "./agentready";
+import { authServerMetadata } from "../oauth/server";
 
 /** Embed JSON in a <script> safely. */
 const ldScript = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
@@ -23,7 +25,22 @@ export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionC
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (req.method === "OPTIONS") return preflight();
 
-  if (path === "/" && req.method === "GET") return html(landing(s, env));
+  // Agent-facing discovery and content negotiation.
+  if (path === "/.well-known/search") return searchApi(req, s);
+  if (path === "/.well-known/api-catalog") return apiCatalog(s);
+  if (path === "/openapi.json") return openApi(s);
+  if (path === "/.well-known/mcp/server-cards.json") return serverCardsList(s);
+  if (path === "/.well-known/mcp.json") return serverCardsIndex(s);
+  if (path === "/auth.md") return authMd(s);
+  if (path === "/.well-known/agent-skills/index.json") return agentSkillsIndex(s);
+  if (path === "/.well-known/agent-skills/mock4mcp/SKILL.md") return agentSkill(s);
+  if (path.startsWith("/.well-known/oauth-authorization-server") || path.startsWith("/.well-known/openid-configuration")) {
+    return json(authServerMetadata(s), 200, { "Cache-Control": "public, max-age=300" });
+  }
+  if (path === "/" && req.method === "GET") {
+    if (wantsMarkdown(req)) return homeMarkdown(s);
+    return html(landing(s, env), 200, { Link: homeLinkHeader(s), Vary: "Accept" });
+  }
   if (path === "/inspector") return html(inspectorPage(s, env));
   if (path === "/api/feedback" && req.method === "POST") return feedbackApi(req, env, ctx);
   if (path === "/api/feedback/count" && req.method === "GET") return likeCountApi(req, env, ctx);
@@ -32,7 +49,10 @@ export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionC
   if (path === "/admin/stats" || path === "/admin") return adminStats(req, env, s);
   if (path.startsWith("/api/inspector/")) return inspectorApi(req, url, env, path);
   const m = /^\/servers\/([a-z0-9-]+)$/.exec(path);
-  if (m && SERVICES[m[1]]) return html(servicePage(s, SERVICES[m[1]], env));
+  if (m && SERVICES[m[1]]) {
+    if (wantsMarkdown(req)) return serverMarkdown(s, SERVICES[m[1]]);
+    return html(servicePage(s, SERVICES[m[1]], env), 200, { Vary: "Accept", Link: `<${s.origin("www")}/servers/${m[1]}>; rel="alternate"; type="text/markdown"` });
+  }
   if (path === "/api/services") {
     return json(
       services().map((svc) => ({
@@ -61,7 +81,6 @@ export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionC
   if (path === "/sitemap.xml") return sitemapXml(s);
   if (path === "/llms.txt") return llmsTxt(s);
   if (path === "/llms-full.txt") return llmsTxt(s, true);
-  if (path === "/.well-known/mcp.json") return json(serverDirectory(s), 200, { "Cache-Control": "public, max-age=3600" });
   return html(page({ title: "Not found · mock4mcp", wwwOrigin: s.origin("www"), body: `<main class="center-card"><div class="card"><h2>Not found</h2><p class="muted">Try the <a href="/">home page</a>.</p></div></main>` }), 404);
 }
 
@@ -118,7 +137,7 @@ function landing(s: Site, env: Env): string {
     wwwOrigin: s.origin("www"),
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
     topRight: feedbackWidget(env),
-    head: HEAD + brandHead(s.origin("www"), "mock4mcp: mock MCP servers for testing AI agents", "Sandboxed MCP servers for GitHub, Gmail, Slack, HubSpot and more, with real OAuth and sample data. Free and open source.") + ldScript(jsonLd(s)) + ldScript(faqJsonLd(s)) + `<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt"><style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
+    head: HEAD + brandHead(s.origin("www"), "mock4mcp: mock MCP servers for testing AI agents", "Sandboxed MCP servers for GitHub, Gmail, Slack, HubSpot and more, with real OAuth and sample data. Free and open source.") + ldScript(jsonLd(s)) + ldScript(faqJsonLd(s)) + `<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">${searchMeta(s)}<style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
     body: `<main>
 <section class="hero"><div class="wrap hero-grid"><div>
   <h1>Mock MCP servers for testing your AI integrations</h1>
@@ -138,8 +157,8 @@ function landing(s: Site, env: Env): string {
     <div class="split" style="margin-top:16px">
       <div>
         <p class="small muted" style="margin-top:0">Every server speaks OAuth 2.1 (discovery, PKCE, CIMD and DCR via <code>${esc(oauthHost)}</code>). To skip OAuth, mint a 30-day token that works on all servers and shares the sandbox of the email you enter.</p>
-        <form id="token-form" class="row" style="align-items:stretch">
-          <input type="email" name="email" required placeholder="dev@example.com" style="flex:1;min-width:200px" aria-label="Test email">
+        <form id="token-form" class="row" style="align-items:stretch" toolname="get_test_token" tooldescription="Get a 30-day bearer token that works on every mock4mcp server. Any email works.">
+          <input type="email" name="email" required placeholder="dev@example.com" style="flex:1;min-width:200px" aria-label="Test email" toolparamdescription="Any email address; it names your private sandbox of sample data">
           <button class="primary" type="submit">Get token</button>
           <button type="button" id="reset-btn">Reset my sandbox</button>
         </form>
@@ -241,7 +260,7 @@ function landing(s: Site, env: Env): string {
 ${addToDialog()}
 </main>
 <footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><span class="row" style="gap:18px">${visitorCounter()}<a href="${esc(ISSUES_URL)}">Feedback &amp; issues</a><a href="/llms.txt">llms.txt</a><a href="${esc(REPO_URL)}">GitHub</a></span></div></footer>
-${SCRIPT}${ADDTO_SCRIPT}`,
+${SCRIPT}${ADDTO_SCRIPT}${webMcpScript(s)}`,
   });
 }
 

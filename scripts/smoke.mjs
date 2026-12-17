@@ -178,7 +178,7 @@ check(other.status === 404, "inspector: another email cannot read this event");
   const card = await (await fetch(`${origin("gmail")}/.well-known/mcp.json`)).json();
   const sitemap = await (await fetch(`${origin("www")}/sitemap.xml`)).text();
   check(robots.includes("Sitemap:") && llms.ok && llmsBody.startsWith("# mock4mcp") && sitemap.includes("<urlset")
-    && dir.servers?.length === all.length && card.remotes?.[0]?.url === `${origin("gmail")}/mcp`,
+    && dir.serverCards?.length === all.length && card.transport?.endpoint === `${origin("gmail")}/mcp` && card.serverInfo?.name === "mock4mcp-gmail",
     "agent discovery: robots, sitemap, llms.txt, MCP directory and server card");
 }
 

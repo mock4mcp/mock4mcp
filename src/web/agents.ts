@@ -17,7 +17,7 @@ export const PRICING_LINE = "Free and open source (MIT). No plans, paid tiers or
 export const AUDIENCE_LINE = "For developers building AI agents, MCP clients and MCP-powered features, QA engineers writing integration tests, and anyone demoing or teaching MCP without connecting real accounts.";
 
 export function robotsTxt(s: Site) {
-  return text(`User-agent: *\nAllow: /\n# Per-user logs and actions; /api/services stays public.\nDisallow: /api/inspector/\nDisallow: /api/reset\nDisallow: /api/token\nDisallow: /api/feedback\nDisallow: /api/visit\nDisallow: /admin\n\nSitemap: ${s.origin("www")}/sitemap.xml\n`);
+  return text(`User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n# Per-user logs and actions; /api/services stays public.\nDisallow: /api/inspector/\nDisallow: /api/reset\nDisallow: /api/token\nDisallow: /api/feedback\nDisallow: /api/visit\nDisallow: /admin\n\nSitemap: ${s.origin("www")}/sitemap.xml\n`);
 }
 
 export function sitemapXml(s: Site) {
@@ -53,7 +53,11 @@ ${AUDIENCE_LINE}
 ${list.map((x) => serverLine(s, x)).join("\n")}
 
 ## Machine-readable
-- [Server directory (JSON)](${www}/.well-known/mcp.json): every mock server with its MCP URL, auth and tools.
+- [MCP server cards (JSON)](${www}/.well-known/mcp/server-cards.json): every mock server with its MCP URL, auth and tools.
+- [API catalog](${www}/.well-known/api-catalog) and [OpenAPI description](${www}/openapi.json) of the helper API.
+- [Site search for agents](${www}/.well-known/search?q=gmail): Markdown results.
+- [auth.md](${www}/auth.md): how agents get credentials.
+- Any page can be requested as Markdown with \`Accept: text/markdown\`.
 - [Services API](${www}/api/services): a compact JSON list of servers and tool names.
 - [OAuth authorization server metadata](${s.origin("oauth")}/.well-known/oauth-authorization-server): supports PKCE (S256), Client ID Metadata Documents and Dynamic Client Registration.
 - [Full tool catalog](${www}/llms-full.txt): every tool's description and input schema.
@@ -73,39 +77,6 @@ ${list.map((x) => serverLine(s, x)).join("\n")}
     }
   }
   return text(out, "text/markdown; charset=utf-8");
-}
-
-/** Per-server card, shaped like the MCP registry's server.json (name, remotes) plus auth and tools. */
-export function serverCard(s: Site, x: RegisteredService) {
-  return {
-    name: `dev.mock4mcp/${x.id}`,
-    title: x.name,
-    description: x.description,
-    version: x.version ?? "1.0.0",
-    websiteUrl: `${s.origin("www")}/servers/${x.id}`,
-    repository: { url: REPO_URL, source: "github" },
-    remotes: [{ type: "streamable-http", url: `${s.origin(x.id)}/mcp` }],
-    authentication: {
-      type: "oauth2",
-      protectedResourceMetadata: `${s.origin(x.id)}/.well-known/oauth-protected-resource`,
-      authorizationServer: s.origin("oauth"),
-      note: "Mock sign-in: any email address works, no password. Or use a bearer token from POST " + `${s.origin("www")}/api/token`,
-    },
-    pricing: "free",
-    mimics: x.mimics,
-    tools: x.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: !!(t.annotations as Record<string, unknown> | undefined)?.readOnlyHint })),
-  };
-}
-
-export function serverDirectory(s: Site) {
-  return {
-    name: "mock4mcp",
-    description: "Mock MCP servers for testing AI integrations, with a no-password OAuth server and a request inspector.",
-    pricing: PRICING_LINE,
-    documentation: `${s.origin("www")}/llms.txt`,
-    repository: REPO_URL,
-    servers: services().map((x) => serverCard(s, x)),
-  };
 }
 
 export function jsonLd(s: Site) {
