@@ -10,7 +10,7 @@ import { faqJsonLd, faqs, ISSUES_URL, jsonLd, llmsTxt, robotsTxt, serverDirector
 /** Embed JSON in a <script> safely. */
 const ldScript = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 import { REPO_URL } from "../config";
-import { adminStats, feedbackApi, feedbackWidget } from "../insights/web";
+import { adminStats, feedbackApi, feedbackWidget, likeCountApi } from "../insights/web";
 import { ADDTO_CSS, ADDTO_SCRIPT, addToButtons, addToDialog, serviceLogo } from "./addto";
 import { inspectorApi, inspectorPage } from "./inspector";
 
@@ -18,14 +18,15 @@ const TEST_TOKEN_TTL = 30 * 86400;
 const services = () => Object.values(SERVICES).sort((a, b) => a.name.localeCompare(b.name));
 const HEAD = `<style>${ADDTO_CSS}</style>`;
 
-export async function handleWeb(req: Request, env: Env, s: Site): Promise<Response> {
+export async function handleWeb(req: Request, env: Env, s: Site, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (req.method === "OPTIONS") return preflight();
 
   if (path === "/" && req.method === "GET") return html(landing(s, env));
   if (path === "/inspector") return html(inspectorPage(s, env));
-  if (path === "/api/feedback" && req.method === "POST") return feedbackApi(req, env);
+  if (path === "/api/feedback" && req.method === "POST") return feedbackApi(req, env, ctx);
+  if (path === "/api/feedback/count" && req.method === "GET") return likeCountApi(req, env, ctx);
   if (path === "/admin/stats" || path === "/admin") return adminStats(req, env, s);
   if (path.startsWith("/api/inspector/")) return inspectorApi(req, url, env, path);
   const m = /^\/servers\/([a-z0-9-]+)$/.exec(path);

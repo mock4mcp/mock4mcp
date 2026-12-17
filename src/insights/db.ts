@@ -37,7 +37,8 @@ export function pruneUsage(sql: SqlStorage) {
 
 export type VoteResult = { ok: true; changed: boolean } | { ok: false; reason: string };
 
-export function castVote(sql: SqlStorage, v: { voter: string; networkDay: string; vote: 1 | -1; page: string; ownerHash?: string }): VoteResult {
+/** vote: 1 = like, 0 = un-like (row kept so per-network caps still apply), -1 = legacy thumbs-down. */
+export function castVote(sql: SqlStorage, v: { voter: string; networkDay: string; vote: 1 | 0 | -1; page: string; ownerHash?: string }): VoteResult {
   const existing = sql.exec("SELECT vote FROM feedback WHERE voter = ?", v.voter).toArray()[0];
   if (!existing) {
     const n = Number(sql.exec("SELECT COUNT(*) AS n FROM feedback WHERE network_day = ?", v.networkDay).one().n);
@@ -50,6 +51,10 @@ export function castVote(sql: SqlStorage, v: { voter: string; networkDay: string
     v.voter, v.networkDay, v.vote, v.page.slice(0, 100), connected ? 1 : 0, Date.now(),
   );
   return { ok: true, changed: !!existing };
+}
+
+export function likeCount(sql: SqlStorage): number {
+  return Number(sql.exec("SELECT COUNT(*) AS n FROM feedback WHERE vote = 1").one().n ?? 0);
 }
 
 export interface Stats {

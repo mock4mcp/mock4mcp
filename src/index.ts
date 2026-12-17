@@ -42,8 +42,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContext, s: Site, url
       // The apex redirects to www, except /admin, which may be the path Cloudflare Access protects there.
       const isAdmin = url.pathname === "/admin" || url.pathname.startsWith("/admin/");
       if (s.sub === "" && !isAdmin) return Response.redirect(`${s.origin("www")}${url.pathname}${url.search}`, 301);
-      if (s.sub === "") return await handleWeb(req, env, s);
-      if (s.sub === "www" || s.sub === null) return await handleWeb(req, env, s);
+      if (s.sub === "") return await handleWeb(req, env, s, ctx);
+      if (s.sub === "www" || s.sub === null) return await handleWeb(req, env, s, ctx);
       if (s.sub === "oauth") return await handleOAuth(req, env, s);
       const svc = SERVICES[s.sub];
       if (svc) return await handleService(req, env, s, svc, ctx);

@@ -155,6 +155,13 @@ check(reqH.authorization?.startsWith("Bearer ") && detail.detail.reqBody.include
 const other = await fetch(`${origin("www")}/api/inspector/events/${toolEv?.id}?email=someone-else@example.com`);
 check(other.status === 404, "inspector: another email cannot read this event");
 
+// Public like count.
+{
+  const c = await fetch(`${origin("www")}/api/feedback/count`);
+  const j = await c.json().catch(() => ({}));
+  check(c.status === 503 || typeof j.likes === "number", `like count endpoint (${c.status}, likes=${j.likes})`);
+}
+
 // Agent-facing discovery files.
 {
   const robots = await (await fetch(`${origin("www")}/robots.txt`)).text();
@@ -177,6 +184,8 @@ if (base.hostname === "localhost") {
   check(codes.includes(429) && codes.every((c) => c === 200 || c === 429), `feedback: votes accepted, then capped per network (${codes.join(",")})`);
   const bad = await fetch(`${origin("www")}/api/feedback`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ vote: 7, voter: "x", token: "t" }) });
   check(bad.status === 400, "feedback: invalid vote rejected");
+  const thumbsDown = await fetch(`${origin("www")}/api/feedback`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ vote: -1, voter: "smoke-voter-down", token: "XXXX.DUMMY.TOKEN.XXXX" }) });
+  check(thumbsDown.status === 400, "feedback: thumbs-down no longer accepted");
   const st = await (await fetch(`${origin("www")}/admin/stats?format=json&days=7`)).json();
   check(st.totals?.calls > 0 && st.byService?.some((x) => x.service === "hubspot") && st.byClient?.length > 0, "stats: usage counters populated", st.totals);
   const page = await fetch(`${origin("www")}/admin/stats`);

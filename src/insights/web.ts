@@ -21,11 +21,24 @@ function networkOf(req: Request): string {
   return ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip;
 }
 
-export async function feedbackApi(req: Request, env: Env): Promise<Response> {
+const COUNT_PATH = "/api/feedback/count";
+
+/** Public like count, edge-cached for a minute (purged when someone likes or un-likes). */
+export async function likeCountApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const cacheKey = new Request(new URL(COUNT_PATH, req.url).toString());
+  const cache = (caches as unknown as { default: Cache }).default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  const res = json({ likes: await hub(env).likes() }, 200, { "Cache-Control": "public, max-age=60" });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
+export async function feedbackApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (!env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET) return json({ error: "Feedback is not enabled" }, 503);
   const body = (await req.json().catch(() => ({}))) as { vote?: number; page?: string; token?: string; voter?: string; email?: string };
-  const vote = body.vote === 1 ? 1 : body.vote === -1 ? -1 : 0;
-  if (!vote || typeof body.voter !== "string" || !/^[\w-]{8,64}$/.test(body.voter) || typeof body.token !== "string") {
+  const vote = body.vote === 1 ? 1 : body.vote === 0 ? 0 : null;
+  if (vote === null || typeof body.voter !== "string" || !/^[\w-]{8,64}$/.test(body.voter) || typeof body.token !== "string") {
     return json({ error: "Invalid feedback" }, 400);
   }
   const form = new FormData();
@@ -37,49 +50,54 @@ export async function feedbackApi(req: Request, env: Env): Promise<Response> {
   if (!check.success) return json({ error: "Human check failed. Please try again." }, 403);
   const email = typeof body.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) ? body.email : undefined;
   const result = await hub(env).vote({ voter: body.voter, network: networkOf(req), vote, page: String(body.page ?? "/"), email });
-  return result.ok ? json({ ok: true, changed: result.changed }) : json({ error: result.reason }, 429);
+  if (!result.ok) return json({ error: result.reason }, 429);
+  ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL(COUNT_PATH, req.url).toString())));
+  return json({ ok: true, liked: vote === 1, likes: result.likes });
 }
 
-/** 👍/👎 widget. Turnstile's script loads only after a click, so page views stay free of third-party code. */
+/** "Like" button with a public count. Turnstile's script loads only after a click. */
 export function feedbackWidget(env: Env, variant: "compact" | "highlight" = "highlight"): string {
   if (!env.TURNSTILE_SITE_KEY) return "";
   return `<div class="fb ${variant}" data-sitekey="${esc(env.TURNSTILE_SITE_KEY)}">
-  <span class="fb-q">${variant === "compact" ? "Useful?" : "Like mock4mcp?"}</span>
-  <button type="button" class="fb-b" data-vote="1" aria-label="Yes, it was useful" aria-pressed="false">👍</button>
-  <button type="button" class="fb-b" data-vote="-1" aria-label="No, it wasn't useful" aria-pressed="false">👎</button>
+  <button type="button" class="fb-like" aria-pressed="false" aria-label="Like mock4mcp"><span class="fb-ico" aria-hidden="true">👍</span><span class="fb-word">Like</span><span class="fb-count" aria-label="likes"></span></button>
   <span class="fb-msg" role="status" aria-live="polite"></span>
   <div class="fb-ts"></div>
 </div>
 <style>
 .fb{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.fb-b{font-size:16px;line-height:1;padding:6px 10px;border-radius:99px}
-.fb-b[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
-.fb.compact .fb-b{padding:4px 8px;font-size:14px}
-.fb.highlight{padding:5px 6px 5px 14px;border-radius:99px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 18%,transparent)}
-.fb.highlight .fb-q{color:var(--ink);font-weight:600}
-.fb.highlight .fb-b{background:var(--panel);border-color:color-mix(in srgb,var(--accent) 30%,var(--line));transition:transform .12s}
-.fb.highlight .fb-b:hover{transform:scale(1.12);border-color:var(--accent)}
+.fb-like{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:6px 8px 6px 12px;font:600 14px var(--sans)}
+.fb-ico{font-size:16px;line-height:1;transition:transform .15s}
+.fb-like:hover .fb-ico{transform:scale(1.2) rotate(-8deg)}
+.fb-count{min-width:22px;padding:1px 8px;border-radius:99px;background:var(--soft);font:700 12px var(--mono);color:var(--ink);text-align:center}
+.fb-count:empty{display:none}
+.fb-like[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.fb-like[aria-pressed=true] .fb-count{background:var(--accent);color:var(--accent-ink)}
+.fb.compact .fb-like{padding:4px 6px 4px 10px;font-size:13px}
+.fb.highlight{padding:4px;border-radius:99px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 18%,transparent)}
+.fb.highlight .fb-like{background:var(--panel);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
 .fb.highlight .fb-msg:empty{display:none}
-.fb.highlight .fb-msg{color:var(--ink);font-size:13px;padding-right:8px}
+.fb.highlight .fb-msg{color:var(--ink);font-size:13px;padding-right:10px}
 .fb-ts:empty{display:none}
 </style>
 <script>
 (function(){
 const w=document.currentScript.previousElementSibling.previousElementSibling;
-const msg=w.querySelector('.fb-msg'),ts=w.querySelector('.fb-ts');
+const btn=w.querySelector('.fb-like'),word=w.querySelector('.fb-word'),count=w.querySelector('.fb-count'),msg=w.querySelector('.fb-msg'),ts=w.querySelector('.fb-ts');
 let voter=localStorage.getItem('m4m_voter');if(!voter){voter=crypto.randomUUID();localStorage.setItem('m4m_voter',voter)}
-function mark(v){w.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vote===String(v))))}
-const prev=localStorage.getItem('m4m_vote');if(prev){mark(prev);msg.textContent='Thanks for the feedback'}
+let liked=localStorage.getItem('m4m_vote')==='1';
+function show(n){if(typeof n==='number')count.textContent=n.toLocaleString();btn.setAttribute('aria-pressed',String(liked));word.textContent=liked?'Liked':'Like';
+  btn.setAttribute('aria-label',(liked?'Remove your like':'Like mock4mcp')+(count.textContent?' ('+count.textContent+' likes)':''))}
+show();
+fetch('/api/feedback/count').then(r=>r.json()).then(j=>show(j.likes)).catch(()=>{});
 let busy=false;
 function loadTurnstile(){return window.turnstile?Promise.resolve():new Promise((ok,fail)=>{const s=document.createElement('script');
   s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=()=>ok();s.onerror=fail;document.head.appendChild(s)})}
-w.addEventListener('click',async e=>{const b=e.target.closest('[data-vote]');if(!b||busy)return;busy=true;const vote=Number(b.dataset.vote);
-  msg.textContent='Checking you are human…';
+btn.addEventListener('click',async()=>{if(busy)return;busy=true;const vote=liked?0:1;msg.textContent='';
   try{await loadTurnstile();ts.innerHTML='';
     const token=await new Promise((ok,fail)=>turnstile.render(ts,{sitekey:w.dataset.sitekey,appearance:'interaction-only',callback:ok,'error-callback':()=>fail(new Error('Human check failed'))}));
     const r=await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vote,token,voter,page:location.pathname,email:localStorage.getItem('m4m_email')||undefined})});
     const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save');
-    localStorage.setItem('m4m_vote',String(vote));mark(vote);msg.textContent=vote>0?'Thanks! Glad it helped.':'Thanks. Noted.';
+    liked=j.liked;localStorage.setItem('m4m_vote',liked?'1':'0');show(j.likes);msg.textContent=liked?'Thanks!':'';
   }catch(err){msg.textContent=err.message||'Could not save'}
   finally{busy=false;ts.innerHTML=''}});
 })();
@@ -119,8 +137,6 @@ export async function adminStats(req: Request, env: Env, s: Site): Promise<Respo
 
 function statsPage(s: Site, st: Stats, viewer: string): string {
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
-  const votes = st.feedback.up + st.feedback.down;
-  const votesC = st.feedback.upConnected + st.feedback.downConnected;
   // Fill missing days so the time axis is continuous.
   const byDay = new Map(st.daily.map((d) => [d.day, d]));
   const series: { day: string; users: number; calls: number }[] = [];
@@ -161,8 +177,8 @@ table.data td{padding:7px 8px;border-bottom:1px solid var(--line)}table.data td.
     ${tile("Active test users", String(st.totals.users), "distinct emails with ≥1 tool call")}
     ${tile("Connections", String(st.totals.connections), "client × server × user")}
     ${tile("Tool calls", st.totals.calls.toLocaleString(), `${pct(st.totals.errors, st.totals.calls)} returned errors`)}
-    ${tile("👍 Positive", pct(st.feedback.up, votes), `${votes} vote${votes === 1 ? "" : "s"}`)}
-    ${tile("👍 from real users", pct(st.feedback.upConnected, votesC), `${votesC} vote${votesC === 1 ? "" : "s"} from people who connected a server`)}
+    ${tile("👍 Likes", String(st.feedback.up), "verified humans who currently like it")}
+    ${tile("👍 from real users", String(st.feedback.upConnected), "likes from people who connected a server")}
   </div>
 
   <h3>Daily active users</h3>
@@ -185,10 +201,11 @@ table.data td{padding:7px 8px;border-bottom:1px solid var(--line)}table.data td.
       ${st.byService.map((x) => `<tr><td>${esc(svcName(x.service))}</td><td class="n">${x.users}</td><td class="n">${x.calls.toLocaleString()}</td><td class="n">${x.errors}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No activity yet</td></tr>`}
       </tbody></table>
       <h3 style="margin-top:28px">Feedback</h3>
-      <table class="data"><thead><tr><th></th><th class="n">👍</th><th class="n">👎</th></tr></thead><tbody>
+      <table class="data"><thead><tr><th></th><th class="n">👍 Likes</th><th class="n">👎 (retired)</th></tr></thead><tbody>
         <tr><td>All verified humans</td><td class="n">${st.feedback.up}</td><td class="n">${st.feedback.down}</td></tr>
         <tr><td>…who also connected a server</td><td class="n">${st.feedback.upConnected}</td><td class="n">${st.feedback.downConnected}</td></tr>
       </tbody></table>
+      <p class="small muted">The thumbs-down button was removed; earlier 👎 votes are kept for reference.</p>
     </div>
   </div>
   <p class="small muted" style="margin-top:28px">Emails and IP addresses are stored only as keyed hashes. Usage counters are kept for about a year. <a href="?days=${st.days}&amp;format=json">JSON</a></p>

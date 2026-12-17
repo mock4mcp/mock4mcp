@@ -5,7 +5,7 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Env } from "../types";
 import type { LogEvent } from "./capture";
-import { castVote, initInsightTables, pruneUsage, pseudonym, readStats, recordToolCall, type Stats, type VoteResult } from "../insights/db";
+import { castVote, likeCount, initInsightTables, pruneUsage, pseudonym, readStats, recordToolCall, type Stats, type VoteResult } from "../insights/db";
 
 const RETAIN_MS = 48 * 3_600_000;
 const UNATTRIBUTED_MS = 6 * 3_600_000;
@@ -162,15 +162,20 @@ export class LogHub extends DurableObject<Env> {
     return { ...toSummary(rows[0]), detail: JSON.parse(String(rows[0].detail)) };
   }
 
-  async vote(v: { voter: string; network: string; vote: 1 | -1; page: string; email?: string }): Promise<VoteResult> {
+  likes(): number {
+    return likeCount(this.ctx.storage.sql);
+  }
+
+  async vote(v: { voter: string; network: string; vote: 1 | 0; page: string; email?: string }): Promise<VoteResult & { likes?: number }> {
     const day = new Date().toISOString().slice(0, 10);
-    return castVote(this.ctx.storage.sql, {
+    const r = castVote(this.ctx.storage.sql, {
       voter: await pseudonym(this.env.JWT_SECRET, `voter:${v.voter}`),
       networkDay: await pseudonym(this.env.JWT_SECRET, `net:${v.network}:${day}`),
       vote: v.vote,
       page: v.page,
       ownerHash: v.email ? await pseudonym(this.env.JWT_SECRET, v.email) : undefined,
     });
+    return r.ok ? { ...r, likes: likeCount(this.ctx.storage.sql) } : r;
   }
 
   stats(days: number): Stats {
