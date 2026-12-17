@@ -10,8 +10,8 @@
   "vars": {
     "BASE_DOMAIN": "mock4mcp.dev",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGzoZ4STQ4oJ74dj",
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "nag4s.cloudflareaccess.com",
+    "ACCESS_AUD": "ba02fb58d78148c35a7481a01f42f903f44ea866836bec82c007e8861a233020",
     "WEB_ANALYTICS_TOKEN": ""
   },
   "durable_objects": {
