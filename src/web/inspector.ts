@@ -277,7 +277,7 @@ export function inspectorPage(s: Site, env: Env): string {
     <div class="seg" role="group" aria-label="Layout"><button type="button" data-group="0" aria-pressed="true">List</button><button type="button" data-group="1" aria-pressed="false">Group by connection</button></div>
     <button type="button" id="live" class="live"><span class="live-dot"></span>Live</button>
     <span style="flex:1"></span>
-    ${feedbackWidget(env, true)}
+    ${feedbackWidget(env, "compact")}
     <button type="button" id="clear">Clear my logs</button>
   </div>
   <div id="panes" class="panes">

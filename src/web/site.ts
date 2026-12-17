@@ -105,6 +105,7 @@ function landing(s: Site, env: Env): string {
     title: "mock4mcp — mock MCP servers for testing AI integrations",
     wwwOrigin: s.origin("www"),
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
+    topRight: feedbackWidget(env),
     head: HEAD + `<style>${HOME_CSS}</style><meta name="description" content="Realistic mock MCP servers (${esc(svcs.map((x) => x.mimics ?? x.name).join(", "))}) with a no-password OAuth server and a request inspector. Open source.">`,
     body: `<main>
 <section class="hero"><div class="wrap">
@@ -222,7 +223,7 @@ function landing(s: Site, env: Env): string {
 </div></section>
 ${addToDialog()}
 </main>
-<footer><div class="wrap row" style="justify-content:space-between;margin-bottom:14px">${feedbackWidget(env)}</div><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><a href="${esc(REPO_URL)}">GitHub</a></div></footer>
+<footer><div class="wrap row" style="justify-content:space-between"><span>mock4mcp is a testing tool. It is not affiliated with or endorsed by any vendor it imitates. All data is fictional.</span><a href="${esc(REPO_URL)}">GitHub</a></div></footer>
 ${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }
@@ -281,6 +282,7 @@ function servicePage(s: Site, svc: RegisteredService, env: Env): string {
     wwwOrigin: s.origin("www"),
     head: HEAD,
     analyticsToken: env.WEB_ANALYTICS_TOKEN,
+    topRight: feedbackWidget(env),
     body: `<main><section><div class="wrap split">
   <div>
     <div class="svc-head">${serviceLogo(svc, 52)}<div><div class="eyebrow" style="margin:0">Mock server</div><h1 style="font-size:34px;margin:0">${esc(svc.name)}</h1></div></div>
@@ -305,6 +307,6 @@ function servicePage(s: Site, svc: RegisteredService, env: Env): string {
   <p class="muted" style="margin-top:0">Expand a tool to see its input schema.</p>
   ${svc.tools.map(toolBlock).join("\n")}
 </div></section></main>
-${addToDialog()}<footer><div class="wrap row" style="justify-content:space-between"><a href="/">← All servers</a>${feedbackWidget(env)}</div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
+${addToDialog()}<footer><div class="wrap"><a href="/">← All servers</a></div></footer>${SCRIPT}${ADDTO_SCRIPT}`,
   });
 }

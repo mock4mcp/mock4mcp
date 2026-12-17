@@ -41,10 +41,10 @@ export async function feedbackApi(req: Request, env: Env): Promise<Response> {
 }
 
 /** 👍/👎 widget. Turnstile's script loads only after a click, so page views stay free of third-party code. */
-export function feedbackWidget(env: Env, compact = false): string {
+export function feedbackWidget(env: Env, variant: "compact" | "highlight" = "highlight"): string {
   if (!env.TURNSTILE_SITE_KEY) return "";
-  return `<div class="fb${compact ? " compact" : ""}" data-sitekey="${esc(env.TURNSTILE_SITE_KEY)}">
-  <span class="fb-q">${compact ? "Useful?" : "Was mock4mcp useful?"}</span>
+  return `<div class="fb ${variant}" data-sitekey="${esc(env.TURNSTILE_SITE_KEY)}">
+  <span class="fb-q">${variant === "compact" ? "Useful?" : "Like mock4mcp?"}</span>
   <button type="button" class="fb-b" data-vote="1" aria-label="Yes, it was useful" aria-pressed="false">👍</button>
   <button type="button" class="fb-b" data-vote="-1" aria-label="No, it wasn't useful" aria-pressed="false">👎</button>
   <span class="fb-msg" role="status" aria-live="polite"></span>
@@ -55,6 +55,12 @@ export function feedbackWidget(env: Env, compact = false): string {
 .fb-b{font-size:16px;line-height:1;padding:6px 10px;border-radius:99px}
 .fb-b[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
 .fb.compact .fb-b{padding:4px 8px;font-size:14px}
+.fb.highlight{padding:5px 6px 5px 14px;border-radius:99px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 18%,transparent)}
+.fb.highlight .fb-q{color:var(--ink);font-weight:600}
+.fb.highlight .fb-b{background:var(--panel);border-color:color-mix(in srgb,var(--accent) 30%,var(--line));transition:transform .12s}
+.fb.highlight .fb-b:hover{transform:scale(1.12);border-color:var(--accent)}
+.fb.highlight .fb-msg:empty{display:none}
+.fb.highlight .fb-msg{color:var(--ink);font-size:13px;padding-right:8px}
 .fb-ts:empty{display:none}
 </style>
 <script>
